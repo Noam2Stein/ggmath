@@ -4,12 +4,14 @@
 /// The macro has a set of supported target features, and can be modified to
 /// support more.
 ///
-/// The input syntax is a sequence of function declarations.
+/// The input syntax is a function declaration. In the future, if Rust
+/// stabilizes declarative attribute macros, this should become one in order to
+/// reenable formatting.
 macro_rules! safe_target_feature {
-    ($(
+    (
         $(#[$meta:meta])*
         fn $f:ident($($param:ident: $Param:ty),* $(,)?) $(-> $Ret:ty)? $body:block
-    )*) => {$(
+    ) => {
         $(#[$meta])*
         fn $f($($param: $Param),*) $(-> $Ret)? {
             // Use this pattern to add more features. Make sure to keep the
@@ -25,6 +27,6 @@ macro_rules! safe_target_feature {
             // enabled via cfg.
             unsafe { safe_target_feature_helper_fn($($param),*) }
         }
-    )*};
+    };
 }
 pub(crate) use safe_target_feature;
