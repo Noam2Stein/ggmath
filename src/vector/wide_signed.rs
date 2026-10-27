@@ -69,6 +69,32 @@ macro_rules! items {
             // SAFETY: Both types accept all bit-patterns.
             unsafe { transmute_generic::<Vector<N, $Wide, A>, Vector<N, $UnsignedWide, A>>(self) }
         }
+
+        /// Computes the absolute values of `self`, returning unsigned integers
+        /// (making overflow impossible).
+        #[inline]
+        #[must_use]
+        pub fn unsigned_abs(self) -> Vector<N, $UnsignedWide, A> {
+            self.abs().cast_unsigned()
+        }
+
+        /// Saturating absolute value. Computes `self.abs()`, returning `MAX` if
+        /// `self == MIN` instead of overflowing.
+        #[inline]
+        #[must_use]
+        pub fn saturating_abs(self) -> Self {
+            specialize!(Vector::<N, $Wide, A>::saturating_abs_backend(self))
+        }
+
+        /// Computes the absolute value of `self`.
+        ///
+        /// Returns a tuple of `self.wrapping_abs()` along with a vector mask
+        /// indicating whether an overflow occured.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_abs(self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_abs_backend(self))
+        }
     };
 }
 
@@ -136,6 +162,20 @@ macro_rules! impl_items {
             fn signum_backend(self) -> Self {
                 Self::new(self.x.signum(), self.y.signum())
             }
+
+            #[inline(always)]
+            fn saturating_abs_backend(self) -> Self {
+                Self::new(self.x.saturating_abs(), self.y.saturating_abs())
+            }
+
+            #[inline(always)]
+            fn overflowing_abs_backend(self) -> (Self, Self) {
+                let min = $Wide::MIN;
+                (
+                    self.abs(),
+                    Self::new(self.x.simd_eq(min), self.y.simd_eq(min)),
+                )
+            }
         }
 
         #[cfg(not(doc))]
@@ -166,6 +206,28 @@ macro_rules! impl_items {
             #[inline(always)]
             fn signum_backend(self) -> Self {
                 Self::new(self.x.signum(), self.y.signum(), self.z.signum())
+            }
+
+            #[inline(always)]
+            fn saturating_abs_backend(self) -> Self {
+                Self::new(
+                    self.x.saturating_abs(),
+                    self.y.saturating_abs(),
+                    self.z.saturating_abs(),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_abs_backend(self) -> (Self, Self) {
+                let min = $Wide::MIN;
+                (
+                    self.abs(),
+                    Self::new(
+                        self.x.simd_eq(min),
+                        self.y.simd_eq(min),
+                        self.z.simd_eq(min),
+                    ),
+                )
             }
         }
 
@@ -203,6 +265,30 @@ macro_rules! impl_items {
                     self.y.signum(),
                     self.z.signum(),
                     self.w.signum(),
+                )
+            }
+
+            #[inline(always)]
+            fn saturating_abs_backend(self) -> Self {
+                Self::new(
+                    self.x.saturating_abs(),
+                    self.y.saturating_abs(),
+                    self.z.saturating_abs(),
+                    self.w.saturating_abs(),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_abs_backend(self) -> (Self, Self) {
+                let min = $Wide::MIN;
+                (
+                    self.abs(),
+                    Self::new(
+                        self.x.simd_eq(min),
+                        self.y.simd_eq(min),
+                        self.z.simd_eq(min),
+                        self.w.simd_eq(min),
+                    ),
                 )
             }
         }
@@ -279,6 +365,39 @@ mod tests {
                 assert_eq!(
                     vector.signum(),
                     Vector::from_lane_fn(|lane| vector.lane(lane).signum())
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_unsigned_abs() {
+        for_types!(|N| {
+            for vector in random_iter::<Vector<N, i32x4, Unaligned>>() {
+                assert_eq!(vector.unsigned_abs(), vector.map(i32x4::unsigned_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_abs() {
+        for_types!(|N| {
+            for vector in random_iter::<Vector<N, i32x4, Unaligned>>() {
+                assert_eq!(vector.saturating_abs(), vector.map(i32x4::saturating_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_abs() {
+        for_types!(|N| {
+            for vector in random_iter::<Vector<N, i32x4, Unaligned>>() {
+                assert_eq!(
+                    vector.overflowing_abs(),
+                    (
+                        vector.map(|x| x.overflowing_abs().0),
+                        vector.map(|x| x.overflowing_abs().1),
+                    )
                 );
             }
         });

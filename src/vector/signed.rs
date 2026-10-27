@@ -146,6 +146,65 @@ where
             })
         }
     }
+
+    /// Computes the absolute values of `self`, returning unsigned integers
+    /// (making overflow impossible).
+    #[inline]
+    #[must_use]
+    pub fn unsigned_abs(self) -> Vector<N, T::Unsigned, A> {
+        self.wrapping_abs().cast_unsigned()
+    }
+
+    /// Computes the absolute values of `self`, returning `None` if overflow
+    /// occured for any component.
+    #[inline]
+    #[must_use]
+    pub fn checked_abs(self) -> Option<Self> {
+        let (result, overflow) = self.overflowing_abs();
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Computes the absolute values of `self`, panicking if overflow occured
+    /// for any component.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_abs(self) -> Self {
+        let (result, overflow) = self.overflowing_abs();
+        assert!(!overflow.any(), "attempt to negate with overflow");
+        result
+    }
+
+    /// Saturating absolute value. Computes `self.abs()`, returning `MAX` if
+    /// `self == MIN` instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_abs(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_abs(self))
+    }
+
+    /// Wrapping (modular) absolute value. Computes `self.abs()`, wrapping the
+    /// result of `MIN.abs()` (`MAX + 1`) to `MIN` again.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_abs(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::wrapping_abs(self))
+    }
+
+    /// Computes the absolute value of `self`.
+    ///
+    /// Returns a tuple of `self.wrapping_abs()` along with a vector mask
+    /// indicating whether an overflow occured.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_abs(self) -> (Self, Mask<N, T, A>) {
+        (self.wrapping_abs(), self.eq_mask(Self::splat(T::MIN)))
+    }
 }
 
 macro_rules! impl_conflicting_items {
@@ -220,6 +279,70 @@ mod tests {
         for_types!(|N, T: PrimitiveSigned, A| {
             for vector in random_iter::<Vector<N, T, A>>() {
                 assert_panic_test_eq!(vector.signum(), vector.map(T::signum));
+            }
+        });
+    }
+
+    #[test]
+    fn test_unsigned_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.unsigned_abs(), vector.map(T::unsigned_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.checked_abs(),
+                    Vector::option_from_fn(|i| vector[i].checked_abs())
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_panic_test_eq!(vector.strict_abs(), vector.map(T::strict_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.saturating_abs(), vector.map(T::saturating_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.wrapping_abs(), vector.map(T::wrapping_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.overflowing_abs(),
+                    (
+                        vector.map(|x| x.overflowing_abs().0),
+                        Mask::from_fn(|i| vector[i].overflowing_abs().1),
+                    )
+                );
             }
         });
     }
