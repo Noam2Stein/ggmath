@@ -191,6 +191,89 @@ where
         specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem(self, rhs))
     }
 
+    /// Strict integer addition. Computes `self + rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_add(self, rhs: Self) -> Self {
+        let (result, overflow) = self.overflowing_add(rhs);
+        assert!(!overflow.any(), "attempt to add with overflow");
+        result
+    }
+
+    /// Strict integer subtraction. Computes `self - rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_sub(self, rhs: Self) -> Self {
+        let (result, overflow) = self.overflowing_sub(rhs);
+        assert!(!overflow.any(), "attempt to subtract with overflow");
+        result
+    }
+
+    /// Strict integer multiplication. Computes `self * rhs`, panicking if
+    /// overflow occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_mul(self, rhs: Self) -> Self {
+        let (result, overflow) = self.overflowing_mul(rhs);
+        assert!(!overflow.any(), "attempt to multiply with overflow");
+        result
+    }
+
+    /// Strict integer division. Computes `self / rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled. Also panics if any element of `rhs` is `0`.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_div(self, rhs: Self) -> Self {
+        let (result, overflow) = self.overflowing_div(rhs);
+        assert!(!overflow.any(), "attempt to divide with overflow");
+        result
+    }
+
+    /// Strict integer remainder. Computes `self % rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled. Also panics if any element of `rhs` is `0`.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_rem(self, rhs: Self) -> Self {
+        let (result, overflow) = self.overflowing_rem(rhs);
+        assert!(
+            !overflow.any(),
+            "attempt to calculate the remainder with overflow"
+        );
+        result
+    }
+
     /// Computes `self + rhs`, saturating at the numeric bounds instead of
     /// overflowing.
     #[inline]
@@ -572,6 +655,71 @@ mod tests {
                 assert_test_eq!(
                     vector_a.checked_rem(vector_b),
                     Vector::option_from_fn(|i| vector_a[i].checked_rem(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_add() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_panic_test_eq!(
+                    vector_a.strict_add(vector_b),
+                    Vector::from_fn(|i| vector_a[i].strict_add(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_sub() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_panic_test_eq!(
+                    vector_a.strict_sub(vector_b),
+                    Vector::from_fn(|i| vector_a[i].strict_sub(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_mul() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_panic_test_eq!(
+                    vector_a.strict_mul(vector_b),
+                    Vector::from_fn(|i| vector_a[i].strict_mul(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_div() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_panic_test_eq!(
+                    vector_a.strict_div(vector_b),
+                    Vector::from_fn(|i| vector_a[i].strict_div(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_rem() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_panic_test_eq!(
+                    vector_a.strict_rem(vector_b),
+                    Vector::from_fn(|i| vector_a[i].strict_rem(vector_b[i]))
                 );
             }
         });
