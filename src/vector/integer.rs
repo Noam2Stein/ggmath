@@ -1,5 +1,5 @@
 use crate::{
-    Alignment, Dim, PrimitiveInteger, TwoThreeOrFour, Vector, backend::IntegerVectorBackend,
+    Alignment, Dim, Mask, PrimitiveInteger, TwoThreeOrFour, Vector, backend::IntegerVectorBackend,
     utils::specialize,
 };
 
@@ -272,6 +272,81 @@ where
     pub fn wrapping_rem(self, rhs: Self) -> Self {
         specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_rem(self, rhs))
     }
+
+    /// Calculates `self + rhs`.
+    ///
+    /// Returns a tuple of the addition along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_add(self, rhs: Self) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_add(
+            self, rhs
+        ))
+    }
+
+    /// Calculates `self - rhs`.
+    ///
+    /// Returns a tuple of the subtraction along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_sub(self, rhs: Self) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_sub(
+            self, rhs
+        ))
+    }
+
+    /// Calculates `self * rhs`.
+    ///
+    /// Returns a tuple of the multiplication along with a vector mask
+    /// indicating whether an arithmetic overflow occured in each component
+    /// index. If an overflow occurred then the wrapped value is returned.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_mul(self, rhs: Self) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_mul(
+            self, rhs
+        ))
+    }
+
+    /// Calculates `self / rhs`.
+    ///
+    /// Returns a tuple of the division along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    ///
+    /// # Panics
+    ///
+    /// Panics if any element of `rhs` is `0`.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn overflowing_div(self, rhs: Self) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_div(
+            self, rhs
+        ))
+    }
+
+    /// Calculates `self % rhs`.
+    ///
+    /// Returns a tuple of the remainder along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    ///
+    /// # Panics
+    ///
+    /// Panics if any element of `rhs` is `0`.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn overflowing_rem(self, rhs: Self) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_rem(
+            self, rhs
+        ))
+    }
 }
 
 macro_rules! impl_conflicting_items {
@@ -302,7 +377,7 @@ impl_conflicting_items!(usize);
 #[cfg(test)]
 mod tests {
     use crate::{
-        Vector,
+        Mask, Vector,
         test_utils::{assert_panic_test_eq, assert_test_eq, for_types, random_iter},
     };
 
@@ -737,6 +812,85 @@ mod tests {
                 assert_panic_test_eq!(
                     vector_a.wrapping_rem(vector_b),
                     Vector::from_fn(|i| vector_a[i].wrapping_rem(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_add() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_eq!(
+                    vector_a.overflowing_add(vector_b),
+                    (
+                        Vector::from_fn(|i| vector_a[i].overflowing_add(vector_b[i]).0),
+                        Mask::from_fn(|i| vector_a[i].overflowing_add(vector_b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_sub() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_eq!(
+                    vector_a.overflowing_sub(vector_b),
+                    (
+                        Vector::from_fn(|i| vector_a[i].overflowing_sub(vector_b[i]).0),
+                        Mask::from_fn(|i| vector_a[i].overflowing_sub(vector_b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_mul() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
+                assert_eq!(
+                    vector_a.overflowing_mul(vector_b),
+                    (
+                        Vector::from_fn(|i| vector_a[i].overflowing_mul(vector_b[i]).0),
+                        Mask::from_fn(|i| vector_a[i].overflowing_mul(vector_b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_div() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>()
+                .filter(|[_, b]| !cfg!(target_family = "wasm") || b.ne_mask(Vector::splat(0)).all())
+            {
+                assert_panic_test_eq!(
+                    vector_a.overflowing_div(vector_b),
+                    (
+                        Vector::from_fn(|i| vector_a[i].overflowing_div(vector_b[i]).0),
+                        Mask::from_fn(|i| vector_a[i].overflowing_div(vector_b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_rem() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>()
+                .filter(|[_, b]| !cfg!(target_family = "wasm") || b.ne_mask(Vector::splat(0)).all())
+            {
+                assert_panic_test_eq!(
+                    vector_a.overflowing_rem(vector_b),
+                    (
+                        Vector::from_fn(|i| vector_a[i].overflowing_rem(vector_b[i]).0),
+                        Mask::from_fn(|i| vector_a[i].overflowing_rem(vector_b[i]).1)
+                    )
                 );
             }
         });

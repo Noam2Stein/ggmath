@@ -102,6 +102,71 @@ macro_rules! items {
         pub fn saturating_div(self, rhs: Self) -> Self {
             specialize!(Vector::<N, $Wide, A>::saturating_div_backend(self, rhs))
         }
+
+        /// Calculates `self + rhs`.
+        ///
+        /// Returns a tuple of the addition along with a vector mask indicating
+        /// whether an arithmetic overflow occured in each component index. If an
+        /// overflow occurred then the wrapped value is returned.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_add(self, rhs: Self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_add_backend(self, rhs))
+        }
+
+        /// Calculates `self - rhs`.
+        ///
+        /// Returns a tuple of the subtraction along with a vector mask indicating
+        /// whether an arithmetic overflow occured in each component index. If an
+        /// overflow occurred then the wrapped value is returned.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_sub(self, rhs: Self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_sub_backend(self, rhs))
+        }
+
+        /// Calculates `self * rhs`.
+        ///
+        /// Returns a tuple of the multiplication along with a vector mask
+        /// indicating whether an arithmetic overflow occured in each component
+        /// index. If an overflow occurred then the wrapped value is returned.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_mul(self, rhs: Self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_mul_backend(self, rhs))
+        }
+
+        /// Calculates `self / rhs`.
+        ///
+        /// Returns a tuple of the division along with a vector mask indicating
+        /// whether an arithmetic overflow occured in each component index. If an
+        /// overflow occurred then the wrapped value is returned.
+        ///
+        /// # Panics
+        ///
+        /// Panics if any element of `rhs` is `0`.
+        #[inline]
+        #[must_use]
+        #[track_caller]
+        pub fn overflowing_div(self, rhs: Self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_div_backend(self, rhs))
+        }
+
+        /// Calculates `self % rhs`.
+        ///
+        /// Returns a tuple of the remainder along with a vector mask indicating
+        /// whether an arithmetic overflow occured in each component index. If an
+        /// overflow occurred then the wrapped value is returned.
+        ///
+        /// # Panics
+        ///
+        /// Panics if any element of `rhs` is `0`.
+        #[inline]
+        #[must_use]
+        #[track_caller]
+        pub fn overflowing_rem(self, rhs: Self) -> (Self, Self) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_rem_backend(self, rhs))
+        }
     };
 }
 
@@ -187,6 +252,58 @@ macro_rules! impl_items {
             fn min_element_backend(self) -> $Wide {
                 self.x.min(self.y)
             }
+
+            #[inline(always)]
+            fn overflowing_add_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_add(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_add(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Self::new(overflow_x, overflow_y),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_sub_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_sub(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_sub(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Self::new(overflow_x, overflow_y),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_mul_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_mul(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_mul(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Self::new(overflow_x, overflow_y),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_div_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_div(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_div(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Self::new(overflow_x, overflow_y),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_rem_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_rem(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_rem(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Self::new(overflow_x, overflow_y),
+                )
+            }
         }
 
         #[cfg(not(doc))]
@@ -253,6 +370,63 @@ macro_rules! impl_items {
             #[inline(always)]
             fn min_element_backend(self) -> $Wide {
                 self.x.min(self.y).min(self.z)
+            }
+
+            #[inline(always)]
+            fn overflowing_add_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_add(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_add(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_add(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Self::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_sub_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_sub(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_sub(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_sub(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Self::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_mul_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_mul(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_mul(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_mul(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Self::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_div_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_div(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_div(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_div(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Self::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_rem_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_rem(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_rem(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_rem(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Self::new(overflow_x, overflow_y, overflow_z),
+                )
             }
         }
 
@@ -326,6 +500,68 @@ macro_rules! impl_items {
             #[inline(always)]
             fn min_element_backend(self) -> $Wide {
                 self.x.min(self.y).min(self.z).min(self.w)
+            }
+
+            #[inline(always)]
+            fn overflowing_add_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_add(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_add(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_add(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_add(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_sub_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_sub(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_sub(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_sub(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_sub(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_mul_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_mul(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_mul(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_mul(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_mul(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_div_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_div(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_div(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_div(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_div(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
+
+            #[inline(always)]
+            #[track_caller]
+            fn overflowing_rem_backend(self, rhs: Self) -> (Self, Self) {
+                let (result_x, overflow_x) = self.x.overflowing_rem(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_rem(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_rem(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_rem(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
             }
         }
     };
@@ -484,6 +720,93 @@ mod tests {
                 assert_eq!(
                     vector.min_element(),
                     i32x4::from_array(std::array::from_fn(|lane| vector.lane(lane).min_element()))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_add() {
+        for_types!(|N| {
+            for [a, b] in random_iter::<[Vector<N, i32x4, Unaligned>; 2]>().take(100) {
+                assert_eq!(
+                    a.overflowing_add(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_add(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_add(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_sub() {
+        for_types!(|N| {
+            for [a, b] in random_iter::<[Vector<N, i32x4, Unaligned>; 2]>().take(100) {
+                assert_eq!(
+                    a.overflowing_sub(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_sub(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_sub(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_mul() {
+        for_types!(|N| {
+            for [a, b] in random_iter::<[Vector<N, i32x4, Unaligned>; 2]>().take(100) {
+                assert_eq!(
+                    a.overflowing_mul(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_mul(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_mul(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_overflowing_div() {
+        for_types!(|N| {
+            for [a, b] in random_iter::<[Vector<N, i32x4, Unaligned>; 2]>().take(100) {
+                #[cfg(target_family = "wasm")]
+                let b = b
+                    .simd_eq_mask(Vector::splat(i32x4::ZERO))
+                    .select(Vector::splat(i32x4::ONE), b);
+
+                assert_panic_test_eq!(
+                    a.overflowing_div(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_div(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_div(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_overflowing_rem() {
+        for_types!(|N| {
+            for [a, b] in random_iter::<[Vector<N, i32x4, Unaligned>; 2]>().take(100) {
+                #[cfg(target_family = "wasm")]
+                let b = b
+                    .simd_eq_mask(Vector::splat(i32x4::ZERO))
+                    .select(Vector::splat(i32x4::ONE), b);
+
+                assert_panic_test_eq!(
+                    a.overflowing_rem(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_rem(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_rem(b[i]).1)
+                    )
                 );
             }
         });
