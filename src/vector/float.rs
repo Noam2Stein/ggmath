@@ -742,7 +742,7 @@ where
     #[inline]
     #[must_use]
     pub fn nan_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as FloatVectorBackend<N, A>>::nan_mask(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::nan_mask_backend(self))
     }
 
     /// Returns `true` if all elements are neither infinite nor NaN.
@@ -786,7 +786,7 @@ where
     #[inline]
     #[must_use]
     pub fn finite_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as FloatVectorBackend<N, A>>::finite_mask(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::finite_mask_backend(self))
     }
 
     /// Returns a vector mask where each element is `true` if the corresponding
@@ -809,7 +809,9 @@ where
     #[inline]
     #[must_use]
     pub fn sign_positive_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as FloatVectorBackend<N, A>>::sign_positive_mask(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::sign_positive_mask_backend(
+            self
+        ))
     }
 
     /// Returns a vector mask where each element is `true` if the corresponding
@@ -832,7 +834,9 @@ where
     #[inline]
     #[must_use]
     pub fn sign_negative_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as FloatVectorBackend<N, A>>::sign_negative_mask(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::sign_negative_mask_backend(
+            self
+        ))
     }
 
     /// Returns the maximum elements between `self` and `other`.
@@ -868,7 +872,7 @@ where
             "cannot compare NaN: {self:?}.max({other:?})"
         );
 
-        specialize!(<T as FloatVectorBackend<N, A>>::max(self, other))
+        specialize!(<T as FloatVectorBackend<N, A>>::max_backend(self, other))
     }
 
     /// Returns the minimum elements between `self` and `other`.
@@ -904,7 +908,7 @@ where
             "cannot compare NaN: {self:?}.min({other:?})"
         );
 
-        specialize!(<T as FloatVectorBackend<N, A>>::min(self, other))
+        specialize!(<T as FloatVectorBackend<N, A>>::min_backend(self, other))
     }
 
     /// Clamps the elements of `self` between the elements of `min` and `max`.
@@ -974,7 +978,7 @@ where
     pub fn max_element(self) -> T {
         debug_assert!(!self.is_nan(), "cannot compare NaN: {self:?}.max_element()");
 
-        specialize!(<T as FloatVectorBackend<N, A>>::max_element(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::max_element_backend(self))
     }
 
     /// Returns the minimum element of a vector.
@@ -1005,7 +1009,7 @@ where
     pub fn min_element(self) -> T {
         debug_assert!(!self.is_nan(), "cannot compare NaN: {self:?}.min_element()");
 
-        specialize!(<T as FloatVectorBackend<N, A>>::min_element(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::min_element_backend(self))
     }
 
     /// Returns `self` with a length of no more than `max`.
@@ -1177,7 +1181,7 @@ where
     #[inline]
     #[must_use]
     pub fn abs(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::abs(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::abs_backend(self))
     }
 
     /// Returns the signum of the elements of `self`.
@@ -1205,7 +1209,7 @@ where
     #[inline]
     #[must_use]
     pub fn signum(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::signum(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::signum_backend(self))
     }
 
     /// Returns a vector with the element magnitudes of `self` and the element
@@ -1227,7 +1231,9 @@ where
     #[inline]
     #[must_use]
     pub fn copysign(self, sign: Self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::copysign(self, sign))
+        specialize!(<T as FloatVectorBackend<N, A>>::copysign_backend(
+            self, sign
+        ))
     }
 
     /// Returns the largest integers less than or equal to the elements of
@@ -1247,7 +1253,7 @@ where
     #[inline]
     #[must_use]
     pub fn floor(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::floor(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::floor_backend(self))
     }
 
     /// Returns the smallest integers greater than or equal to the elements of
@@ -1267,7 +1273,7 @@ where
     #[inline]
     #[must_use]
     pub fn ceil(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::ceil(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::ceil_backend(self))
     }
 
     /// Returns the nearest integers to the elements of `self`.
@@ -1287,7 +1293,7 @@ where
     #[inline]
     #[must_use]
     pub fn round(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::round(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::round_backend(self))
     }
 
     /// Returns the integer part of the elements of `self`. This means that
@@ -1307,7 +1313,7 @@ where
     #[inline]
     #[must_use]
     pub fn trunc(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::trunc(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::trunc_backend(self))
     }
 
     /// Returns the fractional part of `self`. Equivalent to
@@ -1363,7 +1369,7 @@ where
     #[inline]
     #[must_use]
     pub fn mul_add(self, a: Self, b: Self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::mul_add(self, a, b))
+        specialize!(<T as FloatVectorBackend<N, A>>::mul_add_backend(self, a, b))
     }
 
     /// Calculates Euclidean division for the elements of `self`.
@@ -1382,7 +1388,9 @@ where
     #[inline]
     #[must_use]
     pub fn div_euclid(self, rhs: Self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::div_euclid(self, rhs))
+        specialize!(<T as FloatVectorBackend<N, A>>::div_euclid_backend(
+            self, rhs
+        ))
     }
 
     /// Calculates Euclidean remainder for the elements of `self`.
@@ -1401,7 +1409,9 @@ where
     #[inline]
     #[must_use]
     pub fn rem_euclid(self, rhs: Self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::rem_euclid(self, rhs))
+        specialize!(<T as FloatVectorBackend<N, A>>::rem_euclid_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `x^n` for the elements of `self`.
@@ -1414,7 +1424,7 @@ where
     #[inline]
     #[must_use]
     pub fn powf(self, n: T) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::powf(self, n))
+        specialize!(<T as FloatVectorBackend<N, A>>::powf_backend(self, n))
     }
 
     /// Returns the square root of the elements of `self`.
@@ -1441,7 +1451,7 @@ where
     #[inline]
     #[must_use]
     pub fn sqrt(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::sqrt(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::sqrt_backend(self))
     }
 
     /// Computes the exponential function `e^x` for the elements of `self`.
@@ -1454,7 +1464,7 @@ where
     #[inline]
     #[must_use]
     pub fn exp(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::exp(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::exp_backend(self))
     }
 
     /// Computes `2^x` for the elements of `self`.
@@ -1467,7 +1477,7 @@ where
     #[inline]
     #[must_use]
     pub fn exp2(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::exp2(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::exp2_backend(self))
     }
 
     /// Computes the natural logarithm for the elements of `self`.
@@ -1480,7 +1490,7 @@ where
     #[inline]
     #[must_use]
     pub fn ln(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::ln(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::ln_backend(self))
     }
 
     /// Computes the base 2 logarithm for the elements of `self`.
@@ -1503,7 +1513,7 @@ where
     #[inline]
     #[must_use]
     pub fn log2(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::log2(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::log2_backend(self))
     }
 
     /// Computes the sine of the elements of `self`.
@@ -1516,7 +1526,7 @@ where
     #[inline]
     #[must_use]
     pub fn sin(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::sin(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::sin_backend(self))
     }
 
     /// Computes the cosine of the elements of `self`.
@@ -1529,7 +1539,7 @@ where
     #[inline]
     #[must_use]
     pub fn cos(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::cos(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::cos_backend(self))
     }
 
     /// Computes the tangent of the elements of `self`.
@@ -1542,7 +1552,7 @@ where
     #[inline]
     #[must_use]
     pub fn tan(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::tan(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::tan_backend(self))
     }
 
     /// Computes the arcsine of the elements of `self`.
@@ -1555,7 +1565,7 @@ where
     #[inline]
     #[must_use]
     pub fn asin(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::asin(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::asin_backend(self))
     }
 
     /// Computes the arccosine of the elements of `self`.
@@ -1568,7 +1578,7 @@ where
     #[inline]
     #[must_use]
     pub fn acos(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::acos(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::acos_backend(self))
     }
 
     /// Computes the arctangent of the elements of `self`.
@@ -1581,7 +1591,7 @@ where
     #[inline]
     #[must_use]
     pub fn atan(self) -> Self {
-        specialize!(<T as FloatVectorBackend<N, A>>::atan(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::atan_backend(self))
     }
 
     /// Simultaneously computes the sine and cosine of the elements of `self`.
@@ -1597,7 +1607,7 @@ where
     #[inline]
     #[must_use]
     pub fn sin_cos(self) -> (Self, Self) {
-        specialize!(<T as FloatVectorBackend<N, A>>::sin_cos(self))
+        specialize!(<T as FloatVectorBackend<N, A>>::sin_cos_backend(self))
     }
 
     /// Returns the vector reflection of `self` off the surface with normal

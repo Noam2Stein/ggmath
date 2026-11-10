@@ -554,13 +554,13 @@ where
 {
     #[inline]
     fn eq(&self, other: &Self) -> bool {
-        specialize!(<T as VectorBackend<N, A>>::eq(self, other))
+        specialize!(<T as VectorBackend<N, A>>::eq_backend(self, other))
     }
 
     #[expect(clippy::partialeq_ne_impl)]
     #[inline]
     fn ne(&self, other: &Self) -> bool {
-        specialize!(<T as VectorBackend<N, A>>::ne(self, other))
+        specialize!(<T as VectorBackend<N, A>>::ne_backend(self, other))
     }
 }
 
@@ -594,7 +594,7 @@ where
 }
 
 macro_rules! impl_unary_operator {
-    ($Op:ident, $op:ident, $(#[$doc:meta])*) => {
+    ($Op:ident, $op:ident, $op_backend:ident, $(#[$doc:meta])*) => {
         impl<const N: usize, T, A: Alignment> $Op for Vector<N, T, A>
         where
             Dim<N>: TwoThreeOrFour,
@@ -606,7 +606,7 @@ macro_rules! impl_unary_operator {
             #[inline]
             #[track_caller]
             fn $op(self) -> Self::Output {
-                specialize!(<T as VectorBackend<N, A>>::$op(self))
+                specialize!(<T as VectorBackend<N, A>>::$op_backend(self))
             }
         }
 
@@ -629,6 +629,7 @@ macro_rules! impl_unary_operator {
 impl_unary_operator!(
     Neg,
     neg,
+    neg_backend,
     /// Performs the unary `-` operation for each vector element.
     ///
     /// # Examples
@@ -648,6 +649,7 @@ impl_unary_operator!(
 impl_unary_operator!(
     Not,
     not,
+    not_backend,
     /// Performs the unary `!` operation for each vector element.
     ///
     /// # Examples
@@ -661,7 +663,7 @@ impl_unary_operator!(
 );
 
 macro_rules! impl_binary_operator {
-    ($Op:ident, $op:ident, $(#[$doc:meta])*, $(#[$doc_scalar:meta])*) => {
+    ($Op:ident, $op:ident, $op_backend:ident, $(#[$doc:meta])*, $(#[$doc_scalar:meta])*) => {
         impl<const N: usize, T, A: Alignment> $Op for Vector<N, T, A>
         where
             Dim<N>: TwoThreeOrFour,
@@ -673,7 +675,7 @@ macro_rules! impl_binary_operator {
             #[inline]
             #[track_caller]
             fn $op(self, rhs: Self) -> Self::Output {
-                specialize!(<T as VectorBackend<N, A>>::$op(self, rhs))
+                specialize!(<T as VectorBackend<N, A>>::$op_backend(self, rhs))
             }
         }
 
@@ -786,6 +788,7 @@ macro_rules! impl_binary_operator {
 impl_binary_operator!(
     Add,
     add,
+    add_backend,
     /// Performs the `+` operation for each vector element.
     ///
     /// # Examples
@@ -825,6 +828,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Sub,
     sub,
+    sub_backend,
     /// Performs the `-` operation for each vector element.
     ///
     /// # Examples
@@ -864,6 +868,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Mul,
     mul,
+    mul_backend,
     /// Performs the `*` operation for each vector element.
     ///
     /// # Examples
@@ -903,6 +908,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Div,
     div,
+    div_backend,
     /// Performs the `/` operation for each vector element.
     ///
     /// # Examples
@@ -942,6 +948,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Rem,
     rem,
+    rem_backend,
     /// Performs the `%` operation for each vector element.
     ///
     /// # Examples
@@ -987,6 +994,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Shl,
     shl,
+    shl_backend,
     /// Performs the `<<` operation for each vector element.
     ///
     /// # Examples
@@ -1027,6 +1035,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Shr,
     shr,
+    shr_backend,
     /// Performs the `>>` operation for each vector element.
     ///
     /// # Examples
@@ -1067,6 +1076,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitAnd,
     bitand,
+    bitand_backend,
     /// Performs the `&` operation for each vector element.
     ///
     /// # Examples
@@ -1098,6 +1108,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitOr,
     bitor,
+    bitor_backend,
     /// Performs the `|` operation for each vector element.
     ///
     /// # Examples
@@ -1129,6 +1140,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitXor,
     bitxor,
+    bitxor_backend,
     /// Performs the `^` operation for each vector element.
     ///
     /// # Examples

@@ -170,7 +170,7 @@ where
     #[inline]
     #[must_use]
     pub fn splat(value: bool) -> Self {
-        specialize!(<T as MaskBackend<N, A>>::splat(value))
+        specialize!(<T as MaskBackend<N, A>>::splat_backend(value))
     }
 
     /// Creates a vector mask by calling function `f` for each element index.
@@ -220,14 +220,14 @@ where
     #[inline]
     #[must_use]
     pub fn from_array(array: [bool; N]) -> Self {
-        specialize!(<T as MaskBackend<N, A>>::from_array(array))
+        specialize!(<T as MaskBackend<N, A>>::from_array_backend(array))
     }
 
     /// Converts the vector mask to an array.
     #[inline]
     #[must_use]
     pub fn to_array(self) -> [bool; N] {
-        specialize!(<T as MaskBackend<N, A>>::to_array(self))
+        specialize!(<T as MaskBackend<N, A>>::to_array_backend(self))
     }
 
     /// Returns the element at the given index.
@@ -239,7 +239,7 @@ where
     #[must_use]
     #[track_caller]
     pub fn get(self, index: usize) -> bool {
-        specialize!(<T as MaskBackend<N, A>>::get(self, index))
+        specialize!(<T as MaskBackend<N, A>>::get_backend(self, index))
     }
 
     /// Sets the element at the given index to `value`.
@@ -250,7 +250,7 @@ where
     #[inline]
     #[track_caller]
     pub fn set(&mut self, index: usize, value: bool) {
-        specialize!(<T as MaskBackend<N, A>>::set(self, index, value))
+        specialize!(<T as MaskBackend<N, A>>::set_backend(self, index, value))
     }
 
     /// Returns `true` if all elements of `self` are `true`.
@@ -269,7 +269,7 @@ where
     #[inline]
     #[must_use]
     pub fn all(self) -> bool {
-        specialize!(<T as MaskBackend<N, A>>::all(self))
+        specialize!(<T as MaskBackend<N, A>>::all_backend(self))
     }
 
     /// Returns `true` if any element of `self` is `true`.
@@ -288,7 +288,7 @@ where
     #[inline]
     #[must_use]
     pub fn any(self) -> bool {
-        specialize!(<T as MaskBackend<N, A>>::any(self))
+        specialize!(<T as MaskBackend<N, A>>::any_backend(self))
     }
 
     /// Selects between the elements of `if_true` and `if_false` based on the
@@ -309,7 +309,9 @@ where
     #[inline]
     #[must_use]
     pub fn select(self, if_true: Vector<N, T, A>, if_false: Vector<N, T, A>) -> Vector<N, T, A> {
-        specialize!(<T as MaskBackend<N, A>>::select(self, if_true, if_false))
+        specialize!(<T as MaskBackend<N, A>>::select_backend(
+            self, if_true, if_false
+        ))
     }
 
     /// Returns an iterator over the vector mask's elements.
@@ -511,13 +513,13 @@ where
 {
     #[inline]
     fn eq(&self, other: &Self) -> bool {
-        specialize!(<T as MaskBackend<N, A>>::eq(self, other))
+        specialize!(<T as MaskBackend<N, A>>::eq_backend(self, other))
     }
 
     #[expect(clippy::partialeq_ne_impl)]
     #[inline]
     fn ne(&self, other: &Self) -> bool {
-        specialize!(<T as MaskBackend<N, A>>::ne(self, other))
+        specialize!(<T as MaskBackend<N, A>>::ne_backend(self, other))
     }
 }
 
@@ -562,7 +564,7 @@ macro_rules! impl_not {
             $(#[$doc])*
             #[inline]
             fn not(self) -> Self::Output {
-                specialize!(<T as MaskBackend<N, A>>::not(self))
+                specialize!(<T as MaskBackend<N, A>>::not_backend(self))
             }
         }
 
@@ -712,7 +714,7 @@ macro_rules! impl_binary_operator {
 impl_binary_operator!(
     BitAnd,
     bitand,
-    bitand,
+    bitand_backend,
     /// Performs the `&` operation for each vector mask element.
     ///
     /// # Examples
@@ -743,7 +745,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitOr,
     bitor,
-    bitor,
+    bitor_backend,
     /// Performs the `|` operation for each vector mask element.
     ///
     /// # Examples
@@ -774,7 +776,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitXor,
     bitxor,
-    bitxor,
+    bitxor_backend,
     /// Performs the `^` operation for each vector mask element.
     ///
     /// # Examples

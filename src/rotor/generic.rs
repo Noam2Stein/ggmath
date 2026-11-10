@@ -44,7 +44,7 @@ where
     where
         T: Neg<Output = T>,
     {
-        specialize_3!(<T as RotorBackend<N, A>>::conjugate(self))
+        specialize_3!(<T as RotorBackend<N, A>>::conjugate_backend(self))
     }
 
     /// Returns the inverse of a rotor.

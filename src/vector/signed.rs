@@ -40,7 +40,9 @@ macro_rules! conflicting_items {
                 "cannot negate MIN: {self:?}.abs()"
             );
 
-            specialize!(<$T as SignedVectorBackend<N, A>>::wrapping_abs(self))
+            specialize!(<$T as SignedVectorBackend<N, A>>::wrapping_abs_backend(
+                self
+            ))
         }
 
         /// Returns the signum of the elements of `self`.
@@ -64,7 +66,7 @@ macro_rules! conflicting_items {
         #[inline]
         #[must_use]
         pub fn signum(self) -> Self {
-            specialize!(<$T as SignedVectorBackend<N, A>>::signum(self))
+            specialize!(<$T as SignedVectorBackend<N, A>>::signum_backend(self))
         }
     };
 }
@@ -102,7 +104,9 @@ where
     #[inline]
     #[must_use]
     pub fn positive_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as SignedVectorBackend<N, A>>::positive_mask(self))
+        specialize!(<T as SignedVectorBackend<N, A>>::positive_mask_backend(
+            self
+        ))
     }
 
     /// Returns a vector mask where each element is `true` if the corresponding
@@ -123,7 +127,9 @@ where
     #[inline]
     #[must_use]
     pub fn negative_mask(self) -> Mask<N, T, A> {
-        specialize!(<T as SignedVectorBackend<N, A>>::negative_mask(self))
+        specialize!(<T as SignedVectorBackend<N, A>>::negative_mask_backend(
+            self
+        ))
     }
 
     /// Returns the bit patterns of `self` reinterpreted as unsigned integers of

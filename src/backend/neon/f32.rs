@@ -14,62 +14,62 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
 
     safe_target_feature! {
         #[inline]
-        fn eq(vector: &Vec3A<f32>, other: &Vec3A<f32>) -> bool {
+        fn eq_backend(vector: &Vec3A<f32>, other: &Vec3A<f32>) -> bool {
             vector.eq_mask(*other).all()
         }
 
         #[inline]
-        fn ne(vector: &Vec3A<f32>, other: &Vec3A<f32>) -> bool {
+        fn ne_backend(vector: &Vec3A<f32>, other: &Vec3A<f32>) -> bool {
             !(vector == other)
         }
 
         #[inline]
-        fn neg(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn neg_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vnegq_f32(vector.0))
         }
 
         #[inline]
-        fn not(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn not_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vreinterpretq_f32_u32(vmvnq_u32(vreinterpretq_u32_f32(vector.0))))
         }
 
         #[inline]
-        fn add(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn add_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vaddq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn sub(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn sub_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vsubq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn mul(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn mul_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vmulq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn div(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn div_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vdivq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn rem(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn rem_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(rem(vector.0, rhs.0))
         }
 
         #[inline]
-        fn shl(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn shl_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::<f32>::from_bits(vector.to_bits() << rhs.to_bits())
         }
 
         #[inline]
-        fn shr(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn shr_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::<f32>::from_bits(vector.to_bits() >> rhs.to_bits())
         }
 
         #[inline]
-        fn bitand(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn bitand_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vreinterpretq_f32_u32(vandq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -77,7 +77,7 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn bitor(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn bitor_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vreinterpretq_f32_u32(vorrq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -85,7 +85,7 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn bitxor(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn bitxor_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vreinterpretq_f32_u32(veorq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -93,44 +93,44 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn element_sum(vector: Vec3A<f32>) -> f32 {
+        fn element_sum_backend(vector: Vec3A<f32>) -> f32 {
             // Add `-0.0` to retain the sign of the left operand. Adding `+0.0`
             // would incorrectly reset the sign when `z` is `-0.0`.
             vaddvq_f32(vsetq_lane_f32(-0.0, vector.0, 3))
         }
 
         #[inline]
-        fn element_product(vector: Vec3A<f32>) -> f32 {
+        fn element_product_backend(vector: Vec3A<f32>) -> f32 {
             vector.x * vector.y * vector.z
         }
 
         #[inline]
-        fn eq_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn eq_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             Mask(vceqq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn ne_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn ne_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             !vector.eq_mask(other)
         }
 
         #[inline]
-        fn lt_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn lt_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             Mask(vcltq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn gt_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn gt_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             Mask(vcgtq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn le_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn le_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             Mask(vcleq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn ge_mask(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
+        fn ge_mask_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Mask3A<f32> {
             Mask(vcgeq_f32(vector.0, other.0))
         }
     }
@@ -142,62 +142,62 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
 
     safe_target_feature! {
         #[inline]
-        fn eq(vector: &Vec4A<f32>, other: &Vec4A<f32>) -> bool {
+        fn eq_backend(vector: &Vec4A<f32>, other: &Vec4A<f32>) -> bool {
             vector.eq_mask(*other).all()
         }
 
         #[inline]
-        fn ne(vector: &Vec4A<f32>, other: &Vec4A<f32>) -> bool {
+        fn ne_backend(vector: &Vec4A<f32>, other: &Vec4A<f32>) -> bool {
             vector.ne_mask(*other).any()
         }
 
         #[inline]
-        fn neg(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn neg_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vnegq_f32(vector.0))
         }
 
         #[inline]
-        fn not(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn not_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vreinterpretq_f32_u32(vmvnq_u32(vreinterpretq_u32_f32(vector.0))))
         }
 
         #[inline]
-        fn add(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn add_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vaddq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn sub(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn sub_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vsubq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn mul(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn mul_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vmulq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn div(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn div_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vdivq_f32(vector.0, rhs.0))
         }
 
         #[inline]
-        fn rem(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn rem_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(rem(vector.0, rhs.0))
         }
 
         #[inline]
-        fn shl(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn shl_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::<f32>::from_bits(vector.to_bits() << rhs.to_bits())
         }
 
         #[inline]
-        fn shr(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn shr_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::<f32>::from_bits(vector.to_bits() >> rhs.to_bits())
         }
 
         #[inline]
-        fn bitand(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn bitand_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vreinterpretq_f32_u32(vandq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -205,7 +205,7 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn bitor(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn bitor_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vreinterpretq_f32_u32(vorrq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -213,7 +213,7 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn bitxor(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn bitxor_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vreinterpretq_f32_u32(veorq_u32(
                 vreinterpretq_u32_f32(vector.0),
                 vreinterpretq_u32_f32(rhs.0))),
@@ -221,45 +221,45 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn element_sum(vector: Vec4A<f32>) -> f32 {
+        fn element_sum_backend(vector: Vec4A<f32>) -> f32 {
             // (a + b) + (c + d)
             vaddv_f32(vpadd_f32(vget_low_f32(vector.0), vget_high_f32(vector.0)))
         }
 
         #[inline]
-        fn element_product(vector: Vec4A<f32>) -> f32 {
+        fn element_product_backend(vector: Vec4A<f32>) -> f32 {
             let bcda = vextq_f32::<1>(vector.0, vector.0);
             let temp = vmulq_f32(vector.0, bcda);
             vgetq_lane_f32::<0>(temp) * vgetq_lane_f32::<2>(temp)
         }
 
         #[inline]
-        fn eq_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn eq_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             Mask(vceqq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn ne_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn ne_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             !vector.eq_mask(other)
         }
 
         #[inline]
-        fn lt_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn lt_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             Mask(vcltq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn gt_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn gt_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             Mask(vcgtq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn le_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn le_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             Mask(vcleq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn ge_mask(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
+        fn ge_mask_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Mask4A<f32> {
             Mask(vcgeq_f32(vector.0, other.0))
         }
     }
@@ -276,14 +276,14 @@ unsafe impl AffineBackend<2, Aligned> for f32 {
 
 impl RotorBackend<3, Aligned> for f32 {
     #[inline]
-    fn conjugate(rotor: Rotor3A<f32>) -> Rotor3A<f32> {
+    fn conjugate_backend(rotor: Rotor3A<f32>) -> Rotor3A<f32> {
         const SIGNS: Vec4A<u32> = Vec4A::<f32>::new(-0.0, -0.0, -0.0, 0.0).to_bits();
 
         Rotor3A::from_vector(Vec4A::<f32>::from_bits(rotor.0.to_bits() ^ SIGNS))
     }
 
     #[inline]
-    fn mul(rotor: Rotor3A<f32>, rhs: Rotor3A<f32>) -> Rotor3A<f32> {
+    fn mul_backend(rotor: Rotor3A<f32>, rhs: Rotor3A<f32>) -> Rotor3A<f32> {
         const PNPN: Vec4A<f32> = Vec4A::new(0.0, -0.0, 0.0, -0.0);
         const PPNN: Vec4A<f32> = Vec4A::new(0.0, 0.0, -0.0, -0.0);
         const NPPN: Vec4A<f32> = Vec4A::new(-0.0, 0.0, 0.0, -0.0);
@@ -309,7 +309,7 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
 
     safe_target_feature! {
         #[inline]
-        fn from_array(array: [bool; 3]) -> Mask3A<f32> {
+        fn from_array_backend(array: [bool; 3]) -> Mask3A<f32> {
             // SAFETY: Both types accept all bit-patterns.
             Mask(unsafe {
                 transmute::<Repr4<i32>, uint32x4_t>(Repr4(
@@ -322,12 +322,12 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn splat(value: bool) -> Mask3A<f32> {
+        fn splat_backend(value: bool) -> Mask3A<f32> {
             Mask(vdupq_n_u32(-(value as i32) as u32))
         }
 
         #[inline]
-        fn to_array(mask: Mask3A<f32>) -> [bool; 3] {
+        fn to_array_backend(mask: Mask3A<f32>) -> [bool; 3] {
             [
                 vgetq_lane_u32::<0>(mask.0) != 0,
                 vgetq_lane_u32::<1>(mask.0) != 0,
@@ -336,7 +336,7 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn all(mask: Mask3A<f32>) -> bool {
+        fn all_backend(mask: Mask3A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b001, 0b010, 0b100, 0]) };
 
@@ -348,7 +348,7 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn any(mask: Mask3A<f32>) -> bool {
+        fn any_backend(mask: Mask3A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b001, 0b010, 0b100, 0]) };
 
@@ -360,12 +360,12 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn select(mask: Mask3A<f32>, if_true: Vec3A<f32>, if_false: Vec3A<f32>) -> Vec3A<f32> {
+        fn select_backend(mask: Mask3A<f32>, if_true: Vec3A<f32>, if_false: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vbslq_f32(mask.0, if_true.0, if_false.0))
         }
 
         #[inline]
-        fn get(mask: Mask3A<f32>, index: usize) -> bool {
+        fn get_backend(mask: Mask3A<f32>, index: usize) -> bool {
             match index {
                 0 => vgetq_lane_u32::<0>(mask.0) != 0,
                 1 => vgetq_lane_u32::<1>(mask.0) != 0,
@@ -375,7 +375,7 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn set(mask: &mut Mask3A<f32>, index: usize, value: bool) {
+        fn set_backend(mask: &mut Mask3A<f32>, index: usize, value: bool) {
             let value = -(value as i32) as u32;
             mask.0 = match index {
                 0 => vsetq_lane_u32::<0>(value, mask.0),
@@ -386,7 +386,7 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn eq(mask: &Mask3A<f32>, other: &Mask3A<f32>) -> bool {
+        fn eq_backend(mask: &Mask3A<f32>, other: &Mask3A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b001, 0b010, 0b100, 0]) };
 
@@ -398,27 +398,27 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
         }
 
         #[inline]
-        fn ne(mask: &Mask3A<f32>, other: &Mask3A<f32>) -> bool {
+        fn ne_backend(mask: &Mask3A<f32>, other: &Mask3A<f32>) -> bool {
             !(mask == other)
         }
 
         #[inline]
-        fn not(mask: Mask3A<f32>) -> Mask3A<f32> {
+        fn not_backend(mask: Mask3A<f32>) -> Mask3A<f32> {
             Mask(vmvnq_u32(mask.0))
         }
 
         #[inline]
-        fn bitand(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
+        fn bitand_backend(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
             Mask(vandq_u32(mask.0, rhs.0))
         }
 
         #[inline]
-        fn bitor(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
+        fn bitor_backend(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
             Mask(vorrq_u32(mask.0, rhs.0))
         }
 
         #[inline]
-        fn bitxor(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
+        fn bitxor_backend(mask: Mask3A<f32>, rhs: Mask3A<f32>) -> Mask3A<f32> {
             Mask(veorq_u32(mask.0, rhs.0))
         }
     }
@@ -430,7 +430,7 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
 
     safe_target_feature! {
         #[inline]
-        fn from_array(array: [bool; 4]) -> Mask4A<f32> {
+        fn from_array_backend(array: [bool; 4]) -> Mask4A<f32> {
             // SAFETY: Both types accept all bit-patterns.
             Mask(unsafe {
                 transmute::<Repr4<i32>, uint32x4_t>(Repr4(
@@ -443,12 +443,12 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn splat(value: bool) -> Mask4A<f32> {
+        fn splat_backend(value: bool) -> Mask4A<f32> {
             Mask(vdupq_n_u32(-(value as i32) as u32))
         }
 
         #[inline]
-        fn to_array(mask: Mask4A<f32>) -> [bool; 4] {
+        fn to_array_backend(mask: Mask4A<f32>) -> [bool; 4] {
             [
                 vgetq_lane_u32::<0>(mask.0) != 0,
                 vgetq_lane_u32::<1>(mask.0) != 0,
@@ -458,7 +458,7 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn all(mask: Mask4A<f32>) -> bool {
+        fn all_backend(mask: Mask4A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b0001, 0b0010, 0b0100, 0b1000]) };
 
@@ -470,7 +470,7 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn any(mask: Mask4A<f32>) -> bool {
+        fn any_backend(mask: Mask4A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b0001, 0b0010, 0b0100, 0b1000]) };
 
@@ -482,12 +482,12 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn select(mask: Mask4A<f32>, if_true: Vec4A<f32>, if_false: Vec4A<f32>) -> Vec4A<f32> {
+        fn select_backend(mask: Mask4A<f32>, if_true: Vec4A<f32>, if_false: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vbslq_f32(mask.0, if_true.0, if_false.0))
         }
 
         #[inline]
-        fn get(mask: Mask4A<f32>, index: usize) -> bool {
+        fn get_backend(mask: Mask4A<f32>, index: usize) -> bool {
             match index {
                 0 => vgetq_lane_u32::<0>(mask.0) != 0,
                 1 => vgetq_lane_u32::<1>(mask.0) != 0,
@@ -498,7 +498,7 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn set(mask: &mut Mask4A<f32>, index: usize, value: bool) {
+        fn set_backend(mask: &mut Mask4A<f32>, index: usize, value: bool) {
             let value = -(value as i32) as u32;
             mask.0 = match index {
                 0 => vsetq_lane_u32::<0>(value, mask.0),
@@ -510,7 +510,7 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn eq(mask: &Mask4A<f32>, other: &Mask4A<f32>) -> bool {
+        fn eq_backend(mask: &Mask4A<f32>, other: &Mask4A<f32>) -> bool {
             // SAFETY: Both types accept all bit-patterns.
             const MASK: uint32x4_t = unsafe { transmute::<[u32; 4], uint32x4_t>([0b0001, 0b0010, 0b0100, 0b1000]) };
 
@@ -522,27 +522,27 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
         }
 
         #[inline]
-        fn ne(mask: &Mask4A<f32>, other: &Mask4A<f32>) -> bool {
+        fn ne_backend(mask: &Mask4A<f32>, other: &Mask4A<f32>) -> bool {
             !(mask == other)
         }
 
         #[inline]
-        fn not(mask: Mask4A<f32>) -> Mask4A<f32> {
+        fn not_backend(mask: Mask4A<f32>) -> Mask4A<f32> {
             Mask(vmvnq_u32(mask.0))
         }
 
         #[inline]
-        fn bitand(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
+        fn bitand_backend(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
             Mask(vandq_u32(mask.0, rhs.0))
         }
 
         #[inline]
-        fn bitor(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
+        fn bitor_backend(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
             Mask(vorrq_u32(mask.0, rhs.0))
         }
 
         #[inline]
-        fn bitxor(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
+        fn bitxor_backend(mask: Mask4A<f32>, rhs: Mask4A<f32>) -> Mask4A<f32> {
             Mask(veorq_u32(mask.0, rhs.0))
         }
     }
@@ -551,87 +551,87 @@ unsafe impl MaskBackend<4, Aligned> for f32 {
 impl FloatVectorBackend<3, Aligned> for f32 {
     safe_target_feature! {
         #[inline]
-        fn nan_mask(vector: Vec3A<f32>) -> Mask3A<f32> {
+        fn nan_mask_backend(vector: Vec3A<f32>) -> Mask3A<f32> {
             Mask(nan_mask(vector.0))
         }
 
         #[inline]
-        fn finite_mask(vector: Vec3A<f32>) -> Mask3A<f32> {
+        fn finite_mask_backend(vector: Vec3A<f32>) -> Mask3A<f32> {
             Mask(finite_mask(vector.0))
         }
 
         #[inline]
-        fn sign_positive_mask(vector: Vec3A<f32>) -> Mask3A<f32> {
+        fn sign_positive_mask_backend(vector: Vec3A<f32>) -> Mask3A<f32> {
             Mask(sign_positive_mask(vector.0))
         }
 
         #[inline]
-        fn sign_negative_mask(vector: Vec3A<f32>) -> Mask3A<f32> {
+        fn sign_negative_mask_backend(vector: Vec3A<f32>) -> Mask3A<f32> {
             Mask(sign_negative_mask(vector.0))
         }
 
         #[inline]
-        fn max(vector: Vec3A<f32>, other: Vec3A<f32>) -> Vec3A<f32> {
+        fn max_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vmaxq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn min(vector: Vec3A<f32>, other: Vec3A<f32>) -> Vec3A<f32> {
+        fn min_backend(vector: Vec3A<f32>, other: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vminq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn abs(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn abs_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vabsq_f32(vector.0))
         }
 
         #[inline]
-        fn signum(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn signum_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(signum(vector.0))
         }
 
         #[inline]
-        fn copysign(vector: Vec3A<f32>, sign: Vec3A<f32>) -> Vec3A<f32> {
+        fn copysign_backend(vector: Vec3A<f32>, sign: Vec3A<f32>) -> Vec3A<f32> {
             Vector(copysign(vector.0, sign.0))
         }
 
         #[inline]
-        fn max_element(vector: Vec3A<f32>) -> f32 {
+        fn max_element_backend(vector: Vec3A<f32>) -> f32 {
             vmaxvq_f32(vsetq_lane_f32::<3>(f32::NEG_INFINITY, vector.0))
         }
 
         #[inline]
-        fn min_element(vector: Vec3A<f32>) -> f32 {
+        fn min_element_backend(vector: Vec3A<f32>) -> f32 {
             vminvq_f32(vsetq_lane_f32::<3>(f32::INFINITY, vector.0))
         }
 
         #[inline(always)]
-        fn floor(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn floor_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vrndmq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn ceil(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn ceil_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vrndpq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn round(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn round_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vrndaq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn trunc(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn trunc_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vrndq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn mul_add(vector: Vec3A<f32>, a: Vec3A<f32>, b: Vec3A<f32>) -> Vec3A<f32> {
+        fn mul_add_backend(vector: Vec3A<f32>, a: Vec3A<f32>, b: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vfmaq_f32(b.0, vector.0, a.0))
         }
 
         #[inline(always)]
-        fn div_euclid(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn div_euclid_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(
                 vector.x.div_euclid(rhs.x),
                 vector.y.div_euclid(rhs.y),
@@ -640,7 +640,7 @@ impl FloatVectorBackend<3, Aligned> for f32 {
         }
 
         #[inline(always)]
-        fn rem_euclid(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        fn rem_euclid_backend(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(
                 vector.x.rem_euclid(rhs.x),
                 vector.y.rem_euclid(rhs.y),
@@ -649,67 +649,67 @@ impl FloatVectorBackend<3, Aligned> for f32 {
         }
 
         #[inline(always)]
-        fn powf(vector: Vec3A<f32>, n: f32) -> Vec3A<f32> {
+        fn powf_backend(vector: Vec3A<f32>, n: f32) -> Vec3A<f32> {
             Vec3A::new(vector.x.powf(n), vector.y.powf(n), vector.z.powf(n))
         }
 
         #[inline(always)]
-        fn sqrt(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn sqrt_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vector(vsqrtq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn exp(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn exp_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.exp(), vector.y.exp(), vector.z.exp())
         }
 
         #[inline(always)]
-        fn exp2(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn exp2_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.exp2(), vector.y.exp2(), vector.z.exp2())
         }
 
         #[inline(always)]
-        fn ln(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn ln_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.ln(), vector.y.ln(), vector.z.ln())
         }
 
         #[inline(always)]
-        fn log2(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn log2_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.log2(), vector.y.log2(), vector.z.log2())
         }
 
         #[inline(always)]
-        fn sin(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn sin_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.sin(), vector.y.sin(), vector.z.sin())
         }
 
         #[inline(always)]
-        fn cos(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn cos_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.cos(), vector.y.cos(), vector.z.cos())
         }
 
         #[inline(always)]
-        fn tan(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn tan_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.tan(), vector.y.tan(), vector.z.tan())
         }
 
         #[inline(always)]
-        fn asin(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn asin_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.asin(), vector.y.asin(), vector.z.asin())
         }
 
         #[inline(always)]
-        fn acos(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn acos_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.acos(), vector.y.acos(), vector.z.acos())
         }
 
         #[inline(always)]
-        fn atan(vector: Vec3A<f32>) -> Vec3A<f32> {
+        fn atan_backend(vector: Vec3A<f32>) -> Vec3A<f32> {
             Vec3A::new(vector.x.atan(), vector.y.atan(), vector.z.atan())
         }
 
         #[inline(always)]
-        fn sin_cos(vector: Vec3A<f32>) -> (Vec3A<f32>, Vec3A<f32>) {
+        fn sin_cos_backend(vector: Vec3A<f32>) -> (Vec3A<f32>, Vec3A<f32>) {
             let x_sin_cos = vector.x.sin_cos();
             let y_sin_cos = vector.y.sin_cos();
             let z_sin_cos = vector.z.sin_cos();
@@ -724,87 +724,87 @@ impl FloatVectorBackend<3, Aligned> for f32 {
 impl FloatVectorBackend<4, Aligned> for f32 {
     safe_target_feature! {
         #[inline]
-        fn nan_mask(vector: Vec4A<f32>) -> Mask4A<f32> {
+        fn nan_mask_backend(vector: Vec4A<f32>) -> Mask4A<f32> {
             Mask(nan_mask(vector.0))
         }
 
         #[inline]
-        fn finite_mask(vector: Vec4A<f32>) -> Mask4A<f32> {
+        fn finite_mask_backend(vector: Vec4A<f32>) -> Mask4A<f32> {
             Mask(finite_mask(vector.0))
         }
 
         #[inline]
-        fn sign_positive_mask(vector: Vec4A<f32>) -> Mask4A<f32> {
+        fn sign_positive_mask_backend(vector: Vec4A<f32>) -> Mask4A<f32> {
             Mask(sign_positive_mask(vector.0))
         }
 
         #[inline]
-        fn sign_negative_mask(vector: Vec4A<f32>) -> Mask4A<f32> {
+        fn sign_negative_mask_backend(vector: Vec4A<f32>) -> Mask4A<f32> {
             Mask(sign_negative_mask(vector.0))
         }
 
         #[inline]
-        fn max(vector: Vec4A<f32>, other: Vec4A<f32>) -> Vec4A<f32> {
+        fn max_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vmaxq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn min(vector: Vec4A<f32>, other: Vec4A<f32>) -> Vec4A<f32> {
+        fn min_backend(vector: Vec4A<f32>, other: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vminq_f32(vector.0, other.0))
         }
 
         #[inline]
-        fn abs(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn abs_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vabsq_f32(vector.0))
         }
 
         #[inline]
-        fn signum(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn signum_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(signum(vector.0))
         }
 
         #[inline]
-        fn copysign(vector: Vec4A<f32>, sign: Vec4A<f32>) -> Vec4A<f32> {
+        fn copysign_backend(vector: Vec4A<f32>, sign: Vec4A<f32>) -> Vec4A<f32> {
             Vector(copysign(vector.0, sign.0))
         }
 
         #[inline]
-        fn max_element(vector: Vec4A<f32>) -> f32 {
+        fn max_element_backend(vector: Vec4A<f32>) -> f32 {
             vmaxvq_f32(vector.0)
         }
 
         #[inline]
-        fn min_element(vector: Vec4A<f32>) -> f32 {
+        fn min_element_backend(vector: Vec4A<f32>) -> f32 {
             vminvq_f32(vector.0)
         }
 
         #[inline(always)]
-        fn floor(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn floor_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vrndmq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn ceil(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn ceil_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vrndpq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn round(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn round_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vrndaq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn trunc(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn trunc_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vrndq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn mul_add(vector: Vec4A<f32>, a: Vec4A<f32>, b: Vec4A<f32>) -> Vec4A<f32> {
+        fn mul_add_backend(vector: Vec4A<f32>, a: Vec4A<f32>, b: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vfmaq_f32(b.0, vector.0, a.0))
         }
 
         #[inline(always)]
-        fn div_euclid(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn div_euclid_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(
                 vector.x.div_euclid(rhs.x),
                 vector.y.div_euclid(rhs.y),
@@ -814,7 +814,7 @@ impl FloatVectorBackend<4, Aligned> for f32 {
         }
 
         #[inline(always)]
-        fn rem_euclid(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
+        fn rem_euclid_backend(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(
                 vector.x.rem_euclid(rhs.x),
                 vector.y.rem_euclid(rhs.y),
@@ -824,67 +824,67 @@ impl FloatVectorBackend<4, Aligned> for f32 {
         }
 
         #[inline(always)]
-        fn powf(vector: Vec4A<f32>, n: f32) -> Vec4A<f32> {
+        fn powf_backend(vector: Vec4A<f32>, n: f32) -> Vec4A<f32> {
             Vec4A::new(vector.x.powf(n), vector.y.powf(n), vector.z.powf(n), vector.w.powf(n))
         }
 
         #[inline(always)]
-        fn sqrt(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn sqrt_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vector(vsqrtq_f32(vector.0))
         }
 
         #[inline(always)]
-        fn exp(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn exp_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.exp(), vector.y.exp(), vector.z.exp(), vector.w.exp())
         }
 
         #[inline(always)]
-        fn exp2(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn exp2_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.exp2(), vector.y.exp2(), vector.z.exp2(), vector.w.exp2())
         }
 
         #[inline(always)]
-        fn ln(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn ln_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.ln(), vector.y.ln(), vector.z.ln(), vector.w.ln())
         }
 
         #[inline(always)]
-        fn log2(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn log2_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.log2(), vector.y.log2(), vector.z.log2(), vector.w.log2())
         }
 
         #[inline(always)]
-        fn sin(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn sin_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.sin(), vector.y.sin(), vector.z.sin(), vector.w.sin())
         }
 
         #[inline(always)]
-        fn cos(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn cos_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.cos(), vector.y.cos(), vector.z.cos(), vector.w.cos())
         }
 
         #[inline(always)]
-        fn tan(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn tan_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.tan(), vector.y.tan(), vector.z.tan(), vector.w.tan())
         }
 
         #[inline(always)]
-        fn asin(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn asin_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.asin(), vector.y.asin(), vector.z.asin(), vector.w.asin())
         }
 
         #[inline(always)]
-        fn acos(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn acos_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.acos(), vector.y.acos(), vector.z.acos(), vector.w.acos())
         }
 
         #[inline(always)]
-        fn atan(vector: Vec4A<f32>) -> Vec4A<f32> {
+        fn atan_backend(vector: Vec4A<f32>) -> Vec4A<f32> {
             Vec4A::new(vector.x.atan(), vector.y.atan(), vector.z.atan(), vector.w.atan())
         }
 
         #[inline(always)]
-        fn sin_cos(vector: Vec4A<f32>) -> (Vec4A<f32>, Vec4A<f32>) {
+        fn sin_cos_backend(vector: Vec4A<f32>) -> (Vec4A<f32>, Vec4A<f32>) {
             let x_sin_cos = vector.x.sin_cos();
             let y_sin_cos = vector.y.sin_cos();
             let z_sin_cos = vector.z.sin_cos();

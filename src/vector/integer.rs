@@ -38,7 +38,7 @@ macro_rules! conflicting_items {
         #[inline]
         #[must_use]
         pub fn max(self, other: Self) -> Self {
-            specialize!(<$T as IntegerVectorBackend<N, A>>::max(self, other))
+            specialize!(<$T as IntegerVectorBackend<N, A>>::max_backend(self, other))
         }
 
         /// Returns the minimum elements between `self` and `other`.
@@ -59,7 +59,7 @@ macro_rules! conflicting_items {
         #[inline]
         #[must_use]
         pub fn min(self, other: Self) -> Self {
-            specialize!(<$T as IntegerVectorBackend<N, A>>::min(self, other))
+            specialize!(<$T as IntegerVectorBackend<N, A>>::min_backend(self, other))
         }
 
         /// Clamps the elements of `self` between the elements of `min` and
@@ -116,7 +116,9 @@ macro_rules! conflicting_items {
         #[inline]
         #[must_use]
         pub fn max_element(self) -> $T {
-            specialize!(<$T as IntegerVectorBackend<N, A>>::max_element(self))
+            specialize!(<$T as IntegerVectorBackend<N, A>>::max_element_backend(
+                self
+            ))
         }
 
         /// Returns the minimum element of a vector.
@@ -134,7 +136,9 @@ macro_rules! conflicting_items {
         #[inline]
         #[must_use]
         pub fn min_element(self) -> $T {
-            specialize!(<$T as IntegerVectorBackend<N, A>>::min_element(self))
+            specialize!(<$T as IntegerVectorBackend<N, A>>::min_element_backend(
+                self
+            ))
         }
     };
 }
@@ -158,21 +162,27 @@ where
     #[inline]
     #[must_use]
     pub fn checked_add(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_add(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::checked_add_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self - rhs`, returning `None` if overflow occured.
     #[inline]
     #[must_use]
     pub fn checked_sub(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_sub(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::checked_sub_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self * rhs`, returning `None` if overflow occured.
     #[inline]
     #[must_use]
     pub fn checked_mul(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_mul(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::checked_mul_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self / rhs`, returning `None` if overflow or division
@@ -180,7 +190,9 @@ where
     #[inline]
     #[must_use]
     pub fn checked_div(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_div(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::checked_div_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self % rhs`, returning `None` if overflow or division
@@ -188,7 +200,9 @@ where
     #[inline]
     #[must_use]
     pub fn checked_rem(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self + rhs`, saturating at the numeric bounds instead of
@@ -196,7 +210,9 @@ where
     #[inline]
     #[must_use]
     pub fn saturating_add(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_add(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_add_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self - rhs`, saturating at the numeric bounds instead of
@@ -204,7 +220,9 @@ where
     #[inline]
     #[must_use]
     pub fn saturating_sub(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_sub(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_sub_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self * rhs`, saturating at the numeric bounds instead of
@@ -212,7 +230,9 @@ where
     #[inline]
     #[must_use]
     pub fn saturating_mul(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_mul(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_mul_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self / rhs`, saturating at the numeric bounds instead of
@@ -225,28 +245,36 @@ where
     #[must_use]
     #[track_caller]
     pub fn saturating_div(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_div(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::saturating_div_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self + rhs`, wrapping around at the boundary of the type.
     #[inline]
     #[must_use]
     pub fn wrapping_add(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_add(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_add_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self - rhs`, wrapping around at the boundary of the type.
     #[inline]
     #[must_use]
     pub fn wrapping_sub(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_sub(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_sub_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self * rhs`, wrapping around at the boundary of the type.
     #[inline]
     #[must_use]
     pub fn wrapping_mul(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_mul(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_mul_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self / rhs`, wrapping around at the boundary of the type.
@@ -258,7 +286,9 @@ where
     #[must_use]
     #[track_caller]
     pub fn wrapping_div(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_div(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_div_backend(
+            self, rhs
+        ))
     }
 
     /// Computes `self % rhs`, wrapping around at the boundary of the type.
@@ -270,7 +300,9 @@ where
     #[must_use]
     #[track_caller]
     pub fn wrapping_rem(self, rhs: Self) -> Self {
-        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_rem(self, rhs))
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_rem_backend(
+            self, rhs
+        ))
     }
 }
 

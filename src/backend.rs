@@ -54,105 +54,105 @@ where
     /// bit-patterns.
     type Inner: Copy;
 
-    fn eq(vector: &Vector<N, Self, A>, other: &Vector<N, Self, A>) -> bool
+    fn eq_backend(vector: &Vector<N, Self, A>, other: &Vector<N, Self, A>) -> bool
     where
         Self: Element + PartialEq;
 
-    fn ne(vector: &Vector<N, Self, A>, other: &Vector<N, Self, A>) -> bool
+    fn ne_backend(vector: &Vector<N, Self, A>, other: &Vector<N, Self, A>) -> bool
     where
         Self: Element + PartialEq;
 
     #[track_caller]
-    fn neg(vector: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn neg_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Neg<Output = Self>;
 
     #[track_caller]
-    fn not(vector: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn not_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Not<Output = Self>;
 
     #[track_caller]
-    fn add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn add_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Add<Output = Self>;
 
     #[track_caller]
-    fn sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn sub_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Sub<Output = Self>;
 
     #[track_caller]
-    fn mul(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn mul_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Mul<Output = Self>;
 
     #[track_caller]
-    fn div(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn div_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Div<Output = Self>;
 
     #[track_caller]
-    fn rem(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn rem_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Rem<Output = Self>;
 
     #[track_caller]
-    fn shl(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn shl_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Shl<Output = Self>;
 
     #[track_caller]
-    fn shr(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn shr_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + Shr<Output = Self>;
 
     #[track_caller]
-    fn bitand(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn bitand_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + BitAnd<Output = Self>;
 
     #[track_caller]
-    fn bitor(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn bitor_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + BitOr<Output = Self>;
 
     #[track_caller]
-    fn bitxor(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    fn bitxor_backend(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
     where
         Self: Element + BitXor<Output = Self>;
 
     #[track_caller]
-    fn element_sum(vector: Vector<N, Self, A>) -> Self
+    fn element_sum_backend(vector: Vector<N, Self, A>) -> Self
     where
         Self: Element + Add<Output = Self>;
 
     #[track_caller]
-    fn element_product(vector: Vector<N, Self, A>) -> Self
+    fn element_product_backend(vector: Vector<N, Self, A>) -> Self
     where
         Self: Element + Mul<Output = Self>;
 
-    fn eq_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn eq_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialEq;
 
-    fn ne_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn ne_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialEq;
 
-    fn lt_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn lt_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialOrd;
 
-    fn gt_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn gt_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialOrd;
 
-    fn le_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn le_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialOrd;
 
-    fn ge_mask(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
+    fn ge_mask_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element + PartialOrd;
 }
@@ -177,12 +177,12 @@ where
     Dim<N>: Three,
 {
     #[track_caller]
-    fn conjugate(rotor: Rotor<N, Self, A>) -> Rotor<N, Self, A>
+    fn conjugate_backend(rotor: Rotor<N, Self, A>) -> Rotor<N, Self, A>
     where
         Self: Element + Neg<Output = Self>;
 
     #[track_caller]
-    fn mul(rotor: Rotor<N, Self, A>, rhs: Rotor<N, Self, A>) -> Rotor<N, Self, A>
+    fn mul_backend(rotor: Rotor<N, Self, A>, rhs: Rotor<N, Self, A>) -> Rotor<N, Self, A>
     where
         Self: Element
             + Neg<Output = Self>
@@ -211,27 +211,27 @@ where
     /// bit-pattern.
     type Inner: Send + Sync + Copy;
 
-    fn from_array(array: [bool; N]) -> Mask<N, Self, A>
+    fn from_array_backend(array: [bool; N]) -> Mask<N, Self, A>
     where
         Self: Element;
 
-    fn splat(value: bool) -> Mask<N, Self, A>
+    fn splat_backend(value: bool) -> Mask<N, Self, A>
     where
         Self: Element;
 
-    fn to_array(mask: Mask<N, Self, A>) -> [bool; N]
+    fn to_array_backend(mask: Mask<N, Self, A>) -> [bool; N]
     where
         Self: Element;
 
-    fn all(mask: Mask<N, Self, A>) -> bool
+    fn all_backend(mask: Mask<N, Self, A>) -> bool
     where
         Self: Element;
 
-    fn any(mask: Mask<N, Self, A>) -> bool
+    fn any_backend(mask: Mask<N, Self, A>) -> bool
     where
         Self: Element;
 
-    fn select(
+    fn select_backend(
         mask: Mask<N, Self, A>,
         if_true: Vector<N, Self, A>,
         if_false: Vector<N, Self, A>,
@@ -240,36 +240,36 @@ where
         Self: Element;
 
     #[track_caller]
-    fn get(mask: Mask<N, Self, A>, index: usize) -> bool
+    fn get_backend(mask: Mask<N, Self, A>, index: usize) -> bool
     where
         Self: Element;
 
     #[track_caller]
-    fn set(mask: &mut Mask<N, Self, A>, index: usize, value: bool)
+    fn set_backend(mask: &mut Mask<N, Self, A>, index: usize, value: bool)
     where
         Self: Element;
 
-    fn eq(mask: &Mask<N, Self, A>, other: &Mask<N, Self, A>) -> bool
+    fn eq_backend(mask: &Mask<N, Self, A>, other: &Mask<N, Self, A>) -> bool
     where
         Self: Element;
 
-    fn ne(mask: &Mask<N, Self, A>, other: &Mask<N, Self, A>) -> bool
+    fn ne_backend(mask: &Mask<N, Self, A>, other: &Mask<N, Self, A>) -> bool
     where
         Self: Element;
 
-    fn not(mask: Mask<N, Self, A>) -> Mask<N, Self, A>
+    fn not_backend(mask: Mask<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element;
 
-    fn bitand(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
+    fn bitand_backend(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element;
 
-    fn bitor(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
+    fn bitor_backend(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element;
 
-    fn bitxor(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
+    fn bitxor_backend(mask: Mask<N, Self, A>, rhs: Mask<N, Self, A>) -> Mask<N, Self, A>
     where
         Self: Element;
 }
@@ -278,143 +278,177 @@ pub(crate) trait FloatVectorBackend<const N: usize, A: Alignment>: Element
 where
     Dim<N>: TwoThreeOrFour,
 {
-    fn nan_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn nan_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
-    fn finite_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn finite_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
-    fn sign_positive_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn sign_positive_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
-    fn sign_negative_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn sign_negative_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
-    fn max(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn max_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn min(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn min_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn max_element(vector: Vector<N, Self, A>) -> Self;
+    fn max_element_backend(vector: Vector<N, Self, A>) -> Self;
 
-    fn min_element(vector: Vector<N, Self, A>) -> Self;
+    fn min_element_backend(vector: Vector<N, Self, A>) -> Self;
 
-    fn abs(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn abs_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn signum(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn signum_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn copysign(vector: Vector<N, Self, A>, sign: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn copysign_backend(vector: Vector<N, Self, A>, sign: Vector<N, Self, A>)
+    -> Vector<N, Self, A>;
 
-    fn floor(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn floor_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn ceil(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn ceil_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn round(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn round_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn trunc(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn trunc_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn mul_add(
+    fn mul_add_backend(
         vector: Vector<N, Self, A>,
         a: Vector<N, Self, A>,
         b: Vector<N, Self, A>,
     ) -> Vector<N, Self, A>;
 
-    fn div_euclid(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn div_euclid_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn rem_euclid(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn rem_euclid_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn powf(vector: Vector<N, Self, A>, n: Self) -> Vector<N, Self, A>;
+    fn powf_backend(vector: Vector<N, Self, A>, n: Self) -> Vector<N, Self, A>;
 
-    fn sqrt(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn sqrt_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn exp(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn exp_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn exp2(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn exp2_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn ln(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn ln_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn log2(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn log2_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn sin(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn sin_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn cos(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn cos_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn tan(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn tan_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn asin(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn asin_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn acos(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn acos_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn atan(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn atan_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn sin_cos(vector: Vector<N, Self, A>) -> (Vector<N, Self, A>, Vector<N, Self, A>);
+    fn sin_cos_backend(vector: Vector<N, Self, A>) -> (Vector<N, Self, A>, Vector<N, Self, A>);
 }
 
 pub(crate) trait IntegerVectorBackend<const N: usize, A: Alignment>: Element
 where
     Dim<N>: TwoThreeOrFour,
 {
-    fn max(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn max_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn min(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn min_backend(vector: Vector<N, Self, A>, other: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn max_element(vector: Vector<N, Self, A>) -> Self;
+    fn max_element_backend(vector: Vector<N, Self, A>) -> Self;
 
-    fn min_element(vector: Vector<N, Self, A>) -> Self;
+    fn min_element_backend(vector: Vector<N, Self, A>) -> Self;
 
-    fn checked_add(
+    fn checked_add_backend(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> Option<Vector<N, Self, A>>;
 
-    fn checked_sub(
+    fn checked_sub_backend(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> Option<Vector<N, Self, A>>;
 
-    fn checked_mul(
+    fn checked_mul_backend(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> Option<Vector<N, Self, A>>;
 
-    fn checked_div(
+    fn checked_div_backend(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> Option<Vector<N, Self, A>>;
 
-    fn checked_rem(
+    fn checked_rem_backend(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> Option<Vector<N, Self, A>>;
 
-    fn saturating_add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn saturating_add_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn saturating_sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn saturating_sub_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn saturating_mul(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn saturating_mul_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
     #[track_caller]
-    fn saturating_div(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn saturating_div_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn wrapping_add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_add_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn wrapping_sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_sub_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
-    fn wrapping_mul(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_mul_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
     #[track_caller]
-    fn wrapping_div(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_div_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 
     #[track_caller]
-    fn wrapping_rem(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_rem_backend(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> Vector<N, Self, A>;
 }
 
 pub(crate) trait SignedVectorBackend<const N: usize, A: Alignment>: Element
 where
     Dim<N>: TwoThreeOrFour,
 {
-    fn wrapping_abs(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn wrapping_abs_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn signum(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+    fn signum_backend(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
-    fn positive_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn positive_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
-    fn negative_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+    fn negative_mask_backend(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 }
 
 impl DefaultBackend<2, Aligned> for f32 {}
@@ -457,7 +491,7 @@ where
     type Inner = Repr2<T>;
 
     #[inline]
-    fn eq(vector: &Vector<2, Self, A>, other: &Vector<2, Self, A>) -> bool
+    fn eq_backend(vector: &Vector<2, Self, A>, other: &Vector<2, Self, A>) -> bool
     where
         Self: PartialEq,
     {
@@ -465,7 +499,7 @@ where
     }
 
     #[inline]
-    fn ne(vector: &Vector<2, Self, A>, other: &Vector<2, Self, A>) -> bool
+    fn ne_backend(vector: &Vector<2, Self, A>, other: &Vector<2, Self, A>) -> bool
     where
         Self: PartialEq,
     {
@@ -473,7 +507,7 @@ where
     }
 
     #[inline]
-    fn neg(vector: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn neg_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Neg<Output = Self>,
     {
@@ -481,7 +515,7 @@ where
     }
 
     #[inline]
-    fn not(vector: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn not_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Not<Output = Self>,
     {
@@ -489,7 +523,7 @@ where
     }
 
     #[inline]
-    fn add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn add_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Add<Output = Self>,
     {
@@ -497,7 +531,7 @@ where
     }
 
     #[inline]
-    fn sub(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn sub_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Sub<Output = Self>,
     {
@@ -505,7 +539,7 @@ where
     }
 
     #[inline]
-    fn mul(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn mul_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Mul<Output = Self>,
     {
@@ -513,7 +547,7 @@ where
     }
 
     #[inline]
-    fn div(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn div_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Div<Output = Self>,
     {
@@ -521,7 +555,7 @@ where
     }
 
     #[inline]
-    fn rem(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn rem_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Rem<Output = Self>,
     {
@@ -529,7 +563,7 @@ where
     }
 
     #[inline]
-    fn shl(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn shl_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Shl<Output = Self>,
     {
@@ -537,7 +571,7 @@ where
     }
 
     #[inline]
-    fn shr(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn shr_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Shr<Output = Self>,
     {
@@ -545,7 +579,7 @@ where
     }
 
     #[inline]
-    fn bitand(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn bitand_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: BitAnd<Output = Self>,
     {
@@ -553,7 +587,7 @@ where
     }
 
     #[inline]
-    fn bitor(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn bitor_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: BitOr<Output = Self>,
     {
@@ -561,7 +595,7 @@ where
     }
 
     #[inline]
-    fn bitxor(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
+    fn bitxor_backend(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: BitXor<Output = Self>,
     {
@@ -569,7 +603,7 @@ where
     }
 
     #[inline]
-    fn element_sum(vector: Vector<2, Self, A>) -> Self
+    fn element_sum_backend(vector: Vector<2, Self, A>) -> Self
     where
         Self: Add<Output = Self>,
     {
@@ -577,7 +611,7 @@ where
     }
 
     #[inline]
-    fn element_product(vector: Vector<2, Self, A>) -> Self
+    fn element_product_backend(vector: Vector<2, Self, A>) -> Self
     where
         Self: Mul<Output = Self>,
     {
@@ -585,7 +619,7 @@ where
     }
 
     #[inline]
-    fn eq_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn eq_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialEq,
     {
@@ -593,7 +627,7 @@ where
     }
 
     #[inline]
-    fn ne_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn ne_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialEq,
     {
@@ -601,7 +635,7 @@ where
     }
 
     #[inline]
-    fn lt_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn lt_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialOrd,
     {
@@ -609,7 +643,7 @@ where
     }
 
     #[inline]
-    fn gt_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn gt_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialOrd,
     {
@@ -617,7 +651,7 @@ where
     }
 
     #[inline]
-    fn le_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn le_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialOrd,
     {
@@ -625,7 +659,7 @@ where
     }
 
     #[inline]
-    fn ge_mask(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
+    fn ge_mask_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Mask<2, Self, A>
     where
         Self: PartialOrd,
     {
@@ -641,7 +675,7 @@ where
     type Inner = Repr3<T>;
 
     #[inline]
-    fn eq(vector: &Vector<3, Self, A>, other: &Vector<3, Self, A>) -> bool
+    fn eq_backend(vector: &Vector<3, Self, A>, other: &Vector<3, Self, A>) -> bool
     where
         Self: PartialEq,
     {
@@ -649,7 +683,7 @@ where
     }
 
     #[inline]
-    fn ne(vector: &Vector<3, Self, A>, other: &Vector<3, Self, A>) -> bool
+    fn ne_backend(vector: &Vector<3, Self, A>, other: &Vector<3, Self, A>) -> bool
     where
         Self: PartialEq,
     {
@@ -657,7 +691,7 @@ where
     }
 
     #[inline]
-    fn neg(vector: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn neg_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Neg<Output = Self>,
     {
@@ -665,7 +699,7 @@ where
     }
 
     #[inline]
-    fn not(vector: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn not_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Not<Output = Self>,
     {
@@ -673,7 +707,7 @@ where
     }
 
     #[inline]
-    fn add(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn add_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Add<Output = Self>,
     {
@@ -681,7 +715,7 @@ where
     }
 
     #[inline]
-    fn sub(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn sub_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Sub<Output = Self>,
     {
@@ -689,7 +723,7 @@ where
     }
 
     #[inline]
-    fn mul(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn mul_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Mul<Output = Self>,
     {
@@ -697,7 +731,7 @@ where
     }
 
     #[inline]
-    fn div(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn div_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Div<Output = Self>,
     {
@@ -705,7 +739,7 @@ where
     }
 
     #[inline]
-    fn rem(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn rem_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Rem<Output = Self>,
     {
@@ -713,7 +747,7 @@ where
     }
 
     #[inline]
-    fn shl(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn shl_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Shl<Output = Self>,
     {
@@ -721,7 +755,7 @@ where
     }
 
     #[inline]
-    fn shr(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn shr_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Shr<Output = Self>,
     {
@@ -729,7 +763,7 @@ where
     }
 
     #[inline]
-    fn bitand(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn bitand_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: BitAnd<Output = Self>,
     {
@@ -737,7 +771,7 @@ where
     }
 
     #[inline]
-    fn bitor(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn bitor_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: BitOr<Output = Self>,
     {
@@ -745,7 +779,7 @@ where
     }
 
     #[inline]
-    fn bitxor(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
+    fn bitxor_backend(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: BitXor<Output = Self>,
     {
@@ -753,7 +787,7 @@ where
     }
 
     #[inline]
-    fn element_sum(vector: Vector<3, Self, A>) -> Self
+    fn element_sum_backend(vector: Vector<3, Self, A>) -> Self
     where
         Self: Add<Output = Self>,
     {
@@ -761,7 +795,7 @@ where
     }
 
     #[inline]
-    fn element_product(vector: Vector<3, Self, A>) -> Self
+    fn element_product_backend(vector: Vector<3, Self, A>) -> Self
     where
         Self: Mul<Output = Self>,
     {
@@ -769,7 +803,7 @@ where
     }
 
     #[inline]
-    fn eq_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn eq_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialEq,
     {
@@ -781,7 +815,7 @@ where
     }
 
     #[inline]
-    fn ne_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn ne_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialEq,
     {
@@ -793,7 +827,7 @@ where
     }
 
     #[inline]
-    fn lt_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn lt_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialOrd,
     {
@@ -801,7 +835,7 @@ where
     }
 
     #[inline]
-    fn gt_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn gt_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialOrd,
     {
@@ -809,7 +843,7 @@ where
     }
 
     #[inline]
-    fn le_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn le_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialOrd,
     {
@@ -821,7 +855,7 @@ where
     }
 
     #[inline]
-    fn ge_mask(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
+    fn ge_mask_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Mask<3, Self, A>
     where
         Self: PartialOrd,
     {
@@ -841,7 +875,7 @@ where
     type Inner = Repr4<T>;
 
     #[inline]
-    fn eq(vector: &Vector<4, Self, A>, other: &Vector<4, Self, A>) -> bool
+    fn eq_backend(vector: &Vector<4, Self, A>, other: &Vector<4, Self, A>) -> bool
     where
         Self: PartialEq,
     {
@@ -849,7 +883,7 @@ where
     }
 
     #[inline]
-    fn ne(vector: &Vector<4, Self, A>, other: &Vector<4, Self, A>) -> bool
+    fn ne_backend(vector: &Vector<4, Self, A>, other: &Vector<4, Self, A>) -> bool
     where
         Self: Element + PartialEq,
     {
@@ -857,7 +891,7 @@ where
     }
 
     #[inline]
-    fn neg(vector: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn neg_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Neg<Output = Self>,
     {
@@ -865,7 +899,7 @@ where
     }
 
     #[inline]
-    fn not(vector: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn not_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Not<Output = Self>,
     {
@@ -873,7 +907,7 @@ where
     }
 
     #[inline]
-    fn add(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn add_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Add<Output = Self>,
     {
@@ -886,7 +920,7 @@ where
     }
 
     #[inline]
-    fn sub(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn sub_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Sub<Output = Self>,
     {
@@ -899,7 +933,7 @@ where
     }
 
     #[inline]
-    fn mul(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn mul_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Mul<Output = Self>,
     {
@@ -912,7 +946,7 @@ where
     }
 
     #[inline]
-    fn div(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn div_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Div<Output = Self>,
     {
@@ -925,7 +959,7 @@ where
     }
 
     #[inline]
-    fn rem(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn rem_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Rem<Output = Self>,
     {
@@ -938,7 +972,7 @@ where
     }
 
     #[inline]
-    fn shl(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn shl_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Shl<Output = Self>,
     {
@@ -951,7 +985,7 @@ where
     }
 
     #[inline]
-    fn shr(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn shr_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Shr<Output = Self>,
     {
@@ -964,7 +998,7 @@ where
     }
 
     #[inline]
-    fn bitand(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn bitand_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: BitAnd<Output = Self>,
     {
@@ -977,7 +1011,7 @@ where
     }
 
     #[inline]
-    fn bitor(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn bitor_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: BitOr<Output = Self>,
     {
@@ -990,7 +1024,7 @@ where
     }
 
     #[inline]
-    fn bitxor(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
+    fn bitxor_backend(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: BitXor<Output = Self>,
     {
@@ -1003,7 +1037,7 @@ where
     }
 
     #[inline]
-    fn element_sum(vector: Vector<4, Self, A>) -> Self
+    fn element_sum_backend(vector: Vector<4, Self, A>) -> Self
     where
         Self: Add<Output = Self>,
     {
@@ -1011,7 +1045,7 @@ where
     }
 
     #[inline]
-    fn element_product(vector: Vector<4, Self, A>) -> Self
+    fn element_product_backend(vector: Vector<4, Self, A>) -> Self
     where
         Self: Mul<Output = Self>,
     {
@@ -1019,7 +1053,7 @@ where
     }
 
     #[inline]
-    fn eq_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn eq_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialEq,
     {
@@ -1032,7 +1066,7 @@ where
     }
 
     #[inline]
-    fn ne_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn ne_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialEq,
     {
@@ -1045,7 +1079,7 @@ where
     }
 
     #[inline]
-    fn lt_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn lt_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialOrd,
     {
@@ -1058,7 +1092,7 @@ where
     }
 
     #[inline]
-    fn gt_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn gt_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialOrd,
     {
@@ -1071,7 +1105,7 @@ where
     }
 
     #[inline]
-    fn le_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn le_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialOrd,
     {
@@ -1084,7 +1118,7 @@ where
     }
 
     #[inline]
-    fn ge_mask(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
+    fn ge_mask_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Mask<4, Self, A>
     where
         Self: PartialOrd,
     {
@@ -1135,7 +1169,7 @@ where
     T: DefaultBackend<4, A>,
 {
     #[inline]
-    fn conjugate(rotor: Rotor<3, Self, A>) -> Rotor<3, Self, A>
+    fn conjugate_backend(rotor: Rotor<3, Self, A>) -> Rotor<3, Self, A>
     where
         Self: Element + Neg<Output = Self>,
     {
@@ -1143,7 +1177,7 @@ where
     }
 
     #[inline]
-    fn mul(rotor: Rotor<3, Self, A>, rhs: Rotor<3, Self, A>) -> Rotor<3, Self, A>
+    fn mul_backend(rotor: Rotor<3, Self, A>, rhs: Rotor<3, Self, A>) -> Rotor<3, Self, A>
     where
         Self: Neg<Output = Self> + Add<Output = Self> + Sub<Output = Self> + Mul<Output = Self>,
     {
@@ -1167,32 +1201,32 @@ where
     type Inner = Repr2<bool>;
 
     #[inline]
-    fn from_array(array: [bool; 2]) -> Mask<2, Self, A> {
+    fn from_array_backend(array: [bool; 2]) -> Mask<2, Self, A> {
         Mask::from_inner(Repr2(array[0], array[1]))
     }
 
     #[inline]
-    fn splat(value: bool) -> Mask<2, Self, A> {
+    fn splat_backend(value: bool) -> Mask<2, Self, A> {
         Mask::from_inner(Repr2(value, value))
     }
 
     #[inline]
-    fn to_array(mask: Mask<2, Self, A>) -> [bool; 2] {
+    fn to_array_backend(mask: Mask<2, Self, A>) -> [bool; 2] {
         [mask.inner().0, mask.inner().1]
     }
 
     #[inline]
-    fn all(mask: Mask<2, Self, A>) -> bool {
+    fn all_backend(mask: Mask<2, Self, A>) -> bool {
         mask.inner().0 && mask.inner().1
     }
 
     #[inline]
-    fn any(mask: Mask<2, Self, A>) -> bool {
+    fn any_backend(mask: Mask<2, Self, A>) -> bool {
         mask.inner().0 || mask.inner().1
     }
 
     #[inline]
-    fn select(
+    fn select_backend(
         mask: Mask<2, Self, A>,
         if_true: Vector<2, Self, A>,
         if_false: Vector<2, Self, A>,
@@ -1212,7 +1246,7 @@ where
     }
 
     #[inline]
-    fn get(mask: Mask<2, Self, A>, index: usize) -> bool {
+    fn get_backend(mask: Mask<2, Self, A>, index: usize) -> bool {
         match index {
             0 => mask.inner().0,
             1 => mask.inner().1,
@@ -1221,7 +1255,7 @@ where
     }
 
     #[inline]
-    fn set(mask: &mut Mask<2, Self, A>, index: usize, value: bool) {
+    fn set_backend(mask: &mut Mask<2, Self, A>, index: usize, value: bool) {
         match index {
             0 => mask.inner_mut().0 = value,
             1 => mask.inner_mut().1 = value,
@@ -1230,12 +1264,12 @@ where
     }
 
     #[inline]
-    fn eq(mask: &Mask<2, Self, A>, other: &Mask<2, Self, A>) -> bool {
+    fn eq_backend(mask: &Mask<2, Self, A>, other: &Mask<2, Self, A>) -> bool {
         mask.inner() == other.inner()
     }
 
     #[inline]
-    fn ne(mask: &Mask<2, Self, A>, other: &Mask<2, Self, A>) -> bool
+    fn ne_backend(mask: &Mask<2, Self, A>, other: &Mask<2, Self, A>) -> bool
     where
         Self: Element,
     {
@@ -1243,12 +1277,12 @@ where
     }
 
     #[inline]
-    fn not(mask: Mask<2, Self, A>) -> Mask<2, Self, A> {
+    fn not_backend(mask: Mask<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(!mask.inner().0, !mask.inner().1)
     }
 
     #[inline]
-    fn bitand(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
+    fn bitand_backend(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(
             mask.inner().0 & rhs.inner().0,
             mask.inner().1 & rhs.inner().1,
@@ -1256,7 +1290,7 @@ where
     }
 
     #[inline]
-    fn bitor(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
+    fn bitor_backend(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(
             mask.inner().0 | rhs.inner().0,
             mask.inner().1 | rhs.inner().1,
@@ -1264,7 +1298,7 @@ where
     }
 
     #[inline]
-    fn bitxor(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
+    fn bitxor_backend(mask: Mask<2, Self, A>, rhs: Mask<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(
             mask.inner().0 ^ rhs.inner().0,
             mask.inner().1 ^ rhs.inner().1,
@@ -1280,32 +1314,32 @@ where
     type Inner = Repr3<bool>;
 
     #[inline]
-    fn from_array(array: [bool; 3]) -> Mask<3, Self, A> {
+    fn from_array_backend(array: [bool; 3]) -> Mask<3, Self, A> {
         Mask::from_inner(Repr3(array[0], array[1], array[2]))
     }
 
     #[inline]
-    fn splat(value: bool) -> Mask<3, Self, A> {
+    fn splat_backend(value: bool) -> Mask<3, Self, A> {
         Mask::from_inner(Repr3(value, value, value))
     }
 
     #[inline]
-    fn to_array(mask: Mask<3, Self, A>) -> [bool; 3] {
+    fn to_array_backend(mask: Mask<3, Self, A>) -> [bool; 3] {
         [mask.inner().0, mask.inner().1, mask.inner().2]
     }
 
     #[inline]
-    fn all(mask: Mask<3, Self, A>) -> bool {
+    fn all_backend(mask: Mask<3, Self, A>) -> bool {
         mask.inner().0 && mask.inner().1 && mask.inner().2
     }
 
     #[inline]
-    fn any(mask: Mask<3, Self, A>) -> bool {
+    fn any_backend(mask: Mask<3, Self, A>) -> bool {
         mask.inner().0 || mask.inner().1 || mask.inner().2
     }
 
     #[inline]
-    fn select(
+    fn select_backend(
         mask: Mask<3, Self, A>,
         if_true: Vector<3, Self, A>,
         if_false: Vector<3, Self, A>,
@@ -1330,7 +1364,7 @@ where
     }
 
     #[inline]
-    fn get(mask: Mask<3, Self, A>, index: usize) -> bool {
+    fn get_backend(mask: Mask<3, Self, A>, index: usize) -> bool {
         match index {
             0 => mask.inner().0,
             1 => mask.inner().1,
@@ -1340,7 +1374,7 @@ where
     }
 
     #[inline]
-    fn set(mask: &mut Mask<3, Self, A>, index: usize, value: bool) {
+    fn set_backend(mask: &mut Mask<3, Self, A>, index: usize, value: bool) {
         match index {
             0 => mask.inner_mut().0 = value,
             1 => mask.inner_mut().1 = value,
@@ -1350,12 +1384,12 @@ where
     }
 
     #[inline]
-    fn eq(mask: &Mask<3, Self, A>, other: &Mask<3, Self, A>) -> bool {
+    fn eq_backend(mask: &Mask<3, Self, A>, other: &Mask<3, Self, A>) -> bool {
         mask.inner() == other.inner()
     }
 
     #[inline]
-    fn ne(mask: &Mask<3, Self, A>, other: &Mask<3, Self, A>) -> bool
+    fn ne_backend(mask: &Mask<3, Self, A>, other: &Mask<3, Self, A>) -> bool
     where
         Self: Element,
     {
@@ -1363,12 +1397,12 @@ where
     }
 
     #[inline]
-    fn not(mask: Mask<3, Self, A>) -> Mask<3, Self, A> {
+    fn not_backend(mask: Mask<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(!mask.inner().0, !mask.inner().1, !mask.inner().2)
     }
 
     #[inline]
-    fn bitand(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
+    fn bitand_backend(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             mask.inner().0 & rhs.inner().0,
             mask.inner().1 & rhs.inner().1,
@@ -1377,7 +1411,7 @@ where
     }
 
     #[inline]
-    fn bitor(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
+    fn bitor_backend(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             mask.inner().0 | rhs.inner().0,
             mask.inner().1 | rhs.inner().1,
@@ -1386,7 +1420,7 @@ where
     }
 
     #[inline]
-    fn bitxor(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
+    fn bitxor_backend(mask: Mask<3, Self, A>, rhs: Mask<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             mask.inner().0 ^ rhs.inner().0,
             mask.inner().1 ^ rhs.inner().1,
@@ -1403,17 +1437,17 @@ where
     type Inner = Repr4<bool>;
 
     #[inline]
-    fn from_array(array: [bool; 4]) -> Mask<4, Self, A> {
+    fn from_array_backend(array: [bool; 4]) -> Mask<4, Self, A> {
         Mask::from_inner(Repr4(array[0], array[1], array[2], array[3]))
     }
 
     #[inline]
-    fn splat(value: bool) -> Mask<4, Self, A> {
+    fn splat_backend(value: bool) -> Mask<4, Self, A> {
         Mask::from_inner(Repr4(value, value, value, value))
     }
 
     #[inline]
-    fn to_array(mask: Mask<4, Self, A>) -> [bool; 4] {
+    fn to_array_backend(mask: Mask<4, Self, A>) -> [bool; 4] {
         [
             mask.inner().0,
             mask.inner().1,
@@ -1423,17 +1457,17 @@ where
     }
 
     #[inline]
-    fn all(mask: Mask<4, Self, A>) -> bool {
+    fn all_backend(mask: Mask<4, Self, A>) -> bool {
         mask.inner().0 && mask.inner().1 && mask.inner().2 && mask.inner().3
     }
 
     #[inline]
-    fn any(mask: Mask<4, Self, A>) -> bool {
+    fn any_backend(mask: Mask<4, Self, A>) -> bool {
         mask.inner().0 || mask.inner().1 || mask.inner().2 || mask.inner().3
     }
 
     #[inline]
-    fn select(
+    fn select_backend(
         mask: Mask<4, Self, A>,
         if_true: Vector<4, Self, A>,
         if_false: Vector<4, Self, A>,
@@ -1463,7 +1497,7 @@ where
     }
 
     #[inline]
-    fn get(mask: Mask<4, Self, A>, index: usize) -> bool {
+    fn get_backend(mask: Mask<4, Self, A>, index: usize) -> bool {
         match index {
             0 => mask.inner().0,
             1 => mask.inner().1,
@@ -1474,7 +1508,7 @@ where
     }
 
     #[inline]
-    fn set(mask: &mut Mask<4, Self, A>, index: usize, value: bool) {
+    fn set_backend(mask: &mut Mask<4, Self, A>, index: usize, value: bool) {
         match index {
             0 => mask.inner_mut().0 = value,
             1 => mask.inner_mut().1 = value,
@@ -1485,12 +1519,12 @@ where
     }
 
     #[inline]
-    fn eq(mask: &Mask<4, Self, A>, other: &Mask<4, Self, A>) -> bool {
+    fn eq_backend(mask: &Mask<4, Self, A>, other: &Mask<4, Self, A>) -> bool {
         mask.inner() == other.inner()
     }
 
     #[inline]
-    fn ne(mask: &Mask<4, Self, A>, other: &Mask<4, Self, A>) -> bool
+    fn ne_backend(mask: &Mask<4, Self, A>, other: &Mask<4, Self, A>) -> bool
     where
         Self: Element,
     {
@@ -1498,7 +1532,7 @@ where
     }
 
     #[inline]
-    fn not(mask: Mask<4, Self, A>) -> Mask<4, Self, A> {
+    fn not_backend(mask: Mask<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             !mask.inner().0,
             !mask.inner().1,
@@ -1508,7 +1542,7 @@ where
     }
 
     #[inline]
-    fn bitand(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
+    fn bitand_backend(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             mask.inner().0 & rhs.inner().0,
             mask.inner().1 & rhs.inner().1,
@@ -1518,7 +1552,7 @@ where
     }
 
     #[inline]
-    fn bitor(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
+    fn bitor_backend(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             mask.inner().0 | rhs.inner().0,
             mask.inner().1 | rhs.inner().1,
@@ -1528,7 +1562,7 @@ where
     }
 
     #[inline]
-    fn bitxor(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
+    fn bitxor_backend(mask: Mask<4, Self, A>, rhs: Mask<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             mask.inner().0 ^ rhs.inner().0,
             mask.inner().1 ^ rhs.inner().1,
@@ -1543,27 +1577,27 @@ where
     T: PrimitiveFloat + DefaultBackend<2, A>,
 {
     #[inline]
-    fn nan_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn nan_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_nan(), vector.y.is_nan())
     }
 
     #[inline]
-    fn finite_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn finite_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_finite(), vector.y.is_finite())
     }
 
     #[inline]
-    fn sign_positive_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn sign_positive_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_sign_positive(), vector.y.is_sign_positive())
     }
 
     #[inline]
-    fn sign_negative_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn sign_negative_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_sign_negative(), vector.y.is_sign_negative())
     }
 
     #[inline]
-    fn max(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn max_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             if vector.x > other.x {
                 vector.x
@@ -1579,7 +1613,7 @@ where
     }
 
     #[inline]
-    fn min(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn min_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             if vector.x < other.x {
                 vector.x
@@ -1595,7 +1629,7 @@ where
     }
 
     #[inline]
-    fn max_element(vector: Vector<2, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<2, Self, A>) -> Self {
         if vector.x > vector.y {
             vector.x
         } else {
@@ -1604,7 +1638,7 @@ where
     }
 
     #[inline]
-    fn min_element(vector: Vector<2, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<2, Self, A>) -> Self {
         if vector.x < vector.y {
             vector.x
         } else {
@@ -1613,42 +1647,45 @@ where
     }
 
     #[inline]
-    fn abs(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn abs_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.abs(), vector.y.abs())
     }
 
     #[inline]
-    fn signum(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn signum_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.signum(), vector.y.signum())
     }
 
     #[inline]
-    fn copysign(vector: Vector<2, Self, A>, sign: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn copysign_backend(
+        vector: Vector<2, Self, A>,
+        sign: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.copysign(sign.x), vector.y.copysign(sign.y))
     }
 
     #[inline]
-    fn floor(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn floor_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.floor(), vector.y.floor())
     }
 
     #[inline]
-    fn ceil(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn ceil_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.ceil(), vector.y.ceil())
     }
 
     #[inline]
-    fn round(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn round_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.round(), vector.y.round())
     }
 
     #[inline]
-    fn trunc(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn trunc_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.trunc(), vector.y.trunc())
     }
 
     #[inline]
-    fn mul_add(
+    fn mul_add_backend(
         vector: Vector<2, Self, A>,
         a: Vector<2, Self, A>,
         b: Vector<2, Self, A>,
@@ -1657,77 +1694,83 @@ where
     }
 
     #[inline]
-    fn div_euclid(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn div_euclid_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.div_euclid(rhs.x), vector.y.div_euclid(rhs.y))
     }
 
     #[inline]
-    fn rem_euclid(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn rem_euclid_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.rem_euclid(rhs.x), vector.y.rem_euclid(rhs.y))
     }
 
     #[inline]
-    fn powf(vector: Vector<2, Self, A>, n: Self) -> Vector<2, Self, A> {
+    fn powf_backend(vector: Vector<2, Self, A>, n: Self) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.powf(n), vector.y.powf(n))
     }
 
     #[inline]
-    fn sqrt(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn sqrt_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.sqrt(), vector.y.sqrt())
     }
 
     #[inline]
-    fn exp(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn exp_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.exp(), vector.y.exp())
     }
 
     #[inline]
-    fn exp2(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn exp2_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.exp2(), vector.y.exp2())
     }
 
     #[inline]
-    fn ln(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn ln_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.ln(), vector.y.ln())
     }
 
     #[inline]
-    fn log2(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn log2_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.log2(), vector.y.log2())
     }
 
     #[inline]
-    fn sin(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn sin_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.sin(), vector.y.sin())
     }
 
     #[inline]
-    fn cos(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn cos_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.cos(), vector.y.cos())
     }
 
     #[inline]
-    fn tan(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn tan_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.tan(), vector.y.tan())
     }
 
     #[inline]
-    fn asin(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn asin_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.asin(), vector.y.asin())
     }
 
     #[inline]
-    fn acos(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn acos_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.acos(), vector.y.acos())
     }
 
     #[inline]
-    fn atan(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn atan_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.atan(), vector.y.atan())
     }
 
     #[inline]
-    fn sin_cos(vector: Vector<2, Self, A>) -> (Vector<2, Self, A>, Vector<2, Self, A>) {
+    fn sin_cos_backend(vector: Vector<2, Self, A>) -> (Vector<2, Self, A>, Vector<2, Self, A>) {
         let x_sin_cos = vector.x.sin_cos();
         let y_sin_cos = vector.y.sin_cos();
 
@@ -1743,12 +1786,12 @@ where
     T: PrimitiveFloat + DefaultBackend<3, A>,
 {
     #[inline]
-    fn nan_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn nan_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(vector.x.is_nan(), vector.y.is_nan(), vector.z.is_nan())
     }
 
     #[inline]
-    fn finite_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn finite_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             vector.x.is_finite(),
             vector.y.is_finite(),
@@ -1757,7 +1800,7 @@ where
     }
 
     #[inline]
-    fn sign_positive_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn sign_positive_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             vector.x.is_sign_positive(),
             vector.y.is_sign_positive(),
@@ -1766,7 +1809,7 @@ where
     }
 
     #[inline]
-    fn sign_negative_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn sign_negative_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             vector.x.is_sign_negative(),
             vector.y.is_sign_negative(),
@@ -1775,7 +1818,7 @@ where
     }
 
     #[inline]
-    fn max(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn max_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             if vector.x > other.x {
                 vector.x
@@ -1796,7 +1839,7 @@ where
     }
 
     #[inline]
-    fn min(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn min_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             if vector.x < other.x {
                 vector.x
@@ -1817,7 +1860,7 @@ where
     }
 
     #[inline]
-    fn max_element(vector: Vector<3, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<3, Self, A>) -> Self {
         let mut result = vector.x;
         if vector.y > result {
             result = vector.y;
@@ -1829,7 +1872,7 @@ where
     }
 
     #[inline]
-    fn min_element(vector: Vector<3, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<3, Self, A>) -> Self {
         let mut result = vector.x;
         if vector.y < result {
             result = vector.y;
@@ -1841,17 +1884,20 @@ where
     }
 
     #[inline]
-    fn abs(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn abs_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.abs(), vector.y.abs(), vector.z.abs())
     }
 
     #[inline]
-    fn signum(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn signum_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.signum(), vector.y.signum(), vector.z.signum())
     }
 
     #[inline]
-    fn copysign(vector: Vector<3, Self, A>, sign: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn copysign_backend(
+        vector: Vector<3, Self, A>,
+        sign: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.copysign(sign.x),
             vector.y.copysign(sign.y),
@@ -1860,27 +1906,27 @@ where
     }
 
     #[inline]
-    fn floor(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn floor_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.floor(), vector.y.floor(), vector.z.floor())
     }
 
     #[inline]
-    fn ceil(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn ceil_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.ceil(), vector.y.ceil(), vector.z.ceil())
     }
 
     #[inline]
-    fn round(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn round_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.round(), vector.y.round(), vector.z.round())
     }
 
     #[inline]
-    fn trunc(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn trunc_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.trunc(), vector.y.trunc(), vector.z.trunc())
     }
 
     #[inline]
-    fn mul_add(
+    fn mul_add_backend(
         vector: Vector<3, Self, A>,
         a: Vector<3, Self, A>,
         b: Vector<3, Self, A>,
@@ -1893,7 +1939,10 @@ where
     }
 
     #[inline]
-    fn div_euclid(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn div_euclid_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.div_euclid(rhs.x),
             vector.y.div_euclid(rhs.y),
@@ -1902,7 +1951,10 @@ where
     }
 
     #[inline]
-    fn rem_euclid(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn rem_euclid_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.rem_euclid(rhs.x),
             vector.y.rem_euclid(rhs.y),
@@ -1911,67 +1963,67 @@ where
     }
 
     #[inline]
-    fn powf(vector: Vector<3, Self, A>, n: Self) -> Vector<3, Self, A> {
+    fn powf_backend(vector: Vector<3, Self, A>, n: Self) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.powf(n), vector.y.powf(n), vector.z.powf(n))
     }
 
     #[inline]
-    fn sqrt(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn sqrt_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.sqrt(), vector.y.sqrt(), vector.z.sqrt())
     }
 
     #[inline]
-    fn exp(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn exp_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.exp(), vector.y.exp(), vector.z.exp())
     }
 
     #[inline]
-    fn exp2(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn exp2_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.exp2(), vector.y.exp2(), vector.z.exp2())
     }
 
     #[inline]
-    fn ln(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn ln_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.ln(), vector.y.ln(), vector.z.ln())
     }
 
     #[inline]
-    fn log2(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn log2_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.log2(), vector.y.log2(), vector.z.log2())
     }
 
     #[inline]
-    fn sin(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn sin_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.sin(), vector.y.sin(), vector.z.sin())
     }
 
     #[inline]
-    fn cos(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn cos_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.cos(), vector.y.cos(), vector.z.cos())
     }
 
     #[inline]
-    fn tan(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn tan_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.tan(), vector.y.tan(), vector.z.tan())
     }
 
     #[inline]
-    fn asin(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn asin_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.asin(), vector.y.asin(), vector.z.asin())
     }
 
     #[inline]
-    fn acos(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn acos_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.acos(), vector.y.acos(), vector.z.acos())
     }
 
     #[inline]
-    fn atan(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn atan_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(vector.x.atan(), vector.y.atan(), vector.z.atan())
     }
 
     #[inline]
-    fn sin_cos(vector: Vector<3, Self, A>) -> (Vector<3, Self, A>, Vector<3, Self, A>) {
+    fn sin_cos_backend(vector: Vector<3, Self, A>) -> (Vector<3, Self, A>, Vector<3, Self, A>) {
         let x_sin_cos = vector.x.sin_cos();
         let y_sin_cos = vector.y.sin_cos();
         let z_sin_cos = vector.z.sin_cos();
@@ -1988,7 +2040,7 @@ where
     T: PrimitiveFloat + DefaultBackend<4, A>,
 {
     #[inline]
-    fn nan_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn nan_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_nan(),
             vector.y.is_nan(),
@@ -1998,7 +2050,7 @@ where
     }
 
     #[inline]
-    fn finite_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn finite_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_finite(),
             vector.y.is_finite(),
@@ -2008,7 +2060,7 @@ where
     }
 
     #[inline]
-    fn sign_positive_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn sign_positive_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_sign_positive(),
             vector.y.is_sign_positive(),
@@ -2018,7 +2070,7 @@ where
     }
 
     #[inline]
-    fn sign_negative_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn sign_negative_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_sign_negative(),
             vector.y.is_sign_negative(),
@@ -2028,7 +2080,7 @@ where
     }
 
     #[inline]
-    fn max(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn max_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             if vector.x > other.x {
                 vector.x
@@ -2054,7 +2106,7 @@ where
     }
 
     #[inline]
-    fn min(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn min_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             if vector.x < other.x {
                 vector.x
@@ -2080,7 +2132,7 @@ where
     }
 
     #[inline]
-    fn max_element(vector: Vector<4, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<4, Self, A>) -> Self {
         let mut result = vector.x;
         if vector.y > result {
             result = vector.y;
@@ -2095,7 +2147,7 @@ where
     }
 
     #[inline]
-    fn min_element(vector: Vector<4, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<4, Self, A>) -> Self {
         let mut result = vector.x;
         if vector.y < result {
             result = vector.y;
@@ -2110,7 +2162,7 @@ where
     }
 
     #[inline]
-    fn abs(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn abs_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.abs(),
             vector.y.abs(),
@@ -2120,7 +2172,7 @@ where
     }
 
     #[inline]
-    fn signum(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn signum_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.signum(),
             vector.y.signum(),
@@ -2130,7 +2182,10 @@ where
     }
 
     #[inline]
-    fn copysign(vector: Vector<4, Self, A>, sign: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn copysign_backend(
+        vector: Vector<4, Self, A>,
+        sign: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.copysign(sign.x),
             vector.y.copysign(sign.y),
@@ -2140,7 +2195,7 @@ where
     }
 
     #[inline]
-    fn floor(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn floor_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.floor(),
             vector.y.floor(),
@@ -2150,7 +2205,7 @@ where
     }
 
     #[inline]
-    fn ceil(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn ceil_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.ceil(),
             vector.y.ceil(),
@@ -2160,7 +2215,7 @@ where
     }
 
     #[inline]
-    fn round(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn round_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.round(),
             vector.y.round(),
@@ -2170,7 +2225,7 @@ where
     }
 
     #[inline]
-    fn trunc(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn trunc_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.trunc(),
             vector.y.trunc(),
@@ -2180,7 +2235,7 @@ where
     }
 
     #[inline]
-    fn mul_add(
+    fn mul_add_backend(
         vector: Vector<4, Self, A>,
         a: Vector<4, Self, A>,
         b: Vector<4, Self, A>,
@@ -2194,7 +2249,10 @@ where
     }
 
     #[inline]
-    fn div_euclid(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn div_euclid_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.div_euclid(rhs.x),
             vector.y.div_euclid(rhs.y),
@@ -2204,7 +2262,10 @@ where
     }
 
     #[inline]
-    fn rem_euclid(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn rem_euclid_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.rem_euclid(rhs.x),
             vector.y.rem_euclid(rhs.y),
@@ -2214,7 +2275,7 @@ where
     }
 
     #[inline]
-    fn powf(vector: Vector<4, Self, A>, n: Self) -> Vector<4, Self, A> {
+    fn powf_backend(vector: Vector<4, Self, A>, n: Self) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.powf(n),
             vector.y.powf(n),
@@ -2224,7 +2285,7 @@ where
     }
 
     #[inline]
-    fn sqrt(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn sqrt_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.sqrt(),
             vector.y.sqrt(),
@@ -2234,7 +2295,7 @@ where
     }
 
     #[inline]
-    fn exp(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn exp_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.exp(),
             vector.y.exp(),
@@ -2244,7 +2305,7 @@ where
     }
 
     #[inline]
-    fn exp2(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn exp2_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.exp2(),
             vector.y.exp2(),
@@ -2254,12 +2315,12 @@ where
     }
 
     #[inline]
-    fn ln(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn ln_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(vector.x.ln(), vector.y.ln(), vector.z.ln(), vector.w.ln())
     }
 
     #[inline]
-    fn log2(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn log2_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.log2(),
             vector.y.log2(),
@@ -2269,7 +2330,7 @@ where
     }
 
     #[inline]
-    fn sin(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn sin_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.sin(),
             vector.y.sin(),
@@ -2279,7 +2340,7 @@ where
     }
 
     #[inline]
-    fn cos(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn cos_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.cos(),
             vector.y.cos(),
@@ -2289,7 +2350,7 @@ where
     }
 
     #[inline]
-    fn tan(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn tan_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.tan(),
             vector.y.tan(),
@@ -2299,7 +2360,7 @@ where
     }
 
     #[inline]
-    fn asin(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn asin_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.asin(),
             vector.y.asin(),
@@ -2309,7 +2370,7 @@ where
     }
 
     #[inline]
-    fn acos(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn acos_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.acos(),
             vector.y.acos(),
@@ -2319,7 +2380,7 @@ where
     }
 
     #[inline]
-    fn atan(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn atan_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.atan(),
             vector.y.atan(),
@@ -2329,7 +2390,7 @@ where
     }
 
     #[inline]
-    fn sin_cos(vector: Vector<4, Self, A>) -> (Vector<4, Self, A>, Vector<4, Self, A>) {
+    fn sin_cos_backend(vector: Vector<4, Self, A>) -> (Vector<4, Self, A>, Vector<4, Self, A>) {
         let x_sin_cos = vector.x.sin_cos();
         let y_sin_cos = vector.y.sin_cos();
         let z_sin_cos = vector.z.sin_cos();
@@ -2347,27 +2408,27 @@ where
     T: PrimitiveInteger + DefaultBackend<2, A>,
 {
     #[inline]
-    fn max(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn max_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.max(other.x), vector.y.max(other.y))
     }
 
     #[inline]
-    fn min(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn min_backend(vector: Vector<2, Self, A>, other: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.min(other.x), vector.y.min(other.y))
     }
 
     #[inline]
-    fn max_element(vector: Vector<2, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<2, Self, A>) -> Self {
         vector.x.max(vector.y)
     }
 
     #[inline]
-    fn min_element(vector: Vector<2, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<2, Self, A>) -> Self {
         vector.x.min(vector.y)
     }
 
     #[inline]
-    fn checked_add(
+    fn checked_add_backend(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
     ) -> Option<Vector<2, Self, A>> {
@@ -2378,7 +2439,7 @@ where
     }
 
     #[inline]
-    fn checked_sub(
+    fn checked_sub_backend(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
     ) -> Option<Vector<2, Self, A>> {
@@ -2389,7 +2450,7 @@ where
     }
 
     #[inline]
-    fn checked_mul(
+    fn checked_mul_backend(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
     ) -> Option<Vector<2, Self, A>> {
@@ -2400,7 +2461,7 @@ where
     }
 
     #[inline]
-    fn checked_div(
+    fn checked_div_backend(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
     ) -> Option<Vector<2, Self, A>> {
@@ -2411,7 +2472,7 @@ where
     }
 
     #[inline]
-    fn checked_rem(
+    fn checked_rem_backend(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
     ) -> Option<Vector<2, Self, A>> {
@@ -2422,7 +2483,10 @@ where
     }
 
     #[inline]
-    fn saturating_add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn saturating_add_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_add(rhs.x),
             vector.y.saturating_add(rhs.y),
@@ -2430,7 +2494,10 @@ where
     }
 
     #[inline]
-    fn saturating_sub(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn saturating_sub_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_sub(rhs.x),
             vector.y.saturating_sub(rhs.y),
@@ -2438,7 +2505,10 @@ where
     }
 
     #[inline]
-    fn saturating_mul(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn saturating_mul_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_mul(rhs.x),
             vector.y.saturating_mul(rhs.y),
@@ -2446,7 +2516,10 @@ where
     }
 
     #[inline]
-    fn saturating_div(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn saturating_div_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_div(rhs.x),
             vector.y.saturating_div(rhs.y),
@@ -2454,27 +2527,42 @@ where
     }
 
     #[inline]
-    fn wrapping_add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_add_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_add(rhs.x), vector.y.wrapping_add(rhs.y))
     }
 
     #[inline]
-    fn wrapping_sub(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_sub_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_sub(rhs.x), vector.y.wrapping_sub(rhs.y))
     }
 
     #[inline]
-    fn wrapping_mul(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_mul_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_mul(rhs.x), vector.y.wrapping_mul(rhs.y))
     }
 
     #[inline]
-    fn wrapping_div(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_div_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_div(rhs.x), vector.y.wrapping_div(rhs.y))
     }
 
     #[inline]
-    fn wrapping_rem(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_rem_backend(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_rem(rhs.x), vector.y.wrapping_rem(rhs.y))
     }
 }
@@ -2484,7 +2572,7 @@ where
     T: PrimitiveInteger + DefaultBackend<3, A>,
 {
     #[inline]
-    fn max(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn max_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.max(other.x),
             vector.y.max(other.y),
@@ -2493,7 +2581,7 @@ where
     }
 
     #[inline]
-    fn min(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn min_backend(vector: Vector<3, Self, A>, other: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.min(other.x),
             vector.y.min(other.y),
@@ -2502,17 +2590,17 @@ where
     }
 
     #[inline]
-    fn max_element(vector: Vector<3, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<3, Self, A>) -> Self {
         vector.x.max(vector.y).max(vector.z)
     }
 
     #[inline]
-    fn min_element(vector: Vector<3, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<3, Self, A>) -> Self {
         vector.x.min(vector.y).min(vector.z)
     }
 
     #[inline]
-    fn checked_add(
+    fn checked_add_backend(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
     ) -> Option<Vector<3, Self, A>> {
@@ -2524,7 +2612,7 @@ where
     }
 
     #[inline]
-    fn checked_sub(
+    fn checked_sub_backend(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
     ) -> Option<Vector<3, Self, A>> {
@@ -2536,7 +2624,7 @@ where
     }
 
     #[inline]
-    fn checked_mul(
+    fn checked_mul_backend(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
     ) -> Option<Vector<3, Self, A>> {
@@ -2548,7 +2636,7 @@ where
     }
 
     #[inline]
-    fn checked_div(
+    fn checked_div_backend(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
     ) -> Option<Vector<3, Self, A>> {
@@ -2560,7 +2648,7 @@ where
     }
 
     #[inline]
-    fn checked_rem(
+    fn checked_rem_backend(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
     ) -> Option<Vector<3, Self, A>> {
@@ -2572,7 +2660,10 @@ where
     }
 
     #[inline]
-    fn saturating_add(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn saturating_add_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_add(rhs.x),
             vector.y.saturating_add(rhs.y),
@@ -2581,7 +2672,10 @@ where
     }
 
     #[inline]
-    fn saturating_sub(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn saturating_sub_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_sub(rhs.x),
             vector.y.saturating_sub(rhs.y),
@@ -2590,7 +2684,10 @@ where
     }
 
     #[inline]
-    fn saturating_mul(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn saturating_mul_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_mul(rhs.x),
             vector.y.saturating_mul(rhs.y),
@@ -2599,7 +2696,10 @@ where
     }
 
     #[inline]
-    fn saturating_div(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn saturating_div_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_div(rhs.x),
             vector.y.saturating_div(rhs.y),
@@ -2608,7 +2708,10 @@ where
     }
 
     #[inline]
-    fn wrapping_add(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_add_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_add(rhs.x),
             vector.y.wrapping_add(rhs.y),
@@ -2617,7 +2720,10 @@ where
     }
 
     #[inline]
-    fn wrapping_sub(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_sub_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_sub(rhs.x),
             vector.y.wrapping_sub(rhs.y),
@@ -2626,7 +2732,10 @@ where
     }
 
     #[inline]
-    fn wrapping_mul(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_mul_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_mul(rhs.x),
             vector.y.wrapping_mul(rhs.y),
@@ -2635,7 +2744,10 @@ where
     }
 
     #[inline]
-    fn wrapping_div(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_div_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_div(rhs.x),
             vector.y.wrapping_div(rhs.y),
@@ -2644,7 +2756,10 @@ where
     }
 
     #[inline]
-    fn wrapping_rem(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_rem_backend(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_rem(rhs.x),
             vector.y.wrapping_rem(rhs.y),
@@ -2658,7 +2773,7 @@ where
     T: PrimitiveInteger + DefaultBackend<4, A>,
 {
     #[inline]
-    fn max(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn max_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.max(other.x),
             vector.y.max(other.y),
@@ -2668,7 +2783,7 @@ where
     }
 
     #[inline]
-    fn min(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn min_backend(vector: Vector<4, Self, A>, other: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.min(other.x),
             vector.y.min(other.y),
@@ -2678,17 +2793,17 @@ where
     }
 
     #[inline]
-    fn max_element(vector: Vector<4, Self, A>) -> Self {
+    fn max_element_backend(vector: Vector<4, Self, A>) -> Self {
         vector.x.max(vector.y).max(vector.z.max(vector.w))
     }
 
     #[inline]
-    fn min_element(vector: Vector<4, Self, A>) -> Self {
+    fn min_element_backend(vector: Vector<4, Self, A>) -> Self {
         vector.x.min(vector.y).min(vector.z.min(vector.w))
     }
 
     #[inline]
-    fn checked_add(
+    fn checked_add_backend(
         vector: Vector<4, Self, A>,
         rhs: Vector<4, Self, A>,
     ) -> Option<Vector<4, Self, A>> {
@@ -2701,7 +2816,7 @@ where
     }
 
     #[inline]
-    fn checked_sub(
+    fn checked_sub_backend(
         vector: Vector<4, Self, A>,
         rhs: Vector<4, Self, A>,
     ) -> Option<Vector<4, Self, A>> {
@@ -2714,7 +2829,7 @@ where
     }
 
     #[inline]
-    fn checked_mul(
+    fn checked_mul_backend(
         vector: Vector<4, Self, A>,
         rhs: Vector<4, Self, A>,
     ) -> Option<Vector<4, Self, A>> {
@@ -2727,7 +2842,7 @@ where
     }
 
     #[inline]
-    fn checked_div(
+    fn checked_div_backend(
         vector: Vector<4, Self, A>,
         rhs: Vector<4, Self, A>,
     ) -> Option<Vector<4, Self, A>> {
@@ -2740,7 +2855,7 @@ where
     }
 
     #[inline]
-    fn checked_rem(
+    fn checked_rem_backend(
         vector: Vector<4, Self, A>,
         rhs: Vector<4, Self, A>,
     ) -> Option<Vector<4, Self, A>> {
@@ -2753,7 +2868,10 @@ where
     }
 
     #[inline]
-    fn saturating_add(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn saturating_add_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_add(rhs.x),
             vector.y.saturating_add(rhs.y),
@@ -2763,7 +2881,10 @@ where
     }
 
     #[inline]
-    fn saturating_sub(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn saturating_sub_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_sub(rhs.x),
             vector.y.saturating_sub(rhs.y),
@@ -2773,7 +2894,10 @@ where
     }
 
     #[inline]
-    fn saturating_mul(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn saturating_mul_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_mul(rhs.x),
             vector.y.saturating_mul(rhs.y),
@@ -2783,7 +2907,10 @@ where
     }
 
     #[inline]
-    fn saturating_div(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn saturating_div_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_div(rhs.x),
             vector.y.saturating_div(rhs.y),
@@ -2793,7 +2920,10 @@ where
     }
 
     #[inline]
-    fn wrapping_add(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_add_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_add(rhs.x),
             vector.y.wrapping_add(rhs.y),
@@ -2803,7 +2933,10 @@ where
     }
 
     #[inline]
-    fn wrapping_sub(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_sub_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_sub(rhs.x),
             vector.y.wrapping_sub(rhs.y),
@@ -2813,7 +2946,10 @@ where
     }
 
     #[inline]
-    fn wrapping_mul(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_mul_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_mul(rhs.x),
             vector.y.wrapping_mul(rhs.y),
@@ -2823,7 +2959,10 @@ where
     }
 
     #[inline]
-    fn wrapping_div(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_div_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_div(rhs.x),
             vector.y.wrapping_div(rhs.y),
@@ -2833,7 +2972,10 @@ where
     }
 
     #[inline]
-    fn wrapping_rem(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_rem_backend(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_rem(rhs.x),
             vector.y.wrapping_rem(rhs.y),
@@ -2848,22 +2990,22 @@ where
     T: PrimitiveSigned + DefaultBackend<2, A>,
 {
     #[inline]
-    fn wrapping_abs(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn wrapping_abs_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, T, A>::new(vector.x.wrapping_abs(), vector.y.wrapping_abs())
     }
 
     #[inline]
-    fn signum(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+    fn signum_backend(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, T, A>::new(vector.x.signum(), vector.y.signum())
     }
 
     #[inline]
-    fn positive_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn positive_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_positive(), vector.y.is_positive())
     }
 
     #[inline]
-    fn negative_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
+    fn negative_mask_backend(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_negative(), vector.y.is_negative())
     }
 }
@@ -2873,7 +3015,7 @@ where
     T: PrimitiveSigned + DefaultBackend<3, A>,
 {
     #[inline]
-    fn wrapping_abs(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn wrapping_abs_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, T, A>::new(
             vector.x.wrapping_abs(),
             vector.y.wrapping_abs(),
@@ -2882,12 +3024,12 @@ where
     }
 
     #[inline]
-    fn signum(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+    fn signum_backend(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, T, A>::new(vector.x.signum(), vector.y.signum(), vector.z.signum())
     }
 
     #[inline]
-    fn positive_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn positive_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             vector.x.is_positive(),
             vector.y.is_positive(),
@@ -2896,7 +3038,7 @@ where
     }
 
     #[inline]
-    fn negative_mask(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
+    fn negative_mask_backend(vector: Vector<3, Self, A>) -> Mask<3, Self, A> {
         Mask::<3, Self, A>::new(
             vector.x.is_negative(),
             vector.y.is_negative(),
@@ -2910,7 +3052,7 @@ where
     T: PrimitiveSigned + DefaultBackend<4, A>,
 {
     #[inline]
-    fn wrapping_abs(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn wrapping_abs_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, T, A>::new(
             vector.x.wrapping_abs(),
             vector.y.wrapping_abs(),
@@ -2920,7 +3062,7 @@ where
     }
 
     #[inline]
-    fn signum(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+    fn signum_backend(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, T, A>::new(
             vector.x.signum(),
             vector.y.signum(),
@@ -2930,7 +3072,7 @@ where
     }
 
     #[inline]
-    fn positive_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn positive_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_positive(),
             vector.y.is_positive(),
@@ -2940,7 +3082,7 @@ where
     }
 
     #[inline]
-    fn negative_mask(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
+    fn negative_mask_backend(vector: Vector<4, Self, A>) -> Mask<4, Self, A> {
         Mask::<4, Self, A>::new(
             vector.x.is_negative(),
             vector.y.is_negative(),
