@@ -8,7 +8,7 @@ A linear algebra library for games and graphics supporting SIMD and generics.
 - Rotations: [`Rot2<T>`], [`Rotor3<T>`]
 - Vector Masks: [`Mask2<T>`], [`Mask3<T>`], [`Mask4<T>`]
 
-SIMD-aligned types:
+SIMD variants:
 
 - Vectors: [`Vec2A<T>`], [`Vec3A<T>`], [`Vec4A<T>`]
 - Square Matrices: [`Mat2A<T>`], [`Mat3A<T>`], [`Mat4A<T>`]
@@ -90,28 +90,36 @@ Note that [`Rot2`] exists rather than `Rotor2`. This is because 2D rotation can
 be represented by complex numbers, which are more efficient than rotors. 2D is a
 special case in this context.
 
-# SIMD-aligned types
+# SIMD
 
-Math types come in two variants: scalar types and SIMD-aligned types. Scalar
-types are named without a suffix, and SIMD-aligned types are named with an `A`
-suffix.
+`ggmath` supports SIMD optimizations. All types have SIMD variants that when
+possible, use SIMD vectors for their storage and implementation. SIMD variants
+are named with an `A` suffix (e.g., [`Vec3A<T>`] for [`Vec3<T>`]), which stands
+for "aligned". The use of SIMD typically enables better performance than using
+scalar operations.
 
-Scalar types have the alignment of their `T` type, and are considered the
-default math types.
+For `T = f32`, appropriate types use 128-bit SIMD storage and operations. This
+means they have an increased alignment of 16 bytes. These types are [`Vec3A`],
+[`Vec4A`], [`Mat2A`], [`Mat3A`], [`Mat4A`], [`Affine2A`], [`Affine3A`],
+[`Proj2A`], [`Proj3A`], [`Rotor3A`], [`Mask3A`] and [`Mask4A`] (everything but
+[`Vec2A`], [`Rot2A`] and [`Mask2A`]).
 
-For supported `T` types and target configurations, SIMD-aligned types have
-additional alignment allowing them to be efficiently loaded into SIMD registers.
-Operations on these types use specialized SIMD implementations. For unsupported
-`T` types, SIMD-aligned types are identical to their scalar counterparts.
+For unsupported element types, and on unsupported target configurations, SIMD
+types fall back to unaligned storage without padding. See the documentation on
+each SIMD type for precise layout information.
 
-On target configurations `x86`/`x86_64` and `aarch64` with `neon`, appropriate
-[`f32`] types have 16-byte alignment and use optimized SIMD implementations.
-Exact representations are documented on each type.
+Internally, appropriate functions have handwritten SIMD-optimized
+implementations using [`core::arch`] intrinsics.
 
-Generally, SIMD-aligned types result in faster computations, but consume more
-memory due to alignment and/or padding. SIMD-aligned types tend to improve
-performance for compute-bound algorithms, and tend to hurt performance for
-memory-bound algorithms.
+For storage in memory, SIMD alignment is a tradeoff. Alignment usually makes
+loading values into SIMD registers faster. Alignment usually results in padding;
+for example, 16-byte alignment pads [`Vec3A<f32>`] from 12 to 16 bytes, and
+[`Mat3A<f32>`] from 36 to 48 bytes. You can convert between unaligned and
+aligned types using the [`align`](Vector::align) and
+[`unalign`](Vector::unalign) methods.
+
+Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
+`aarch64`.
 
 # Generics
 
