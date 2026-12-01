@@ -1,5 +1,5 @@
 /*!
-A fast linear algebra library for games and graphics.
+A linear algebra library for games and graphics supporting SIMD and generics.
 
 - Vectors: [`Vec2<T>`], [`Vec3<T>`], [`Vec4<T>`]
 - Square Matrices: [`Mat2<T>`], [`Mat3<T>`], [`Mat4<T>`]
