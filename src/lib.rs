@@ -27,6 +27,69 @@ Underlying generic types:
 - [`Rotor<N, T, A>`]
 - [`Mask<N, T, A>`]
 
+# Type overview
+
+`ggmath` provides types for vectors, and common vector transformations. There
+are also vector-mask types, which represent vectors of booleans, but those only
+exist for SIMD optimization purposes.
+
+## Linear, affine and projective transformations
+
+[`Mat2`] and [`Mat3`] represent 2D and 3D linear transformations. [`Mat4`] is
+mainly used for raw 4x4 matrix operations.
+
+[`Affine2`] and [`Affine3`] represent 2D and 3D affine transformations, that is,
+linear transformations and translation. They are composed of a matrix and a
+translation vector. They are commonly used for object transforms in games.
+
+[`Proj2`] and [`Proj3`] represent 2D and 3D projective transformations, that is,
+affine transformations and projections. They are wrappers over [`Mat3`] and
+[`Mat4`]. Traditional APIs commonly use [`Mat3`] and [`Mat4`] directly; however,
+having dedicated types heavily simplifies the API by disambiguating between 2D
+and 3D operations.
+
+Typically, projective transforms are more expensive than affine transforms,
+which are more expensive than linear transformation matrices. This applies to
+both storage size and performance of operations. For maximum efficiency, use the
+smallest type necessary.
+
+## 2D rotations
+
+[`Rot2`] represents a 2D rotation using a normalized complex number.
+
+Compared to storing an angle, the advantage of [`Rot2`] is that applying a
+rotation on a vector is much cheaper. The disadvantages are that it stores 2
+elements instead of 1, and that manipulating rotations (chaining, interpolating)
+is more expensive. When using angles, consider converting to [`Rot2`] before
+rotating a batch of vectors.
+
+Compared to [`Mat2`], [`Rot2`] typically performs better. [`Mat2`] performs the
+same arithmetic as [`Rot2`] when applying rotations on vectors, but stores 4
+elements instead of 2, and performs unnecessary work for operations such as
+chaining and inverting rotations.
+
+## Rotors
+
+[`Rotor3`] represents a 3D rotation, such that manipulating rotations (chaining,
+interpolating, inverting) is efficient.
+
+Rotors are a generalization of **quaternions**, which you may be familiar with,
+from 3D rotations to rotations in arbitrary dimensions. They tend to be easier
+to understand, and they open up the future possibility of adding `Rotor4`, which
+may be useful in *4D games*. Apart from that, [`Rotor3`] has the same API,
+storage, capabilities and semantics as traditional `Quat` types.
+
+Compared to [`Mat3`], the advantages of [`Rotor3`] are that it stores 4 elements
+instead of 9, and that manipulating rotations (chaining, interpolating,
+inverting) is much cheaper (typically, the best way to interpolate between
+rotation matrices is to convert them to rotors/quaternions). The disadvantage is
+that applying a rotation on a vector is more expensive. When using [`Rotor3`],
+consider converting to [`Mat3`] before rotating a batch of vectors.
+
+Note that [`Rot2`] exists rather than `Rotor2`. This is because 2D rotation can
+be represented by complex numbers, which are more efficient than rotors. 2D is a
+special case in this context.
+
 # SIMD-aligned types
 
 Math types come in two variants: scalar types and SIMD-aligned types. Scalar

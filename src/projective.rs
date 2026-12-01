@@ -93,6 +93,18 @@ where
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
 ///
+/// # Difference from [`Mat3`]
+///
+/// In traditional APIs, 2D transformations are commonly represented using
+/// [`Mat3`]. You may be familiar with that approach.
+///
+/// In this API, 2D functionality is exposed for [`Proj2`] instead (which is
+/// internally a [`Mat3`]), and [`Mat3`] is reserved for 3D operations.
+///
+/// This separation helps avoid naming conflicts between 2D and 3D
+/// functionality. For example, [`Proj2::from_scale`] takes a vector2, while
+/// [`Mat3::from_scale`] takes a vector3.
+///
 /// # Fields
 ///
 /// - `x_axis: Vec3<T>` The first row of a projective transform's inner matrix.
@@ -106,6 +118,8 @@ where
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat3`]: crate::Mat3
+/// [`Mat3::from_scale`]: crate::Mat3::from_scale
 pub type Proj2<T> = Projective<2, T, Unaligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
@@ -118,6 +132,19 @@ pub type Proj2<T> = Projective<2, T, Unaligned>;
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
+///
+/// # Difference from [`Mat4`]
+///
+/// In traditional APIs, 3D transformations are commonly represented using
+/// [`Mat4`]. You may be familiar with that approach.
+///
+/// In this API, 3D functionality is exposed for [`Proj3`] instead (which is
+/// internally a [`Mat4`]), and [`Mat4`] is reserved for raw 4x4 matrix
+/// operations.
+///
+/// This separation helps avoid naming conflicts between 3D and 4D
+/// functionality. For example, [`Proj3::from_scale`] takes a vector3, while
+/// [`Mat4::from_scale`] takes a vector4.
 ///
 /// # Fields
 ///
@@ -133,6 +160,8 @@ pub type Proj2<T> = Projective<2, T, Unaligned>;
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat4`]: crate::Mat4
+/// [`Mat4::from_scale`]: crate::Mat4::from_scale
 pub type Proj3<T> = Projective<3, T, Unaligned>;
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
@@ -145,6 +174,18 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
+///
+/// # Difference from [`Mat3A`]
+///
+/// In traditional APIs, 2D transformations are commonly represented using
+/// [`Mat3`]. You may be familiar with that approach.
+///
+/// In this API, 2D functionality is exposed for [`Proj2`] instead (which is
+/// internally a [`Mat3`]), and [`Mat3`] is reserved for 3D operations.
+///
+/// This separation helps avoid naming conflicts between 2D and 3D
+/// functionality. For example, [`Proj2::from_scale`] takes a vector2, while
+/// [`Mat3::from_scale`] takes a vector3.
 ///
 /// # Fields
 ///
@@ -178,6 +219,9 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat3A`]: crate::Mat3A
+/// [`Mat3`]: crate::Mat3
+/// [`Mat3::from_scale`]: crate::Mat3::from_scale
 pub type Proj2A<T> = Projective<2, T, Aligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
@@ -190,6 +234,19 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
+///
+/// # Difference from [`Mat4A`]
+///
+/// In traditional APIs, 3D transformations are commonly represented using
+/// [`Mat4`]. You may be familiar with that approach.
+///
+/// In this API, 3D functionality is exposed for [`Proj3`] instead (which is
+/// internally a [`Mat4`]), and [`Mat4`] is reserved for raw 4x4 matrix
+/// operations.
+///
+/// This separation helps avoid naming conflicts between 3D and 4D
+/// functionality. For example, [`Proj3::from_scale`] takes a vector3, while
+/// [`Mat4::from_scale`] takes a vector4.
 ///
 /// # Fields
 ///
@@ -226,6 +283,9 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat4A`]: crate::Mat4A
+/// [`Mat4`]: crate::Mat4
+/// [`Mat4::from_scale`]: crate::Mat4::from_scale
 pub type Proj3A<T> = Projective<3, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Projective<N, T, A>
