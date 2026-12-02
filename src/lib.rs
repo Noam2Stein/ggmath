@@ -123,12 +123,15 @@ Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
 
 # Generics
 
-Generics are used to simplify the API and avoid "type explosion". While there
-are multiple marker traits due to type system limitations, all actual
-functionality is provided through inherent implementations, not traits.
+`ggmath` supports generics. This is useful for avoiding duplicating code, or
+using macros, when defining functionality that should work for multiple variants
+of a math type. For example, for defining downstream types such as AABBs.
 
-Underlying types are useful when defining composite math types or extending
-existing types with more functionality. They are generic over:
+For regular code, concrete types such as [`Vec3<f32>`] can be used without
+worrying about generics nor traits. Functionality is never placed in traits in
+order to keep the API simple.
+
+Underlying types are generic over:
 
 - `N`: The dimension
 - `T`: The element type
@@ -136,8 +139,9 @@ existing types with more functionality. They are generic over:
 
 The marker traits [`PrimitiveFloat`], [`PrimitiveInteger`], [`PrimitiveSigned`]
 and [`PrimitiveUnsigned`] give generic contexts access to most functionality
-specific to primitive types. These traits do not expose any functions directly,
-they only enable functionality for math types.
+specific to primitive types. These traits do not expose functionality directly,
+they only enable functionality for `ggmath` types. For complete primitive
+generics, combine this with a crate such as [`num-primitive`].
 
 # SoA
 
@@ -242,6 +246,8 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 - [`serde`]: Implements [`Serialize`] and [`Deserialize`] for [`ggmath`] types.
 
 - [`wide`]: Enables SoA functionality.
+
+[`num-primitive`]: https://crates.io/crates/num-primitive
 
 [`wide`]: https://crates.io/crates/wide
 
