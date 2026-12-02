@@ -242,7 +242,7 @@ For [`no_std`] support, enable the [`libm`] feature:
 ggmath = { version = "0.18.2", features = ["libm"] }
 ```
 
-# Feature flags
+# Cargo features
 
 - [`bytemuck`]: Implements [`bytemuck`] traits for [`ggmath`] types.
 
