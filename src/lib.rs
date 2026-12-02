@@ -244,7 +244,7 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 
 # Cargo features
 
-- [`bytemuck`]: Implements [`bytemuck`] traits for [`ggmath`] types.
+- [`bytemuck`]: Implements [`bytemuck`] traits for `ggmath` types.
 
 - [`fixed`]: Implements element traits for fixed-point numbers.
 
@@ -253,19 +253,17 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 - [`libm`]: Uses [`libm`] instead of [`std`] as the backend for floating-point
   functions. This makes the crate [`no_std`].
 
-- [`mint`]: Implements conversions between [`ggmath`] and [`mint`] types.
+- [`mint`]: Implements conversions between `ggmath` and [`mint`] types.
 
-- [`rand`]: Implements [`rand`] traits for [`ggmath`] types.
+- [`rand`]: Implements [`rand`] traits for `ggmath` types.
 
-- [`serde`]: Implements [`Serialize`] and [`Deserialize`] for [`ggmath`] types.
+- [`serde`]: Implements [`Serialize`] and [`Deserialize`] for `ggmath` types.
 
 - [`wide`]: Enables SoA functionality.
 
 [`num-primitive`]: https://crates.io/crates/num-primitive
 
 [`wide`]: https://crates.io/crates/wide
-
-[`ggmath`]: crate
 
 [`glam`]: https://crates.io/crates/glam
 [`ultraviolet`]: https://crates.io/crates/ultraviolet
