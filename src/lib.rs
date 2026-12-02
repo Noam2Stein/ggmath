@@ -168,15 +168,23 @@ between SoA and AoS storage can diminish the benefits of SoA. Using too many
 values can result in all SIMD registers being occupied, causing values to spill
 onto the stack.
 
-# Linear algebra conventions
+# Math conventions
 
-[`ggmath`] is coordinate-system agnostic, and should work for both left-handed
-and right-handed coordinate systems.
+- **Most functionality is coordinate-system agnostic**. Currently, there are
+  some functions (`look_to_*`, `look_at_*` and [`Proj3`] projection
+  constructors) that rely on `X=right` and `Y=up` and have multiple variants for
+  specific conventions. It is planned to replace these with new functions that
+  are generic over the coordinate system in the future.
 
-[`ggmath`] uses left-multiplication and provides row-major matrices. To
-transform a vector by a matrix (or any other transformation) you write
-`vector * matrix`, not `matrix * vector`. To chain transformations you write
-`first * second`, not `second * first`.
+- **Left-multiplication syntax** is used when transforming a vector by an
+  object, meaning you write `vector * t1 * t2`, not `t2 * t1 * vector`. This
+  decision is similar to using method syntax `v.f().g()` rather than function
+  syntax `g(f(v))`. Naturally because of left-multiplication, **vectors are
+  interpreted as row matrices**, and **matrices are stored in row-major order**.
+
+- **Angles are passed in radians**. Rust primitive floats provide
+  [`to_degrees`](f32::to_degrees) and [`to_radians`](f32::to_radians) methods to
+  convert between units.
 
 # Why another math crate?
 
