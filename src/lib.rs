@@ -248,7 +248,9 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 
 - [`fixed`]: Implements element traits for fixed-point numbers.
 
-- [`half`]: Implements element traits for [`f16`] and [`bf16`].
+- [`half`]: Implements element traits for
+  [`f16`](https://docs.rs/half/latest/half/struct.f16.html) and
+  [`bf16`](https://docs.rs/half/latest/half/struct.bf16.html).
 
 - [`libm`]: Uses [`libm`] instead of [`std`] as the backend for floating-point
   functions. This makes the crate [`no_std`].
@@ -276,8 +278,6 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 [`bytemuck`]: https://crates.io/crates/bytemuck
 [`fixed`]: https://crates.io/crates/fixed
 [`half`]: https://crates.io/crates/half
-[`f16`]: https://docs.rs/half/latest/half/struct.f16.html
-[`bf16`]: https://docs.rs/half/latest/half/struct.bf16.html
 [`std`]: https://doc.rust-lang.org/std
 [`mint`]: https://crates.io/crates/mint
 [`rand`]: https://crates.io/crates/rand
