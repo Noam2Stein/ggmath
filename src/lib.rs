@@ -186,36 +186,43 @@ onto the stack.
   [`to_degrees`](f32::to_degrees) and [`to_radians`](f32::to_radians) methods to
   convert between units.
 
-# Why another math crate?
+# Design goals
 
-The reason for creating a new math crate, instead of updating an existing one,
-is to add certain features that cannot be added to those libraries, due to
-incompatibilities that would be too big of a change to fix. These features are:
+`ggmath` aims to be suitable for general-purpose game engines; thus, its
+overarching goals are supporting as many use cases as possible and retaining
+simplicity.
 
-- SIMD-aligned types
-- Generics
-- SoA
-- Fixed-point numbers
+- **Support all features that games may need, even advanced/niche ones.**
+  These include:
 
-While these features are not needed for every project, in a general-purpose game
-engine it is important to design the math module with support for these features
-in mind, since some developers will need them eventually. If you do not design
-for generics and SIMD alignment from the start, they are hard to add properly
-afterwards. Without generics, supporting multiple `T` types quickly leads to
-macro hell and type explosion.
+  - SIMD (the "vector3 is a SIMD vector" kind)
+  - Generics (for avoiding duplicating code or using macros)
+  - SoA
+  - Alternative element types (such as fixed-point numbers)
 
-Existing libraries:
+- **Prioritize performance.** Design around SIMD. Only provide types that have
+  an optimal representation for their intended purpose; for example, providing
+  [`Rot2`] rather than `Rotor2`.
 
-- [`glam`]: Supports SIMD-aligned types, but not generics.
+- **Intuitive math API for inexperienced users, even at the cost of diverging
+  from popular conventions.** Examples are, (of course these things are
+  subjective, but) providing rotors rather than quaternions, providing a
+  dedicated [`Proj3`] type rather than using a raw [`Mat4`], and using
+  left-multiplication (row vectors) rather than right-multiplication (column
+  vectors).
 
-- [`ultraviolet`]: Supports SoA, but not generics.
+- **Minimal number of newtypes.** Only provide newtypes that simplify usage for
+  most users. For example, [`Rot2`], [`Rotor3`] and [`Proj3`], but not points,
+  bivectors, rotation matrices nor unit vectors. Niche newtypes can always be
+  defined downstream.
 
-- [`cgmath`]: Supports generics, but not SIMD-aligned types, since its
-  generic types are simple scalar structs.
+- **No functionality in traits.** Expose all functionality through inherent
+  `impl` blocks. There are still marker traits, but those do not expose any
+  functionality; they are only used for trait bounds in generic contexts.
 
-- [`nalgebra`]: Less graphics oriented and has a larger, more complicated API
-  more suitable for general linear algebra. Supports generics and SoA, but not
-  SIMD-aligned types.
+- **No type duplication.** In order to keep the API small and comprehensible,
+  type aliases are generic over `T`, rather than there being a separate alias
+  per element type (`Vec3`, `DVec3`, `IVec3`, `UVec3`, etc).
 
 # Usage
 
