@@ -145,29 +145,28 @@ generics, combine this with a crate such as [`num-primitive`].
 
 # SoA
 
-SoA, short for Structure of Arrays, refers to math types where each element is a
-SIMD vector representing multiple values. Whereas SIMD-aligned types make an
-entire [`Vector`] a SIMD vector, as in [`Vec3A<f32>`], SoA makes each element a
-SIMD vector, as in [`Vec3<f32x4>`], which represents four 3D vectors.
+SoA (Structure of Arrays) is an advanced feature that potentially enables much
+greater performance gains than "scalar" SIMD types, but requires code to be
+carefully designed around it.
 
-SoA is supported through an optional dependency for the [`wide`] crate. Almost
-all functionality that exists for standard types also exists for SoA types.
+SoA refers to math types where each element is a SIMD vector representing
+multiple values. Whereas scalar SIMD makes an entire [`Vector`] a SIMD vector,
+as in [`Vec3A<f32>`], SoA makes each element a SIMD vector, as in
+[`Vec3<f32x4>`], which represents four 3D vectors. This approach is typically
+faster because it avoids both using SIMD shuffle, insert and extract operations,
+and having unused SIMD lanes, which are two frequent inefficiencies in scalar
+SIMD code.
 
-SoA generally results in way faster computations than SIMD-aligned types.
-Mathematical operations on SIMD-aligned types frequently have to use shuffle and
-extract instructions, and cannot use SIMD for single-element operations. The
-same operations on SoA types never use shuffles nor extracts, and do use SIMD
-for single-element operations, since each element is a SIMD vector.
+SoA is supported through an optional dependency for the [`wide`] crate, which
+provides SIMD-vector types. All appropriate functionality that exists where `T`
+is a primitive scalar type also exists where `T` is a [`wide`] SIMD-vector type.
+See [`wide` documentation](https://docs.rs/wide) for information about using
+SIMD vectors, then using them in `ggmath` types extends naturally.
 
-SoA also has downsides:
-
-- SoA values often need to be converted from and into AoS form, which depending
-  on the algorithm, can have overhead higher than the speedup SoA provides.
-
-- SoA values take a lot of register space. A single [`Mat4<f32x4>`] takes 16
-  SIMD registers, which is all that is available on some processors. If too many
-  values are used at the same time, data will move to the stack, heavily hurting
-  performance.
+Note that SoA has common performance pitfalls. The overhead of converting
+between SoA and AoS storage can diminish the benefits of SoA. Using too many
+values can result in all SIMD registers being occupied, causing values to spill
+onto the stack.
 
 # Linear algebra conventions
 
