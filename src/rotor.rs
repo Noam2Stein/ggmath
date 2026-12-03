@@ -105,18 +105,12 @@ where
 
 /// A 3D rotor representing 3D rotation.
 ///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. This type has
+/// the same API, storage, capabilities and semantics as traditional `Quat`
+/// types. See the [type overview](crate#rotors).
+///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.
@@ -153,18 +147,12 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 
 /// A 3D rotor representing 3D rotation.
 ///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. This type has
+/// the same API, storage, capabilities and semantics as traditional `Quat`
+/// types. See the [type overview](crate#rotors).
+///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.

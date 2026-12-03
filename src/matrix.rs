@@ -91,9 +91,7 @@ where
 
 /// A 2x2 row-major matrix.
 ///
-/// This can represent 2D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine2`]. If you need
-/// projections, use [`Proj2`].
+/// This can represent 2D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -113,14 +111,13 @@ pub type Mat2<T> = Matrix<2, T, Unaligned>;
 
 /// A 3x3 row-major matrix.
 ///
-/// This can represent 3D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine3`]. If you need
-/// projections, use [`Proj3`].
+/// This can represent 3D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat3`] is not used for 2D affine and
-/// projective transformations. For that use [`Affine2`] and [`Proj2`].
+/// Traditional APIs commonly use `Mat3` for 2D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine2`] and [`Proj2`] types instead.
 ///
 /// # Fields
 ///
@@ -144,12 +141,13 @@ pub type Mat3<T> = Matrix<3, T, Unaligned>;
 
 /// A 4x4 row-major matrix.
 ///
+/// This is mainly used for raw 4x4 matrix operations.
+///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat4`] is not used for 3D affine and
-/// projective transformations. For that use [`Affine3`] and [`Proj3`]. Here
-/// [`Mat4`] is mostly used for raw matrix operations and interop with other
-/// libraries.
+/// Traditional APIs commonly use `Mat4` for 3D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine3`] and [`Proj3`] types instead.
 ///
 /// # Fields
 ///
@@ -174,9 +172,7 @@ pub type Mat4<T> = Matrix<4, T, Unaligned>;
 
 /// A 2x2 row-major matrix.
 ///
-/// This can represent 2D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine2A`]. If you need
-/// projections, use [`Proj2A`].
+/// This can represent 2D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -209,14 +205,13 @@ pub type Mat2A<T> = Matrix<2, T, Aligned>;
 
 /// A 3x3 row-major matrix.
 ///
-/// This can represent 3D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine3A`]. If you need
-/// projections, use [`Proj3A`].
+/// This can represent 3D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat3A`] is not used for 2D affine and
-/// projective transformations. For that use [`Affine2A`] and [`Proj2A`].
+/// Traditional APIs commonly use `Mat3` for 2D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine2A`] and [`Proj2A`] types instead.
 ///
 /// # Fields
 ///
@@ -253,12 +248,13 @@ pub type Mat3A<T> = Matrix<3, T, Aligned>;
 
 /// A 4x4 row-major matrix.
 ///
+/// This is mainly used for raw 4x4 matrix operations.
+///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat4A`] is not used for 3D affine and
-/// projective transformations. For that use [`Affine3A`] and [`Proj3A`]. Here
-/// [`Mat4A`] is mostly used for raw matrix operations and interop with other
-/// libraries.
+/// Traditional APIs commonly use `Mat4` for 3D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine3A`] and [`Proj3A`] types instead.
 ///
 /// # Fields
 ///

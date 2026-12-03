@@ -94,9 +94,7 @@ where
 
 /// A 2D affine transform represented by a matrix and a translation vector.
 ///
-/// This can represent 2D scale, rotation, shear and translation, but not
-/// projections. If you need projections, use [`Proj2`]. If you do not need
-/// translation, use [`Mat2`].
+/// This can represent 2D translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors.
 ///
@@ -115,9 +113,7 @@ pub type Affine2<T> = Affine<2, T, Unaligned>;
 
 /// A 3D affine transform represented by a matrix and a translation vector.
 ///
-/// This can represent 3D scale, rotation, shear and translation, but not
-/// projections. If you need projections, use [`Proj3`]. If you do not need
-/// translation, use [`Mat3`].
+/// This can represent 3D translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors.
 ///
@@ -136,9 +132,7 @@ pub type Affine3<T> = Affine<3, T, Unaligned>;
 
 /// A 2D affine transform represented by a matrix and a translation vector.
 ///
-/// This can represent 2D scale, rotation, shear and translation, but not
-/// projections. If you need projections, use [`Proj2A`]. If you do not need
-/// translation, use [`Mat2A`].
+/// This can represent 2D translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors.
 ///
@@ -172,9 +166,7 @@ pub type Affine2A<T> = Affine<2, T, Aligned>;
 
 /// A 3D affine transform represented by a matrix and a translation vector.
 ///
-/// This can represent 3D scale, rotation, shear and translation, but not
-/// projections. If you need projections, use [`Proj3A`]. If you do not need
-/// translation, use [`Mat3A`].
+/// This can represent 3D translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors.
 ///

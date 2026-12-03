@@ -84,26 +84,16 @@ where
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
 ///
-/// This can represent 2D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine2`]. If you do not need
-/// translation, use [`Mat2`].
+/// This can represent 2D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
 ///
-/// # Difference from [`Mat3`]
-///
-/// In traditional APIs, 2D transformations are commonly represented using
-/// [`Mat3`]. You may be familiar with that approach.
-///
-/// In this API, 2D functionality is exposed for [`Proj2`] instead (which is
-/// internally a [`Mat3`]), and [`Mat3`] is reserved for 3D operations.
-///
-/// This separation helps avoid naming conflicts between 2D and 3D
-/// functionality. For example, [`Proj2::from_scale`] takes a vector2, while
-/// [`Mat3::from_scale`] takes a vector3.
+/// This is a wrapper over [`Mat3`]. Traditional APIs commonly use `Mat3` for
+/// 2D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 2D and 3D operations.
 ///
 /// # Fields
 ///
@@ -124,27 +114,16 @@ pub type Proj2<T> = Projective<2, T, Unaligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
 ///
-/// This can represent 3D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine3`]. If you do not need
-/// translation, use [`Mat3`].
+/// This can represent 3D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
 ///
-/// # Difference from [`Mat4`]
-///
-/// In traditional APIs, 3D transformations are commonly represented using
-/// [`Mat4`]. You may be familiar with that approach.
-///
-/// In this API, 3D functionality is exposed for [`Proj3`] instead (which is
-/// internally a [`Mat4`]), and [`Mat4`] is reserved for raw 4x4 matrix
-/// operations.
-///
-/// This separation helps avoid naming conflicts between 3D and 4D
-/// functionality. For example, [`Proj3::from_scale`] takes a vector3, while
-/// [`Mat4::from_scale`] takes a vector4.
+/// This is a wrapper over [`Mat4`]. Traditional APIs commonly use `Mat4` for
+/// 3D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 3D and 4D operations.
 ///
 /// # Fields
 ///
@@ -166,26 +145,16 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
 ///
-/// This can represent 2D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine2A`]. If you do not need
-/// translation, use [`Mat2A`].
+/// This can represent 2D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
 ///
-/// # Difference from [`Mat3A`]
-///
-/// In traditional APIs, 2D transformations are commonly represented using
-/// [`Mat3`]. You may be familiar with that approach.
-///
-/// In this API, 2D functionality is exposed for [`Proj2`] instead (which is
-/// internally a [`Mat3`]), and [`Mat3`] is reserved for 3D operations.
-///
-/// This separation helps avoid naming conflicts between 2D and 3D
-/// functionality. For example, [`Proj2::from_scale`] takes a vector2, while
-/// [`Mat3::from_scale`] takes a vector3.
+/// This is a wrapper over [`Mat3A`]. Traditional APIs commonly use `Mat3` for
+/// 2D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 2D and 3D operations.
 ///
 /// # Fields
 ///
@@ -223,27 +192,16 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
 ///
-/// This can represent 3D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine3A`]. If you do not need
-/// translation, use [`Mat3A`].
+/// This can represent 3D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
 ///
-/// # Difference from [`Mat4A`]
-///
-/// In traditional APIs, 3D transformations are commonly represented using
-/// [`Mat4`]. You may be familiar with that approach.
-///
-/// In this API, 3D functionality is exposed for [`Proj3`] instead (which is
-/// internally a [`Mat4`]), and [`Mat4`] is reserved for raw 4x4 matrix
-/// operations.
-///
-/// This separation helps avoid naming conflicts between 3D and 4D
-/// functionality. For example, [`Proj3::from_scale`] takes a vector3, while
-/// [`Mat4::from_scale`] takes a vector4.
+/// This is a wrapper over [`Mat4A`]. Traditional APIs commonly use `Mat4` for
+/// 3D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 3D and 4D operations.
 ///
 /// # Fields
 ///
