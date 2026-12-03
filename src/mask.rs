@@ -14,8 +14,8 @@ use crate::{
 
 /// A vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask<N, T, A>`] is optimized for [`Vector<N, T, A>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask<N, T, A>`] is optimized for [`Vector<N, T, A>`].
 ///
 /// # Type aliases
 ///
@@ -58,8 +58,8 @@ where
 
 /// A 2-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask2<T>`] is optimized for [`Vec2<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask2<T>`] is optimized for [`Vec2<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -68,8 +68,8 @@ pub type Mask2<T> = Mask<2, T, Unaligned>;
 
 /// A 3-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask3<T>`] is optimized for [`Vec3<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask3<T>`] is optimized for [`Vec3<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -78,8 +78,8 @@ pub type Mask3<T> = Mask<3, T, Unaligned>;
 
 /// A 4-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask4<T>`] is optimized for [`Vec4<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask4<T>`] is optimized for [`Vec4<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -88,8 +88,8 @@ pub type Mask4<T> = Mask<4, T, Unaligned>;
 
 /// A 2-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask2A<T>`] is optimized for [`Vec2A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask2A<T>`] is optimized for [`Vec2A<T>`].
 ///
 /// # SIMD storage
 ///
@@ -105,8 +105,8 @@ pub type Mask2A<T> = Mask<2, T, Aligned>;
 
 /// A 3-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask3A<T>`] is optimized for [`Vec3A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask3A<T>`] is optimized for [`Vec3A<T>`].
 ///
 /// # SIMD storage
 ///
@@ -128,8 +128,8 @@ pub type Mask3A<T> = Mask<3, T, Aligned>;
 
 /// A 4-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask4A<T>`] is optimized for [`Vec4A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask4A<T>`] is optimized for [`Vec4A<T>`].
 ///
 /// # SIMD storage
 ///
