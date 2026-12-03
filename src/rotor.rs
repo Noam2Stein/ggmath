@@ -76,6 +76,15 @@ mod wide_float;
 /// 3D rotors are supported, and their representation is `yz, zx, xy, s` rather
 /// than the natural `s, xy, xz, yz`.
 ///
+/// # Fields
+///
+/// For `N = 3`:
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
+///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
 /// # Memory layout guarantees
@@ -123,10 +132,10 @@ where
 ///
 /// This type stores four elements, with this order in memory:
 ///
-/// - `yz: T = plane_of_rotation.yz * sin(angle/2)`
-/// - `zx: T = plane_of_rotation.zx * sin(angle/2)`
-/// - `xy: T = plane_of_rotation.xy * sin(angle/2)`
-/// - `s: T = cos(angle/2)`
+/// - `yz = plane_of_rotation.yz * sin(angle/2)`
+/// - `zx = plane_of_rotation.zx * sin(angle/2)`
+/// - `xy = plane_of_rotation.xy * sin(angle/2)`
+/// - `s = cos(angle/2)`
 ///
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
@@ -139,6 +148,13 @@ where
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
 /// > traditional convention, `R = e^(-B/2)` and `RvR~`.
+///
+/// # Fields
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
@@ -165,10 +181,10 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 ///
 /// This type stores four elements, with this order in memory:
 ///
-/// - `yz: T = plane_of_rotation.yz * sin(angle/2)`
-/// - `zx: T = plane_of_rotation.zx * sin(angle/2)`
-/// - `xy: T = plane_of_rotation.xy * sin(angle/2)`
-/// - `s: T = cos(angle/2)`
+/// - `yz = plane_of_rotation.yz * sin(angle/2)`
+/// - `zx = plane_of_rotation.zx * sin(angle/2)`
+/// - `xy = plane_of_rotation.xy * sin(angle/2)`
+/// - `s = cos(angle/2)`
 ///
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
@@ -181,6 +197,13 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
 /// > traditional convention, `R = e^(-B/2)` and `RvR~`.
+///
+/// # Fields
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
@@ -242,28 +265,28 @@ where
 #[doc(hidden)]
 #[repr(C)]
 pub struct Rotor3Fields<T> {
-    /// The plane element rotating `+Y` to `+Z`.
+    /// The plane element of a rotor rotating `+Y` to `+Z`.
     ///
     /// Equal to `plane_of_rotation.yz * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub yz: T,
-    /// The plane element rotating `+Z` to `+X`.
+    /// The plane element of a rotor rotating `+Z` to `+X`.
     ///
     /// Equal to `plane_of_rotation.zx * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub zx: T,
-    /// The plane element rotating `+X` to `+Y`.
+    /// The plane element of a rotor rotating `+X` to `+Y`.
     ///
     /// Equal to `plane_of_rotation.xy * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub xy: T,
-    /// The scalar element.
+    /// The scalar element of a rotor.
     ///
     /// Equal to `cos(angle/2)`.
     ///
