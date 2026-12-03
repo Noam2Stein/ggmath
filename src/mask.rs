@@ -12,7 +12,7 @@ use crate::{
     utils::{specialize, transmute_generic, transmute_mut},
 };
 
-/// A vector mask.
+/// The underlying generic vector-mask type.
 ///
 /// Vector masks are boolean vectors with storage optimized for specific vector
 /// types. [`Mask<N, T, A>`] is optimized for [`Vector<N, T, A>`].
@@ -26,13 +26,13 @@ use crate::{
 /// - [`Mask3A<T>`] for [`Mask<3, T, Aligned>`]
 /// - [`Mask4A<T>`] for [`Mask<4, T, Aligned>`]
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// Masks intentionally lack a stable representation, but they do guarantee
 /// certain properties.
 ///
-/// Masks does not contain any uninitialized bytes. Masks accepts the all-zero
-/// bit-pattern.
+/// Masks do not contain any uninitialized bytes, and they accept the all-zeros
+/// bit pattern.
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A

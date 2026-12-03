@@ -31,11 +31,9 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A square row-major matrix.
+/// The underlying generic matrix type.
 ///
-/// This can represent scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine`]. If you need
-/// projections, use [`Projective`].
+/// This can represent `N`-dimensional rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -64,12 +62,12 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// [`Matrix<N, T, A>`] contains `N` consecutive values of [`Vector<N, T, A>`]
 /// with no additional padding.
 ///
-/// For `N = 2` this type has the size and alignment of [`Vector<4, T, A>`].
+/// For `N = 2` this type is a transparent wrapper over [`Vector<4, T, A>`].
 ///
 /// For `N = 3, 4` this type has the size and alignment of
 /// `[Vector<N, T, A>; N]`.

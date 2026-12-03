@@ -52,7 +52,7 @@ mod wide_signed;
 #[cfg(feature = "wide")]
 mod wide_unsigned;
 
-/// A vector.
+/// The underlying generic vector type.
 ///
 /// # Type aliases
 ///
@@ -72,7 +72,7 @@ mod wide_unsigned;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// [`Vector<N, T, A>`] contains `N` consecutive values of `T` followed by
 /// optional padding.

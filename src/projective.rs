@@ -29,16 +29,20 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A projective transform represented by a homogeneous matrix.
+/// The underlying generic projective-transform type.
 ///
-/// This can represent scale, rotation, shear, translation and projections. If
-/// you do not need projections, use [`Affine`]. If you do not need translation,
-/// use [`Matrix`].
+/// This can represent `N`-dimensional projections, translation, rotation, scale
+/// and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous vectors.
+///
+/// This is a wrapper over [`Matrix<N + 1, T, A>`]. Traditional APIs commonly
+/// use `Mat3` for 2D and `Mat4` for 3D transformations directly; however,
+/// having a dedicated type heavily simplifies the API by disambiguating between
+/// 2D and 3D operations.
 ///
 /// # Type aliases
 ///
@@ -63,9 +67,9 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Projective<N, T, A>`] is a transparent wrapper around
+/// [`Projective<N, T, A>`] is a transparent wrapper over
 /// [`Matrix<N + 1, T, A>`].
 ///
 /// [`transform_point`]: Projective::transform_point

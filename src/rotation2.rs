@@ -27,7 +27,7 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A 2D rotation represented by a normalized complex number.
+/// The underlying generic 2D-rotation type.
 ///
 /// Use `vector * rotation` to transform vectors.
 ///
@@ -43,9 +43,9 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Rotation2<T, A>`] is a transparent wrapper around [`Vector<2, T, A>`].
+/// [`Rotation2<T, A>`] is a transparent wrapper over [`Vector<2, T, A>`].
 #[repr(transparent)]
 pub struct Rotation2<T, A: Alignment>(pub(crate) Vector<2, T, A>)
 where

@@ -29,11 +29,9 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// An affine transform represented by a matrix and a translation vector.
+/// The underlying generic affine-transform type.
 ///
-/// This can represent scale, rotation, shear and translation, but not
-/// projections. If you need projections, use [`Projective`]. If you do not need
-/// translation, use [`Matrix`].
+/// This can represent `N`-dimensional translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors.
 ///
@@ -54,7 +52,7 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// [`Affine<N, T, A>`] contains a value of [`Matrix<N, T, A>`], followed by a
 /// value of [`Vector<N, T, A>`], followed by optional padding.

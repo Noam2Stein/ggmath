@@ -30,20 +30,18 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A rotor representing rotation.
+/// The underlying generic rotor type.
+///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. For `N = 3`,
+/// this type has the same API, storage, capabilities and semantics as
+/// traditional `Quat` types. See the [type overview](crate#rotors).
+///
+/// Note that currently, only 3D rotors are supported. However, this underlying
+/// type is still generic over `N`, in order to open up the future posibility of
+/// supporting 4D rotors, which may be useful in *4D games*.
 ///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.
@@ -80,12 +78,14 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Rotor<3, T, A>`] is a transparent wrapper around [`Vector<4, T, A>`].
+/// [`Rotor<N, T, A>`] is a transparent wrapper over
+/// [`Vector<rotor_len(N), T, A>`].
 ///
-/// If additional dimensions are ever supported, [`Rotor<N, T, A>`] would remain
-/// a transparent wrapper around [`Vector<rotor_len(N), T, A>`], where
+/// - `rotor_len(3) = 4`.
+///
+/// The exact formula is
 /// `rotor_len(n) = sum((0..=n).step_by(2).map(|k| (n choose k)))`.
 ///
 /// [`rotor.normalize()`]: Rotor#method.normalize
