@@ -151,21 +151,18 @@ pub type Affine3<T> = Affine<3, T, Unaligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// The following table shows for what `T` types and target configurations
-/// [`Affine2A<T>`] has SIMD alignment. When there is SIMD alignment,
-/// appropriate functions use specialized SIMD implementations. This table could
-/// be changed in future versions, so do not rely on the current
-/// representations.
+/// [`Affine2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 6]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 6]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 2]`      | 32           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 2]` | 32           | 16                |
+/// | Type                   | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | ---------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Affine2A<f32>`](f32) | `[__m128; 2]`/`[float32x4_t; 2]` | 32           | 16                |
 ///
 /// [`Proj2A`]: crate::Proj2A
 /// [`Mat2A`]: crate::Mat2A
@@ -190,21 +187,18 @@ pub type Affine2A<T> = Affine<2, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Affine3A<T>`] is stored as `[Vec3A<T>; 4]`. The following table shows for
-/// what `T` types and target configurations [`Affine3A<T>`] has SIMD alignment.
-/// When there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Affine3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 12]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 12]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 4]`      | 64           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 4]` | 64           | 16                |
+/// | Type                   | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | ---------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Affine3A<f32>`](f32) | `[__m128; 4]`/`[float32x4_t; 4]` | 64           | 16                |
 ///
 /// [`Proj3A`]: crate::Proj3A
 /// [`Mat3A`]: crate::Mat3A

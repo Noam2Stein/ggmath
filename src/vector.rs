@@ -146,11 +146,12 @@ pub type Vec4<T> = Vector<4, T, Unaligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// Currently, [`Vec2A<T>`] does not have SIMD alignment for any `T` type. The
-/// representation is always `[T; 2]`. This could be changed in a future
-/// version, so do not rely on it.
+/// [`Vec2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). Currently, it does not use
+/// specialized storage for any `T` type; it always uses the fallback storage
+/// `[T; 2]`. This could change in the future.
 pub type Vec2A<T> = Vector<2, T, Aligned>;
 
 /// A 3D vector.
@@ -163,20 +164,18 @@ pub type Vec2A<T> = Vector<2, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// The following table shows for what `T` types and target configurations
-/// [`Vec3A<T>`] has SIMD alignment. When there is SIMD alignment, appropriate
-/// functions use specialized SIMD implementations. This table could be changed
-/// in future versions, so do not rely on the current representations.
+/// [`Vec3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 3]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 3]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | -------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`       | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`  | 16           | 16                |
+/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Vec3A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 pub type Vec3A<T> = Vector<3, T, Aligned>;
 
 /// A 4D vector.
@@ -190,20 +189,18 @@ pub type Vec3A<T> = Vector<3, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// The following table shows for what `T` types and target configurations
-/// [`Vec4A<T>`] has SIMD alignment. When there is SIMD alignment, appropriate
-/// functions use specialized SIMD implementations. This table could be changed
-/// in future versions, so do not rely on the current representations.
+/// [`Vec4A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 4]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 4]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | -------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`       | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`  | 16           | 16                |
+/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Vec4A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 pub type Vec4A<T> = Vector<4, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Vector<N, T, A>
