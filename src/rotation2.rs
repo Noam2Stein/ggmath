@@ -792,14 +792,15 @@ mod tests {
     #[test]
     fn test_from_projective() {
         for_types!(|T: PrimitiveFloat, A| {
-            for (vector, angle) in
-                random_iter::<(Vector<2, T, A>, T)>().filter(|(_, angle)| angle.is_finite())
+            for (vector, angle, translation) in
+                random_iter::<(Vector<2, T, A>, T, Vector<2, T, A>)>()
+                    .filter(|(_, angle, _)| angle.is_finite())
             {
-                let projective = Projective::<2, T, A>::from_angle(angle);
+                let projective = Projective::<2, T, A>::from_angle_translation(angle, translation);
 
                 assert_test_eq!(
                     vector * Rotation2::<T, A>::from_projective(&projective),
-                    projective.transform_point(vector),
+                    projective.transform_vector(vector),
                     0.0 = -0.0
                 );
             }

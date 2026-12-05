@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- [#115](https://github.com/Noam2Stein/ggmath/pull/115): Fix incorrect
+  debug-assertion condition for denying non-affine inputs in
+  `Rotation2::from_projective`, `Projective::to_rotation` and
+  `Projective::to_rotation_translation`
+
 - [#112](https://github.com/Noam2Stein/ggmath/pull/112): Guarantee that
   `<T as PrimitiveUnsigned>::Signed::Unsigned` equals `T` and that
   `<T as PrimitiveSigned>::Unsigned::Signed` equals `T`

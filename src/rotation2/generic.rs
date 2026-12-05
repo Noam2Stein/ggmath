@@ -229,7 +229,7 @@ where
                     .truncate()
                     .length_squared()
                     .eq_test(&T::ONE)
-                && projective.z_axis.eq_test(&Vector::<3, T, A>::Z),
+                && projective.column(2).eq_test(&Vector::<3, T, A>::Z),
             "not a rotation: Rot2::from_projective({projective:?})"
         );
 
