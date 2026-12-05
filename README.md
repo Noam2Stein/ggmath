@@ -264,6 +264,12 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 
 - [`wide`]: Enables SoA functionality.
 
+## Inspirations
+
+`ggmath` took inspiration from similar Rust crates, primarily [`glam`] and
+[`ultraviolet`], and the learning resources [From Zero to Geo] and
+[Scratchapixel].
+
 ## License
 
 Licensed under either Apache License Version 2.0 or MIT license at your option.
@@ -376,3 +382,6 @@ dual licensed as above, without any additional terms or conditions.
 [`Deserialize`]: https://docs.rs/serde/latest/serde/trait.Deserialize.html
 
 [`glam`]: https://crates.io/crates/glam
+[`ultraviolet`]: https://crates.io/crates/ultraviolet
+[From Zero to Geo]: https://www.youtube.com/playlist?list=PLVuwZXwFua-0Ks3rRS4tIkswgUmDLqqRy
+[Scratchapixel]: https://www.scratchapixel.com/
