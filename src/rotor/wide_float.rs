@@ -317,6 +317,8 @@ macro_rules! items {
 macro_rules! items_3 {
     ($Wide:ident) => {
         /// Creates a 3D rotor from an angle (in radians) rotating `+X` to `+Y`.
+        ///
+        /// In cyclic rotation-axis notation, this rotates on the `+Z` axis.
         #[inline]
         #[must_use]
         pub fn from_rotation_xy(angle: $Wide) -> Self {
@@ -326,6 +328,8 @@ macro_rules! items_3 {
         }
 
         /// Creates a 3D rotor from an angle (in radians) rotating `+X` to `+Z`.
+        ///
+        /// In cyclic rotation-axis notation, this rotates on the `-Y` axis.
         #[inline]
         #[must_use]
         pub fn from_rotation_xz(angle: $Wide) -> Self {
@@ -335,6 +339,8 @@ macro_rules! items_3 {
         }
 
         /// Creates a 3D rotor from an angle (in radians) rotating `+Y` to `+Z`.
+        ///
+        /// In cyclic rotation-axis notation, this rotates on the `+X` axis.
         #[inline]
         #[must_use]
         pub fn from_rotation_yz(angle: $Wide) -> Self {
@@ -345,7 +351,7 @@ macro_rules! items_3 {
 
         /// Creates a 3D rotor from a rotation axis and an angle (in radians).
         ///
-        /// This follows the right-hand rule:
+        /// This follows cyclic rotation-axis notation:
         ///
         /// - `+X` rotates `+Y` to `+Z`
         /// - `+Y` rotates `+Z` to `+X`
@@ -362,7 +368,7 @@ macro_rules! items_3 {
 
         /// Converts a 3D rotor to a rotation axis and an angle (in radians).
         ///
-        /// This follows the right-hand rule:
+        /// This follows cyclic rotation-axis notation:
         ///
         /// - `+X` rotates `+Y` to `+Z`
         /// - `+Y` rotates `+Z` to `+X`
@@ -401,7 +407,7 @@ macro_rules! items_3 {
         /// )
         /// ```
         ///
-        /// This follows the right-hand rule:
+        /// This follows cyclic rotation-axis notation:
         ///
         /// - `+X` rotates `+Y` to `+Z`
         /// - `+Y` rotates `+Z` to `+X`
@@ -433,7 +439,7 @@ macro_rules! items_3 {
         /// axis * angle
         /// ```
         ///
-        /// This follows the right-hand rule:
+        /// This follows cyclic rotation-axis notation:
         ///
         /// - `+X` rotates `+Y` to `+Z`
         /// - `+Y` rotates `+Z` to `+X`

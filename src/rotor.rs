@@ -140,10 +140,10 @@ where
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
 ///
-/// Although the natural representation would be `s, xy, xz, yz`, this type
-/// uses the right-handed dual representation `yz, zx, xy, s`. This ordering
-/// and choice of signs is tailored for SIMD, allowing some operations to avoid
-/// element rearrangement.
+/// Although the natural representation would be `s, xy, xz, yz`, this type uses
+/// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
+/// signs is tailored for SIMD, allowing some operations to avoid element
+/// rearrangement.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
@@ -189,10 +189,10 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
 ///
-/// Although the natural representation would be `s, xy, xz, yz`, this type
-/// uses the right-handed dual representation `yz, zx, xy, s`. This ordering
-/// and choice of signs is tailored for SIMD, allowing some operations to avoid
-/// element rearrangement.
+/// Although the natural representation would be `s, xy, xz, yz`, this type uses
+/// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
+/// signs is tailored for SIMD, allowing some operations to avoid element
+/// rearrangement.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
