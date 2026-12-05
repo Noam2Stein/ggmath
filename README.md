@@ -286,7 +286,8 @@ dual licensed as above, without any additional terms or conditions.
 
 ## Attribution
 
-`ggmath` is heavily inspired by [`glam`] and ports a ton of code from it.
+`ggmath` ports code from [`glam`], some of which is itself ported from other
+projects (see the [`glam` attribution section]).
 
 [`Vec2<T>`]: https://docs.rs/ggmath/latest/ggmath/type.Vec2.html
 [`Vec3<T>`]: https://docs.rs/ggmath/latest/ggmath/type.Vec3.html
@@ -385,3 +386,5 @@ dual licensed as above, without any additional terms or conditions.
 [`ultraviolet`]: https://crates.io/crates/ultraviolet
 [From Zero to Geo]: https://www.youtube.com/playlist?list=PLVuwZXwFua-0Ks3rRS4tIkswgUmDLqqRy
 [Scratchapixel]: https://www.scratchapixel.com/
+
+[`glam` attribution section]: https://github.com/bitshifter/glam-rs#attribution
