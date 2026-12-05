@@ -262,6 +262,21 @@ where
     ///
     /// Panics if `self` contains anything but scale (according to [`EqTest`]).
     ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat4, Vec4};
+    /// #
+    /// let matrix = Mat4::from_rows(&[
+    ///     Vec4::new(1, 0, 0, 0),
+    ///     Vec4::new(0, 2, 0, 0),
+    ///     Vec4::new(0, 0, 3, 0),
+    ///     Vec4::new(0, 0, 0, 4),
+    /// ]);
+    ///
+    /// assert_eq!(matrix.to_scale(), Vec4::new(1, 2, 3, 4));
+    /// ```
+    ///
     /// [`diagonal`]: Self::diagonal
     #[inline]
     #[must_use]
@@ -279,6 +294,26 @@ where
     }
 
     /// Converts a matrix to an affine transform.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Mat2, Vec2};
+    /// #
+    /// let matrix = Mat2::from_rows(&[
+    ///     Vec2::new(20, 2),
+    ///     Vec2::new(3, 30),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     matrix.to_affine(),
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(20, 2),
+    ///         Vec2::new(3, 30),
+    ///         Vec2::new(0, 0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_affine(&self) -> Affine<N, T, A>
@@ -298,6 +333,26 @@ where
     ///
     /// Panics if `projective` does not contain an affine transformation
     /// (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let matrix = Mat2::from_projective(&Proj2::from_rows(&[
+    ///     Vec3::new(20, 2, 0),
+    ///     Vec3::new(3, 30, 0),
+    ///     Vec3::new(-100, -100, 1),
+    /// ]));
+    ///
+    /// assert_eq!(
+    ///     matrix,
+    ///     Mat2::from_rows(&[
+    ///         Vec2::new(20, 2),
+    ///         Vec2::new(3, 30),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -310,6 +365,26 @@ where
     }
 
     /// Converts a matrix to a projective transform.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let matrix = Mat2::from_rows(&[
+    ///     Vec2::new(20, 2),
+    ///     Vec2::new(3, 30),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     matrix.to_projective(),
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(20, 2, 0),
+    ///         Vec3::new(3, 30, 0),
+    ///         Vec3::new(0, 0, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn to_projective(&self) -> Projective<N, T, A>
@@ -612,6 +687,19 @@ where
     }
 
     /// Converts a row-major matrix to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat3, Vec3};
+    /// #
+    /// let proj = Mat3::from_rows(&[
+    ///     Vec3::new(1, 2, 3),
+    ///     Vec3::new(4, 5, 6),
+    ///     Vec3::new(7, 8, 9),
+    /// ]);
+    /// assert_eq!(proj.to_row_array(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 4] {
@@ -627,6 +715,23 @@ where
     /// When debug assertions are enabled:
     ///
     /// Panics if `rotation` is not normalized (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let matrix = Mat2::from_rotation(Rot2::from_cos_sin(cos, sin));
+    ///
+    /// assert_eq!(
+    ///     matrix,
+    ///     Mat2::from_rows(&[
+    ///         Vec2::new(cos, sin),
+    ///         Vec2::new(-sin, cos),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -657,6 +762,20 @@ where
     ///
     /// Panics if `self` contains anything but rotation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let matrix = Mat2::from_rows(&[
+    ///     Vec2::new(cos, sin),
+    ///     Vec2::new(-sin, cos),
+    /// ]);;
+    ///
+    /// assert_eq!(matrix.to_rotation(), Rot2::from_cos_sin(cos, sin));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -851,6 +970,19 @@ where
     }
 
     /// Converts a row-major matrix to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat3, Vec3};
+    /// #
+    /// let proj = Mat3::from_rows(&[
+    ///     Vec3::new(1, 2, 3),
+    ///     Vec3::new(4, 5, 6),
+    ///     Vec3::new(7, 8, 9),
+    /// ]);
+    /// assert_eq!(proj.to_row_array(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 9] {
@@ -881,6 +1013,28 @@ where
     /// # Panics
     ///
     /// Panics if `row` or `column` are greater than or equal to `N`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat3, Mat4, Vec3, Vec4};
+    /// #
+    /// let matrix = Mat4::from_rows(&[
+    ///     Vec4::new(00, 01, 02, 03),
+    ///     Vec4::new(10, 11, 12, 13),
+    ///     Vec4::new(20, 21, 22, 23),
+    ///     Vec4::new(30, 31, 32, 33),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     matrix.remove(1, 2),
+    ///     Mat3::from_rows(&[
+    ///         Vec3::new(00, 01, 03),
+    ///         Vec3::new(20, 21, 23),
+    ///         Vec3::new(30, 31, 33),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -1074,6 +1228,19 @@ where
     }
 
     /// Converts a row-major matrix to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat3, Vec3};
+    /// #
+    /// let proj = Mat3::from_rows(&[
+    ///     Vec3::new(1, 2, 3),
+    ///     Vec3::new(4, 5, 6),
+    ///     Vec3::new(7, 8, 9),
+    /// ]);
+    /// assert_eq!(proj.to_row_array(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 16] {
@@ -1087,6 +1254,28 @@ where
     /// # Panics
     ///
     /// Panics if `row` or `column` are greater than or equal to `N`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat3, Mat4, Vec3, Vec4};
+    /// #
+    /// let matrix = Mat4::from_rows(&[
+    ///     Vec4::new(00, 01, 02, 03),
+    ///     Vec4::new(10, 11, 12, 13),
+    ///     Vec4::new(20, 21, 22, 23),
+    ///     Vec4::new(30, 31, 32, 33),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     matrix.remove(1, 2),
+    ///     Mat3::from_rows(&[
+    ///         Vec3::new(00, 01, 03),
+    ///         Vec3::new(20, 21, 23),
+    ///         Vec3::new(30, 31, 33),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
