@@ -83,6 +83,23 @@ where
     T: Element,
 {
     /// Creates a projective transform from a non-uniform scale.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_scale(Vec2::new(5, 6));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(5, 0, 0),
+    ///         Vec3::new(0, 6, 0),
+    ///         Vec3::new(0, 0, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn from_scale(scale: Vector<N, T, A>) -> Self
@@ -103,6 +120,20 @@ where
     ///
     /// Panics if `self` contains anything but scale and translation (according
     /// to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(5, 0, 0),
+    ///     Vec3::new(0, 6, 0),
+    ///     Vec3::new(-9, -9, 1),
+    /// ]);
+    ///
+    /// assert_eq!(t.to_scale(), Vec2::new(5, 6));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -114,6 +145,23 @@ where
     }
 
     /// Creates a projective transform from a translation vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_translation(Vec2::new(5, 6));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(1, 0, 0),
+    ///         Vec3::new(0, 1, 0),
+    ///         Vec3::new(5, 6, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn from_translation(translation: Vector<N, T, A>) -> Self
@@ -148,6 +196,26 @@ where
 
     /// Creates a projective transform from a non-uniform scale and a
     /// translation vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_scale_translation(
+    ///     Vec2::new(5, 6),
+    ///     Vec2::new(-3, -4),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(5, 0, 0),
+    ///         Vec3::new(0, 6, 0),
+    ///         Vec3::new(-3, -4, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn from_scale_translation(scale: Vector<N, T, A>, translation: Vector<N, T, A>) -> Self
@@ -171,6 +239,23 @@ where
     ///
     /// Panics if `self` contains anything but scale and translation (according
     /// to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(5, 0, 0),
+    ///     Vec3::new(0, 6, 0),
+    ///     Vec3::new(-3, -4, 1),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_scale_translation(),
+    ///     (Vec2::new(5, 6), Vec2::new(-3, -4)),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn to_scale_translation(&self) -> (Vector<N, T, A>, Vector<N, T, A>)
@@ -181,6 +266,26 @@ where
     }
 
     /// Creates a projective transform from a matrix.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_matrix(&Mat2::from_rows(&[
+    ///     Vec2::new(6, 7),
+    ///     Vec2::new(8, 9),
+    /// ]));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(6, 7, 0),
+    ///         Vec3::new(8, 9, 0),
+    ///         Vec3::new(0, 0, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn from_matrix(matrix: &Matrix<N, T, A>) -> Self
@@ -200,6 +305,26 @@ where
     ///
     /// Panics if `self` does not contain an affine transformation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(6, 7, 0),
+    ///     Vec3::new(8, 9, 0),
+    ///     Vec3::new(-4, -4, 1),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_matrix(),
+    ///     Mat2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -211,6 +336,29 @@ where
     }
 
     /// Creates a projective transform from a matrix and a translation vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_matrix_translation(
+    ///     &Mat2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///     ]),
+    ///     Vec2::new(-3, -4),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(6, 7, 0),
+    ///         Vec3::new(8, 9, 0),
+    ///         Vec3::new(-3, -4, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn from_matrix_translation(matrix: &Matrix<N, T, A>, translation: Vector<N, T, A>) -> Self
@@ -233,6 +381,29 @@ where
     ///
     /// Panics if `self` does not contain an affine transformation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Mat2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(6, 7, 0),
+    ///     Vec3::new(8, 9, 0),
+    ///     Vec3::new(-3, -4, 1),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_matrix_translation(),
+    ///     (
+    ///         Mat2::from_rows(&[
+    ///             Vec2::new(6, 7),
+    ///             Vec2::new(8, 9),
+    ///         ]),
+    ///         Vec2::new(-3, -4),
+    ///     ),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -284,6 +455,27 @@ where
     ///
     /// Panics if `self` does not contain an affine transformation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(6, 7, 0),
+    ///     Vec3::new(8, 9, 0),
+    ///     Vec3::new(-3, -4, 1),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_affine(),
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///         Vec2::new(-3, -4),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -306,6 +498,21 @@ where
     ///
     /// Panics if `self` does not contain an affine transformation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(2, 0, 0),
+    ///     Vec3::new(0, 2, 0),
+    ///     Vec3::new(100, 100, 1),
+    /// ]);
+    /// let point = Vec2::new(5, 6);
+    ///
+    /// assert_eq!(t.transform_point(point), Vec2::new(110, 112));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -329,6 +536,21 @@ where
     ///
     /// Panics if `self` does not contain an affine transformation (according to
     /// [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(2, 0, 0),
+    ///     Vec3::new(0, 2, 0),
+    ///     Vec3::new(100, 100, 1),
+    /// ]);
+    /// let vector = Vec2::new(5, 6);
+    ///
+    /// assert_eq!(t.transform_vector(vector), Vec2::new(10, 12));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -491,6 +713,19 @@ where
 
     /// Converts a row-major projective transform to a row-major array of
     /// elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec3};
+    /// #
+    /// let proj = Proj2::from_rows(&[
+    ///     Vec3::new(1, 2, 3),
+    ///     Vec3::new(4, 5, 6),
+    ///     Vec3::new(7, 8, 9),
+    /// ]);
+    /// assert_eq!(proj.to_row_array(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 9] {
@@ -506,6 +741,24 @@ where
     /// When debug assertions are enabled:
     ///
     /// Panics if `rotation` is not normalized (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Rot2, Vec3};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Proj2::from_rotation(Rot2::from_cos_sin(cos, sin));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(cos, sin, 0.0),
+    ///         Vec3::new(-sin, cos, 0.0),
+    ///         Vec3::new(0.0, 0.0, 1.0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -536,6 +789,21 @@ where
     ///
     /// Panics if `self` contains anything but rotation and translation
     /// (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Rot2, Vec3};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(cos, sin, 0.0),
+    ///     Vec3::new(-sin, cos, 0.0),
+    ///     Vec3::new(500.0, 500.0, 1.0),
+    /// ]);;
+    ///
+    /// assert_eq!(t.to_rotation(), Rot2::from_cos_sin(cos, sin));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -585,6 +853,27 @@ where
     /// When debug assertions are enabled:
     ///
     /// Panics if `rotation` is not normalized (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Rot2, Vec2, Vec3};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Proj2::from_rotation_translation(
+    ///     Rot2::from_cos_sin(cos, sin),
+    ///     Vec2::new(50.0, 51.0),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(cos, sin, 0.0),
+    ///         Vec3::new(-sin, cos, 0.0),
+    ///         Vec3::new(50.0, 51.0, 1.0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -618,6 +907,27 @@ where
     ///
     /// Panics if `self` contains anything but rotation and translation
     /// (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Rot2, Vec2, Vec3};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Proj2::from_rows(&[
+    ///     Vec3::new(cos, sin, 0.0),
+    ///     Vec3::new(-sin, cos, 0.0),
+    ///     Vec3::new(50.0, 51.0, 1.0),
+    /// ]);;
+    ///
+    /// assert_eq!(
+    ///     t.to_rotation_translation(),
+    ///     (
+    ///         Rot2::from_cos_sin(cos, sin),
+    ///         Vec2::new(50.0, 51.0),
+    ///     ),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -704,6 +1014,24 @@ where
     /// # Panics
     ///
     /// Panics if `index` is greater than or equal to `N + 1`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj3, Vec4};
+    /// #
+    /// let t = Proj3::from_rows(&[
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(0, 0, 0, 1),
+    /// ]);
+    ///
+    /// assert_eq!(t.column(0), Vec4::new(1, 1, 1, 0));
+    /// assert_eq!(t.column(1), Vec4::new(2, 2, 2, 0));
+    /// assert_eq!(t.column(2), Vec4::new(3, 3, 3, 0));
+    /// assert_eq!(t.column(3), Vec4::new(4, 4, 4, 1));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -716,6 +1044,25 @@ where
     /// # Panics
     ///
     /// Panics if `index` is greater than or equal to `N + 1`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj3, Vec4};
+    /// #
+    /// let mut t = Proj3::from_rows(&[
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(0, 0, 0, 1),
+    /// ]);
+    /// t.set_column(1, Vec4::new(5, 5, 5, 0));
+    ///
+    /// assert_eq!(t[0], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[1], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[2], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[3], Vec4::new(0, 0, 0, 1));
+    /// ```
     #[inline]
     #[track_caller]
     pub const fn set_column(&mut self, index: usize, value: Vector<3, T, A>) {
@@ -999,6 +1346,19 @@ where
 
     /// Converts a row-major projective transform to a row-major array of
     /// elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj2, Vec3};
+    /// #
+    /// let proj = Proj2::from_rows(&[
+    ///     Vec3::new(1, 2, 3),
+    ///     Vec3::new(4, 5, 6),
+    ///     Vec3::new(7, 8, 9),
+    /// ]);
+    /// assert_eq!(proj.to_row_array(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 16] {
@@ -1048,6 +1408,24 @@ where
     /// # Panics
     ///
     /// Panics if `index` is greater than or equal to `N + 1`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj3, Vec4};
+    /// #
+    /// let t = Proj3::from_rows(&[
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(0, 0, 0, 1),
+    /// ]);
+    ///
+    /// assert_eq!(t.column(0), Vec4::new(1, 1, 1, 0));
+    /// assert_eq!(t.column(1), Vec4::new(2, 2, 2, 0));
+    /// assert_eq!(t.column(2), Vec4::new(3, 3, 3, 0));
+    /// assert_eq!(t.column(3), Vec4::new(4, 4, 4, 1));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -1060,6 +1438,25 @@ where
     /// # Panics
     ///
     /// Panics if `index` is greater than or equal to `N + 1`.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Proj3, Vec4};
+    /// #
+    /// let mut t = Proj3::from_rows(&[
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(1, 2, 3, 4),
+    ///     Vec4::new(0, 0, 0, 1),
+    /// ]);
+    /// t.set_column(1, Vec4::new(5, 5, 5, 0));
+    ///
+    /// assert_eq!(t[0], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[1], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[2], Vec4::new(1, 5, 3, 4));
+    /// assert_eq!(t[3], Vec4::new(0, 0, 0, 1));
+    /// ```
     #[inline]
     #[track_caller]
     pub const fn set_column(&mut self, index: usize, value: Vector<4, T, A>) {

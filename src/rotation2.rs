@@ -27,7 +27,7 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A 2D rotation represented by a normalized complex number.
+/// The underlying generic 2D-rotation type.
 ///
 /// Use `vector * rotation` to transform vectors.
 ///
@@ -43,9 +43,9 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Rotation2<T, A>`] is a transparent wrapper around [`Vector<2, T, A>`].
+/// [`Rotation2<T, A>`] is a transparent wrapper over [`Vector<2, T, A>`].
 #[repr(transparent)]
 pub struct Rotation2<T, A: Alignment>(pub(crate) Vector<2, T, A>)
 where
@@ -74,11 +74,12 @@ pub type Rot2<T> = Rotation2<T, Unaligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// Currently, [`Rot2A<T>`] does not have SIMD alignment for any `T` type. The
-/// representation is always `[T; 2]`. This could be changed in a future
-/// version, so do not rely on it.
+/// [`Rot2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). Currently, it does not use
+/// specialized storage for any `T` type; it always uses the fallback storage
+/// `[T; 2]`. This could change in the future.
 pub type Rot2A<T> = Rotation2<T, Aligned>;
 
 impl<T, A: Alignment> Clone for Rotation2<T, A>

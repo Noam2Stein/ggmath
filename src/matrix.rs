@@ -31,11 +31,9 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A square row-major matrix.
+/// The underlying generic matrix type.
 ///
-/// This can represent scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine`]. If you need
-/// projections, use [`Projective`].
+/// This can represent `N`-dimensional rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -64,12 +62,12 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// [`Matrix<N, T, A>`] contains `N` consecutive values of [`Vector<N, T, A>`]
 /// with no additional padding.
 ///
-/// For `N = 2` this type has the size and alignment of [`Vector<4, T, A>`].
+/// For `N = 2` this type is a transparent wrapper over [`Vector<4, T, A>`].
 ///
 /// For `N = 3, 4` this type has the size and alignment of
 /// `[Vector<N, T, A>; N]`.
@@ -91,9 +89,7 @@ where
 
 /// A 2x2 row-major matrix.
 ///
-/// This can represent 2D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine2`]. If you need
-/// projections, use [`Proj2`].
+/// This can represent 2D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -113,14 +109,13 @@ pub type Mat2<T> = Matrix<2, T, Unaligned>;
 
 /// A 3x3 row-major matrix.
 ///
-/// This can represent 3D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine3`]. If you need
-/// projections, use [`Proj3`].
+/// This can represent 3D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat3`] is not used for 2D affine and
-/// projective transformations. For that use [`Affine2`] and [`Proj2`].
+/// Traditional APIs commonly use `Mat3` for 2D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine2`] and [`Proj2`] types instead.
 ///
 /// # Fields
 ///
@@ -144,12 +139,13 @@ pub type Mat3<T> = Matrix<3, T, Unaligned>;
 
 /// A 4x4 row-major matrix.
 ///
+/// This is mainly used for raw 4x4 matrix operations.
+///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat4`] is not used for 3D affine and
-/// projective transformations. For that use [`Affine3`] and [`Proj3`]. Here
-/// [`Mat4`] is mostly used for raw matrix operations and interop with other
-/// libraries.
+/// Traditional APIs commonly use `Mat4` for 3D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine3`] and [`Proj3`] types instead.
 ///
 /// # Fields
 ///
@@ -174,9 +170,7 @@ pub type Mat4<T> = Matrix<4, T, Unaligned>;
 
 /// A 2x2 row-major matrix.
 ///
-/// This can represent 2D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine2A`]. If you need
-/// projections, use [`Proj2A`].
+/// This can represent 2D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
@@ -190,37 +184,32 @@ pub type Mat4<T> = Matrix<4, T, Unaligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Mat2A<T>`] is stored as [`Vec4A<T>`]. The following table shows for what
-/// `T` types and target configurations [`Mat2A<T>`] has SIMD alignment. When
-/// there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Mat2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 4]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 4]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation      | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`            | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`       | 16           | 16                |
+/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Mat2A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Proj2A`]: crate::Proj2A
-/// [`Vec4A<T>`]: crate::Vec4A
 pub type Mat2A<T> = Matrix<2, T, Aligned>;
 
 /// A 3x3 row-major matrix.
 ///
-/// This can represent 3D scale, rotation and shear, but not translation or
-/// projections. If you need translation, use [`Affine3A`]. If you need
-/// projections, use [`Proj3A`].
+/// This can represent 3D rotation, scale and shear.
 ///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat3A`] is not used for 2D affine and
-/// projective transformations. For that use [`Affine2A`] and [`Proj2A`].
+/// Traditional APIs commonly use `Mat3` for 2D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine2A`] and [`Proj2A`] types instead.
 ///
 /// # Fields
 ///
@@ -235,21 +224,18 @@ pub type Mat2A<T> = Matrix<2, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Mat3A<T>`] is stored as `[Vec3A<T>; 3]`. The following table shows for
-/// what `T` types and target configurations [`Mat3A<T>`] has SIMD alignment.
-/// When there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Mat3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 9]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 9]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 3]`      | 48           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 3]` | 48           | 16                |
+/// | Type                | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Mat3A<f32>`](f32) | `[__m128; 3]`/`[float32x4_t; 3]` | 48           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Proj3A`]: crate::Proj3A
@@ -260,12 +246,13 @@ pub type Mat3A<T> = Matrix<3, T, Aligned>;
 
 /// A 4x4 row-major matrix.
 ///
+/// This is mainly used for raw 4x4 matrix operations.
+///
 /// Use `vector * matrix` to transform vectors.
 ///
-/// Unlike in traditional APIs, here [`Mat4A`] is not used for 3D affine and
-/// projective transformations. For that use [`Affine3A`] and [`Proj3A`]. Here
-/// [`Mat4A`] is mostly used for raw matrix operations and interop with other
-/// libraries.
+/// Traditional APIs commonly use `Mat4` for 3D projective transformations, that
+/// is, affine transformations and projections; however, in this API, there are
+/// dedicated [`Affine3A`] and [`Proj3A`] types instead.
 ///
 /// # Fields
 ///
@@ -283,21 +270,18 @@ pub type Mat3A<T> = Matrix<3, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Mat4A<T>`] is stored as `[Vec4A<T>; 4]`. The following table shows for
-/// what `T` types and target configurations [`Mat4A<T>`] has SIMD alignment.
-/// When there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Mat4A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 16]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 16]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 4]`      | 64           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 4]` | 64           | 16                |
+/// | Type                | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Mat4A<f32>`](f32) | `[__m128; 4]`/`[float32x4_t; 4]` | 64           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Proj3A`]: crate::Proj3A

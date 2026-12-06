@@ -68,6 +68,23 @@ where
     }
 
     /// Creates an affine transform from a non-uniform scale.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_scale(Vec2::new(5, 6));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(5, 0),
+    ///         Vec2::new(0, 6),
+    ///         Vec2::new(0, 0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn from_scale(scale: Vector<N, T, A>) -> Self
@@ -88,6 +105,20 @@ where
     ///
     /// Panics if `self` contains anything but scale and translation (according
     /// to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(5, 0),
+    ///     Vec2::new(0, 6),
+    ///     Vec2::new(-9, -9),
+    /// ]);
+    ///
+    /// assert_eq!(t.to_scale(), Vec2::new(5, 6));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -99,6 +130,23 @@ where
     }
 
     /// Creates an affine transform from a translation vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_translation(Vec2::new(5, 6));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(1, 0),
+    ///         Vec2::new(0, 1),
+    ///         Vec2::new(5, 6),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn from_translation(translation: Vector<N, T, A>) -> Self
@@ -110,6 +158,26 @@ where
 
     /// Creates an affine transform from a non-uniform scale and a translation
     /// vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_scale_translation(
+    ///     Vec2::new(5, 6),
+    ///     Vec2::new(-3, -4),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(5, 0),
+    ///         Vec2::new(0, 6),
+    ///         Vec2::new(-3, -4),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn from_scale_translation(
@@ -133,6 +201,23 @@ where
     ///
     /// Panics if `self` contains anything but scale and translation (according
     /// to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(5, 0),
+    ///     Vec2::new(0, 6),
+    ///     Vec2::new(-3, -4),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_scale_translation(),
+    ///     (Vec2::new(5, 6), Vec2::new(-3, -4)),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -144,6 +229,26 @@ where
     }
 
     /// Creates an affine transform from a matrix.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Mat2, Vec2};
+    /// #
+    /// let t = Affine2::from_matrix(&Mat2::from_rows(&[
+    ///     Vec2::new(6, 7),
+    ///     Vec2::new(8, 9),
+    /// ]));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///         Vec2::new(0, 0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn from_matrix(matrix: &Matrix<N, T, A>) -> Self
@@ -154,6 +259,29 @@ where
     }
 
     /// Creates an affine transform from a matrix and a translation vector.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Mat2, Vec2};
+    /// #
+    /// let t = Affine2::from_matrix_translation(
+    ///     &Mat2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///     ]),
+    ///     Vec2::new(-3, -4),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(6, 7),
+    ///         Vec2::new(8, 9),
+    ///         Vec2::new(-3, -4),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub const fn from_matrix_translation(
@@ -206,6 +334,29 @@ where
     /// Converts an affine transform to a matrix and a translation vector.
     ///
     /// This is a no-op since affine transforms are stored like this.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Mat2, Vec2};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(6, 7),
+    ///     Vec2::new(8, 9),
+    ///     Vec2::new(-3, -4),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_matrix_translation(),
+    ///     (
+    ///         Mat2::from_rows(&[
+    ///             Vec2::new(6, 7),
+    ///             Vec2::new(8, 9),
+    ///         ]),
+    ///         Vec2::new(-3, -4),
+    ///     ),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn to_matrix_translation(&self) -> (Matrix<N, T, A>, Vector<N, T, A>) {
@@ -255,6 +406,27 @@ where
     }
 
     /// Converts an affine transform to a projective transform.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Proj2, Vec2, Vec3};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(1, 2),
+    ///     Vec2::new(3, 4),
+    ///     Vec2::new(5, 6),
+    /// ]);
+    ///
+    /// assert_eq!(
+    ///     t.to_projective(),
+    ///     Proj2::from_rows(&[
+    ///         Vec3::new(1, 2, 0),
+    ///         Vec3::new(3, 4, 0),
+    ///         Vec3::new(5, 6, 1),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     pub fn to_projective(&self) -> Projective<N, T, A>
@@ -268,6 +440,21 @@ where
     /// Transforms a vector applying the linear transformation and translation.
     ///
     /// See [`transform_vector`] for not applying translation.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(2, 0),
+    ///     Vec2::new(0, 2),
+    ///     Vec2::new(100, 100),
+    /// ]);
+    /// let point = Vec2::new(5, 6);
+    ///
+    /// assert_eq!(t.transform_point(point), Vec2::new(110, 112));
+    /// ```
     ///
     /// [`transform_vector`]: Self::transform_vector
     #[inline]
@@ -284,6 +471,21 @@ where
     /// translation.
     ///
     /// See [`transform_point`] for also applying translation.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(2, 0),
+    ///     Vec2::new(0, 2),
+    ///     Vec2::new(100, 100),
+    /// ]);
+    /// let vector = Vec2::new(5, 6);
+    ///
+    /// assert_eq!(t.transform_vector(vector), Vec2::new(10, 12));
+    /// ```
     ///
     /// [`transform_point`]: Self::transform_point
     #[inline]
@@ -402,6 +604,19 @@ where
     }
 
     /// Converts a row-major affine transform to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let affine = Affine2::from_rows(&[
+    ///     Vec2::new(1, 2),
+    ///     Vec2::new(3, 4),
+    ///     Vec2::new(5, 6),
+    /// ]);
+    /// assert_eq!(affine.to_row_array(), [1, 2, 3, 4, 5, 6]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 6] {
@@ -419,6 +634,24 @@ where
     /// When debug assertions are enabled:
     ///
     /// Panics if `rotation` is not normalized (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Affine2::from_rotation(Rot2::from_cos_sin(cos, sin));
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(cos, sin),
+    ///         Vec2::new(-sin, cos),
+    ///         Vec2::new(0.0, 0.0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -440,6 +673,21 @@ where
     ///
     /// Panics if `self` contains anything but rotation and translation
     /// (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(cos, sin),
+    ///     Vec2::new(-sin, cos),
+    ///     Vec2::new(500.0, 500.0),
+    /// ]);;
+    ///
+    /// assert_eq!(t.to_rotation(), Rot2::from_cos_sin(cos, sin));
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -480,6 +728,27 @@ where
     /// When debug assertions are enabled:
     ///
     /// Panics if `rotation` is not normalized (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Affine2::from_rotation_translation(
+    ///     Rot2::from_cos_sin(cos, sin),
+    ///     Vec2::new(50.0, 51.0),
+    /// );
+    ///
+    /// assert_eq!(
+    ///     t,
+    ///     Affine2::from_rows(&[
+    ///         Vec2::new(cos, sin),
+    ///         Vec2::new(-sin, cos),
+    ///         Vec2::new(50.0, 51.0),
+    ///     ]),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -504,6 +773,27 @@ where
     ///
     /// Panics if `self` contains anything but rotation and translation
     /// (according to [`EqTest`]).
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Rot2, Vec2};
+    /// #
+    /// let (sin, cos) = 2.4_f32.sin_cos();
+    /// let t = Affine2::from_rows(&[
+    ///     Vec2::new(cos, sin),
+    ///     Vec2::new(-sin, cos),
+    ///     Vec2::new(50.0, 51.0),
+    /// ]);;
+    ///
+    /// assert_eq!(
+    ///     t.to_rotation_translation(),
+    ///     (
+    ///         Rot2::from_cos_sin(cos, sin),
+    ///         Vec2::new(50.0, 51.0),
+    ///     ),
+    /// );
+    /// ```
     #[inline]
     #[must_use]
     #[track_caller]
@@ -715,6 +1005,19 @@ where
     }
 
     /// Converts a row-major affine transform to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let affine = Affine2::from_rows(&[
+    ///     Vec2::new(1, 2),
+    ///     Vec2::new(3, 4),
+    ///     Vec2::new(5, 6),
+    /// ]);
+    /// assert_eq!(affine.to_row_array(), [1, 2, 3, 4, 5, 6]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 12] {
@@ -924,6 +1227,19 @@ where
     }
 
     /// Converts a row-major affine transform to a row-major array of elements.
+    ///
+    /// # Examples
+    ///
+    /// ```
+    /// # use ggmath::{Affine2, Vec2};
+    /// #
+    /// let affine = Affine2::from_rows(&[
+    ///     Vec2::new(1, 2),
+    ///     Vec2::new(3, 4),
+    ///     Vec2::new(5, 6),
+    /// ]);
+    /// assert_eq!(affine.to_row_array(), [1, 2, 3, 4, 5, 6]);
+    /// ```
     #[inline]
     #[must_use]
     pub const fn to_row_array(&self) -> [T; 20] {

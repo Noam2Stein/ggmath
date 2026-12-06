@@ -781,6 +781,12 @@ where
 
     /// Computes the cross product of two 3D vectors.
     ///
+    /// This follows the traditional sign convention:
+    ///
+    /// - `+X cross +Y = +Z`
+    /// - `+Y cross +Z = +X`
+    /// - `+Z cross +X = +Y`
+    ///
     /// # Examples
     ///
     /// ```

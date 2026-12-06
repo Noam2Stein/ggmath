@@ -29,16 +29,20 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A projective transform represented by a homogeneous matrix.
+/// The underlying generic projective-transform type.
 ///
-/// This can represent scale, rotation, shear, translation and projections. If
-/// you do not need projections, use [`Affine`]. If you do not need translation,
-/// use [`Matrix`].
+/// This can represent `N`-dimensional projections, translation, rotation, scale
+/// and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous vectors.
+///
+/// This is a wrapper over [`Matrix<N + 1, T, A>`]. Traditional APIs commonly
+/// use `Mat3` for 2D and `Mat4` for 3D transformations directly; however,
+/// having a dedicated type heavily simplifies the API by disambiguating between
+/// 2D and 3D operations.
 ///
 /// # Type aliases
 ///
@@ -63,9 +67,9 @@ mod wide_float;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Projective<N, T, A>`] is a transparent wrapper around
+/// [`Projective<N, T, A>`] is a transparent wrapper over
 /// [`Matrix<N + 1, T, A>`].
 ///
 /// [`transform_point`]: Projective::transform_point
@@ -84,14 +88,16 @@ where
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
 ///
-/// This can represent 2D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine2`]. If you do not need
-/// translation, use [`Mat2`].
+/// This can represent 2D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
+///
+/// This is a wrapper over [`Mat3`]. Traditional APIs commonly use `Mat3` for
+/// 2D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 2D and 3D operations.
 ///
 /// # Fields
 ///
@@ -106,18 +112,21 @@ where
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat3`]: crate::Mat3
 pub type Proj2<T> = Projective<2, T, Unaligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
 ///
-/// This can represent 3D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine3`]. If you do not need
-/// translation, use [`Mat3`].
+/// This can represent 3D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
+///
+/// This is a wrapper over [`Mat4`]. Traditional APIs commonly use `Mat4` for
+/// 3D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 3D and 4D operations.
 ///
 /// # Fields
 ///
@@ -133,18 +142,21 @@ pub type Proj2<T> = Projective<2, T, Unaligned>;
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat4`]: crate::Mat4
 pub type Proj3<T> = Projective<3, T, Unaligned>;
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
 ///
-/// This can represent 2D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine2A`]. If you do not need
-/// translation, use [`Mat2A`].
+/// This can represent 2D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 3D vectors.
+///
+/// This is a wrapper over [`Mat3A`]. Traditional APIs commonly use `Mat3` for
+/// 2D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 2D and 3D operations.
 ///
 /// # Fields
 ///
@@ -157,39 +169,40 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Proj2A<T>`] is stored as `[Vec3A<T>; 3]`. The following table shows for
-/// what `T` types and target configurations [`Proj2A<T>`] has SIMD alignment.
-/// When there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Proj2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 9]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 9]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 3]`      | 48           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 3]` | 48           | 16                |
+/// | Type                 | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Proj2A<f32>`](f32) | `[__m128; 3]`/`[float32x4_t; 3]` | 48           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Mat2A`]: crate::Mat2A
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat3A`]: crate::Mat3A
+/// [`Mat3`]: crate::Mat3
 pub type Proj2A<T> = Projective<2, T, Aligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
 ///
-/// This can represent 3D scale, rotation, shear, translation and projections.
-/// If you do not need projections, use [`Affine3A`]. If you do not need
-/// translation, use [`Mat3A`].
+/// This can represent 3D projections, translation, rotation, scale and shear.
 ///
 /// Use [`transform_point`] and [`transform_vector`] to transform vectors
 /// assuming `self` contains an affine transformation. Use [`project_point`] to
 /// transform vectors with perspective divide. Use `vector * projective` to
 /// transform homogeneous 4D vectors.
+///
+/// This is a wrapper over [`Mat4A`]. Traditional APIs commonly use `Mat4` for
+/// 3D transformations directly; however, having a dedicated type heavily
+/// simplifies the API by disambiguating between 3D and 4D operations.
 ///
 /// # Fields
 ///
@@ -205,27 +218,26 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Proj3A<T>`] is stored as `[Vec4A<T>; 4]`. The following table shows for
-/// what `T` types and target configurations [`Proj3A<T>`] has SIMD alignment.
-/// When there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Proj3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 16]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 16]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation     | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | ------------------ | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `[__m128; 4]`      | 64           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `[float32x4_t; 4]` | 64           | 16                |
+/// | Type                 | Storage                          | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | -------------------------------- | ------------ | ----------------- |
+/// | [`Proj3A<f32>`](f32) | `[__m128; 4]`/`[float32x4_t; 4]` | 64           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Mat3A`]: crate::Mat3A
 /// [`transform_point`]: Projective::transform_point
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
+/// [`Mat4A`]: crate::Mat4A
+/// [`Mat4`]: crate::Mat4
 pub type Proj3A<T> = Projective<3, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Projective<N, T, A>

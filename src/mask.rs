@@ -12,10 +12,10 @@ use crate::{
     utils::{specialize, transmute_generic, transmute_mut},
 };
 
-/// A vector mask.
+/// The underlying generic vector-mask type.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask<N, T, A>`] is optimized for [`Vector<N, T, A>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask<N, T, A>`] is optimized for [`Vector<N, T, A>`].
 ///
 /// # Type aliases
 ///
@@ -26,13 +26,13 @@ use crate::{
 /// - [`Mask3A<T>`] for [`Mask<3, T, Aligned>`]
 /// - [`Mask4A<T>`] for [`Mask<4, T, Aligned>`]
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
 /// Masks intentionally lack a stable representation, but they do guarantee
 /// certain properties.
 ///
-/// Masks does not contain any uninitialized bytes. Masks accepts the all-zero
-/// bit-pattern.
+/// Masks do not contain any uninitialized bytes, and they accept the all-zeros
+/// bit pattern.
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -58,8 +58,8 @@ where
 
 /// A 2-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask2<T>`] is optimized for [`Vec2<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask2<T>`] is optimized for [`Vec2<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -68,8 +68,8 @@ pub type Mask2<T> = Mask<2, T, Unaligned>;
 
 /// A 3-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask3<T>`] is optimized for [`Vec3<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask3<T>`] is optimized for [`Vec3<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -78,8 +78,8 @@ pub type Mask3<T> = Mask<3, T, Unaligned>;
 
 /// A 4-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask4<T>`] is optimized for [`Vec4<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask4<T>`] is optimized for [`Vec4<T>`].
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -88,14 +88,15 @@ pub type Mask4<T> = Mask<4, T, Unaligned>;
 
 /// A 2-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask2A<T>`] is optimized for [`Vec2A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask2A<T>`] is optimized for [`Vec2A<T>`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// Currently, [`Mask2A<T>`] does not have SIMD alignment for any `T` type. The
-/// representation is always `[bool; 2]`. This could be changed in a future
-/// version, so do not rely on it.
+/// [`Mask2A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). Currently, it does not use
+/// specialized storage for any `T` type; it always uses the fallback storage
+/// `[bool; 2]`. This could change in the future.
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -104,23 +105,21 @@ pub type Mask2A<T> = Mask<2, T, Aligned>;
 
 /// A 3-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask3A<T>`] is optimized for [`Vec3A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask3A<T>`] is optimized for [`Vec3A<T>`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// The following table shows for what `T` types and target configurations
-/// [`Mask3A<T>`] has SIMD alignment. When there is SIMD alignment, appropriate
-/// functions use specialized SIMD implementations. This table could be changed
-/// in future versions, so do not rely on the current representations.
+/// [`Mask3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[bool; 3]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[bool; 3]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | -------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`       | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`  | 16           | 16                |
+/// | Type                 | Storage                | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Mask3A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -129,23 +128,21 @@ pub type Mask3A<T> = Mask<3, T, Aligned>;
 
 /// A 4-element vector mask.
 ///
-/// Masks are boolean vectors with storage optimized for specific vector types.
-/// [`Mask4A<T>`] is optimized for [`Vec4A<T>`].
+/// Vector masks are boolean vectors with storage optimized for specific vector
+/// types. [`Mask4A<T>`] is optimized for [`Vec4A<T>`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// The following table shows for what `T` types and target configurations
-/// [`Mask4A<T>`] has SIMD alignment. When there is SIMD alignment, appropriate
-/// functions use specialized SIMD implementations. This table could be changed
-/// in future versions, so do not rely on the current representations.
+/// [`Mask4A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[bool; 4]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[bool; 4]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | -------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`       | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`  | 16           | 16                |
+/// | Type                 | Storage                | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Mask4A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A

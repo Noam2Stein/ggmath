@@ -1,206 +1,286 @@
-//! A fast linear algebra library for games and graphics.
-//!
-//! - Vectors: [`Vec2<T>`], [`Vec3<T>`], [`Vec4<T>`]
-//! - Square Matrices: [`Mat2<T>`], [`Mat3<T>`], [`Mat4<T>`]
-//! - Affine Transforms: [`Affine2<T>`], [`Affine3<T>`]
-//! - Projective Transforms: [`Proj2<T>`], [`Proj3<T>`]
-//! - Rotations: [`Rot2<T>`], [`Rotor3<T>`]
-//! - Vector Masks: [`Mask2<T>`], [`Mask3<T>`], [`Mask4<T>`]
-//!
-//! SIMD-aligned types:
-//!
-//! - Vectors: [`Vec2A<T>`], [`Vec3A<T>`], [`Vec4A<T>`]
-//! - Square Matrices: [`Mat2A<T>`], [`Mat3A<T>`], [`Mat4A<T>`]
-//! - Affine Transforms: [`Affine2A<T>`], [`Affine3A<T>`]
-//! - Projective Transforms: [`Proj2A<T>`], [`Proj3A<T>`]
-//! - Rotations: [`Rot2A<T>`], [`Rotor3A<T>`]
-//! - Vector Masks: [`Mask2A<T>`], [`Mask3A<T>`], [`Mask4A<T>`]
-//!
-//! Underlying generic types:
-//!
-//! - [`Vector<N, T, A>`]
-//! - [`Matrix<N, T, A>`]
-//! - [`Affine<N, T, A>`]
-//! - [`Projective<N, T, A>`]
-//! - [`Rotation2<T, A>`]
-//! - [`Rotor<N, T, A>`]
-//! - [`Mask<N, T, A>`]
-//!
-//! # SIMD-aligned types
-//!
-//! Math types come in two variants: scalar types and SIMD-aligned types. Scalar
-//! types are named without a suffix, and SIMD-aligned types are named with an
-//! `A` suffix.
-//!
-//! Scalar types have the alignment of their `T` type, and are considered the
-//! default math types.
-//!
-//! For supported `T` types and target configurations, SIMD-aligned types have
-//! additional alignment allowing them to be efficiently loaded into SIMD
-//! registers. Operations on these types use specialized SIMD implementations.
-//! For unsupported `T` types, SIMD-aligned types are identical to their scalar
-//! counterparts.
-//!
-//! On target configurations `x86`/`x86_64` and `aarch64` with `neon`,
-//! appropriate [`f32`] types have 16-byte alignment and use optimized SIMD
-//! implementations. Exact representations are documented on each type.
-//!
-//! Generally, SIMD-aligned types result in faster computations, but consume
-//! more memory due to alignment and/or padding. SIMD-aligned types tend to
-//! improve performance for compute-bound algorithms, and tend to hurt
-//! performance for memory-bound algorithms.
-//!
-//! # Generics
-//!
-//! Generics are used to simplify the API and avoid "type explosion". While
-//! there are multiple marker traits due to type system limitations, all actual
-//! functionality is provided through inherent implementations, not traits.
-//!
-//! Underlying types are useful when defining composite math types or extending
-//! existing types with more functionality. They are generic over:
-//!
-//! - `N`: The dimension
-//! - `T`: The element type
-//! - `A`: The SIMD-alignment mode (aligned or unaligned)
-//!
-//! The marker traits [`PrimitiveFloat`], [`PrimitiveInteger`],
-//! [`PrimitiveSigned`] and [`PrimitiveUnsigned`] give generic contexts access
-//! to most functionality specific to primitive types. These traits do not
-//! expose any functions directly, they only enable functionality for math
-//! types.
-//!
-//! # SoA
-//!
-//! SoA, short for Structure of Arrays, refers to math types where each element
-//! is a SIMD vector representing multiple values. Whereas SIMD-aligned types
-//! make an entire [`Vector`] a SIMD vector, as in [`Vec3A<f32>`], SoA makes
-//! each element a SIMD vector, as in [`Vec3<f32x4>`], which represents four 3D
-//! vectors.
-//!
-//! SoA is supported through an optional dependency for the [`wide`] crate.
-//! Almost all functionality that exists for standard types also exists for SoA
-//! types.
-//!
-//! SoA generally results in way faster computations than SIMD-aligned types.
-//! Mathematical operations on SIMD-aligned types frequently have to use shuffle
-//! and extract instructions, and cannot use SIMD for single-element operations.
-//! The same operations on SoA types never use shuffles nor extracts, and do use
-//! SIMD for single-element operations, since each element is a SIMD vector.
-//!
-//! SoA also has downsides:
-//!
-//! - SoA values often need to be converted from and into AoS form, which
-//!   depending on the algorithm, can have overhead higher than the speedup SoA
-//!   provides.
-//!
-//! - SoA values take a lot of register space. A single [`Mat4<f32x4>`] takes 16
-//!   SIMD registers, which is all that is available on some processors. If too
-//!   many values are used at the same time, data will move to the stack,
-//!   heavily hurting performance.
-//!
-//! # Linear algebra conventions
-//!
-//! [`ggmath`] is coordinate-system agnostic, and should work for both
-//! left-handed and right-handed coordinate systems.
-//!
-//! [`ggmath`] uses left-multiplication and provides row-major matrices. To
-//! transform a vector by a matrix (or any other transformation) you write
-//! `vector * matrix`, not `matrix * vector`. To chain transformations you write
-//! `first * second`, not `second * first`.
-//!
-//! # Why another math crate?
-//!
-//! The reason for creating a new math crate, instead of updating an existing
-//! one, is to add certain features that cannot be added to those libraries, due
-//! to incompatibilities that would be too big of a change to fix. These
-//! features are:
-//!
-//! - SIMD-aligned types
-//! - Generics
-//! - SoA
-//! - Fixed-point numbers
-//!
-//! While these features are not needed for every project, in a general-purpose
-//! game engine it is important to design the math module with support for these
-//! features in mind, since some developers will need them eventually. If you do
-//! not design for generics and SIMD alignment from the start, they are hard to
-//! add properly afterwards. Without generics, supporting multiple `T` types
-//! quickly leads to macro hell and type explosion.
-//!
-//! Existing libraries:
-//!
-//! - [`glam`]: Supports SIMD-aligned types, but not generics.
-//!
-//! - [`ultraviolet`]: Supports SoA, but not generics.
-//!
-//! - [`cgmath`]: Supports generics, but not SIMD-aligned types, since its
-//!   generic types are simple scalar structs.
-//!
-//! - [`nalgebra`]: Less graphics oriented and has a larger, more complicated
-//!   API more suitable for general linear algebra. Supports generics and SoA,
-//!   but not SIMD-aligned types.
-//!
-//! # Usage
-//!
-//! Rust must be updated to version `1.95.0` or later.
-//!
-//! Add this to your Cargo.toml:
-//!
-//! ```toml
-//! [dependencies]
-//! ggmath = "0.18.2"
-//! ```
-//!
-//! For [`no_std`] support, enable the [`libm`] feature:
-//!
-//! ```toml
-//! [dependencies]
-//! ggmath = { version = "0.18.2", features = ["libm"] }
-//! ```
-//!
-//! # Feature flags
-//!
-//! - [`bytemuck`]: Implements [`bytemuck`] traits for [`ggmath`] types.
-//!
-//! - [`fixed`]: Implements element traits for fixed-point numbers.
-//!
-//! - [`half`]: Implements element traits for [`f16`] and [`bf16`].
-//!
-//! - [`libm`]: Uses [`libm`] instead of [`std`] as the backend for
-//!   floating-point functions. This makes the crate [`no_std`].
-//!
-//! - [`mint`]: Implements conversions between [`ggmath`] and [`mint`] types.
-//!
-//! - [`rand`]: Implements [`rand`] traits for [`ggmath`] types.
-//!
-//! - [`serde`]: Implements [`Serialize`] and [`Deserialize`] for [`ggmath`]
-//!   types.
-//!
-//! - [`wide`]: Enables SoA functionality.
-//!
-//! [`wide`]: https://crates.io/crates/wide
-//!
-//! [`ggmath`]: crate
-//!
-//! [`glam`]: https://crates.io/crates/glam
-//! [`ultraviolet`]: https://crates.io/crates/ultraviolet
-//! [`cgmath`]: https://crates.io/crates/cgmath
-//! [`nalgebra`]: https://crates.io/crates/nalgebra
-//!
-//! [`no_std`]: https://docs.rust-embedded.org/book/intro/no-std.html
-//! [`libm`]: https://crates.io/crates/libm
-//!
-//! [`bytemuck`]: https://crates.io/crates/bytemuck
-//! [`fixed`]: https://crates.io/crates/fixed
-//! [`half`]: https://crates.io/crates/half
-//! [`f16`]: https://docs.rs/half/latest/half/struct.f16.html
-//! [`bf16`]: https://docs.rs/half/latest/half/struct.bf16.html
-//! [`std`]: https://doc.rust-lang.org/std
-//! [`mint`]: https://crates.io/crates/mint
-//! [`rand`]: https://crates.io/crates/rand
-//! [`serde`]: https://crates.io/crates/serde
-//! [`Serialize`]: https://docs.rs/serde/latest/serde/trait.Serialize.html
-//! [`Deserialize`]: https://docs.rs/serde/latest/serde/trait.Deserialize.html
+/*!
+A linear algebra library for games and graphics supporting SIMD and generics.
+
+- Vectors: [`Vec2<T>`], [`Vec3<T>`], [`Vec4<T>`]
+- Square Matrices: [`Mat2<T>`], [`Mat3<T>`], [`Mat4<T>`]
+- Affine Transforms: [`Affine2<T>`], [`Affine3<T>`]
+- Projective Transforms: [`Proj2<T>`], [`Proj3<T>`]
+- Rotations: [`Rot2<T>`], [`Rotor3<T>`]
+- Vector Masks: [`Mask2<T>`], [`Mask3<T>`], [`Mask4<T>`]
+
+SIMD variants:
+
+- Vectors: [`Vec2A<T>`], [`Vec3A<T>`], [`Vec4A<T>`]
+- Square Matrices: [`Mat2A<T>`], [`Mat3A<T>`], [`Mat4A<T>`]
+- Affine Transforms: [`Affine2A<T>`], [`Affine3A<T>`]
+- Projective Transforms: [`Proj2A<T>`], [`Proj3A<T>`]
+- Rotations: [`Rot2A<T>`], [`Rotor3A<T>`]
+- Vector Masks: [`Mask2A<T>`], [`Mask3A<T>`], [`Mask4A<T>`]
+
+Underlying generic types:
+
+- [`Vector<N, T, A>`]
+- [`Matrix<N, T, A>`]
+- [`Affine<N, T, A>`]
+- [`Projective<N, T, A>`]
+- [`Rotation2<T, A>`]
+- [`Rotor<N, T, A>`]
+- [`Mask<N, T, A>`]
+
+# Type overview
+
+`ggmath` provides types for vectors, and common vector transformations. There
+are also vector-mask types, which represent vectors of booleans, but those only
+exist for SIMD optimization purposes.
+
+## Linear, affine and projective transformations
+
+[`Mat2`] and [`Mat3`] represent 2D and 3D linear transformations, that is,
+rotation, scale and shear. [`Mat4`] is mainly used for raw 4x4 matrix
+operations.
+
+[`Affine2`] and [`Affine3`] represent 2D and 3D affine transformations, that is,
+linear transformations and translation. They are composed of a matrix and a
+translation vector. They are commonly used for object transforms in games.
+
+[`Proj2`] and [`Proj3`] represent 2D and 3D projective transformations, that is,
+affine transformations and projections. They are wrappers over [`Mat3`] and
+[`Mat4`]. Traditional APIs commonly use [`Mat3`] and [`Mat4`] directly; however,
+having dedicated types heavily simplifies the API by disambiguating between 2D
+and 3D operations.
+
+Typically, projective transforms are more expensive than affine transforms,
+which are more expensive than linear transformation matrices. This applies to
+both storage size and performance of operations. For maximum efficiency, use the
+smallest type necessary.
+
+## 2D rotations
+
+[`Rot2`] represents a 2D rotation using a normalized complex number.
+
+Compared to storing an angle, the advantage of [`Rot2`] is that applying a
+rotation on a vector is much cheaper. The disadvantages are that it stores 2
+elements instead of 1, and that manipulating rotations (chaining, interpolating)
+is more expensive. When using angles, consider converting to [`Rot2`] before
+rotating a batch of vectors.
+
+Compared to [`Mat2`], [`Rot2`] typically performs better. [`Mat2`] performs the
+same arithmetic as [`Rot2`] when applying rotations on vectors, but stores 4
+elements instead of 2, and performs unnecessary work for operations such as
+chaining and inverting rotations.
+
+## Rotors
+
+[`Rotor3`] represents a 3D rotation, such that manipulating rotations (chaining,
+interpolating, inverting) is efficient.
+
+Rotors are a generalization of **quaternions**, which you may be familiar with,
+from 3D rotations to rotations in arbitrary dimensions. They tend to be easier
+to understand, and they open up the future possibility of adding `Rotor4`, which
+may be useful in *4D games*. Apart from that, [`Rotor3`] has the same API,
+storage, capabilities and semantics as traditional `Quat` types.
+
+Compared to [`Mat3`], the advantages of [`Rotor3`] are that it stores 4 elements
+instead of 9, and that manipulating rotations (chaining, interpolating,
+inverting) is much cheaper (typically, the best way to interpolate between
+rotation matrices is to convert them to rotors/quaternions). The disadvantage is
+that applying a rotation on a vector is more expensive. When using [`Rotor3`],
+consider converting to [`Mat3`] before rotating a batch of vectors.
+
+Note that [`Rot2`] exists rather than `Rotor2`. This is because 2D rotation can
+be represented by complex numbers, which are more efficient than rotors. 2D is a
+special case in this context.
+
+# SIMD
+
+`ggmath` supports SIMD optimizations. All types have SIMD variants that when
+possible, use SIMD vectors for their storage and implementation. SIMD variants
+are named with an `A` suffix (e.g., [`Vec3A<T>`] for [`Vec3<T>`]), which stands
+for "aligned". The use of SIMD typically enables better performance than using
+scalar operations.
+
+For `T = f32`, appropriate types use 128-bit SIMD storage and operations. This
+means they have an increased alignment of 16 bytes. These types are [`Vec3A`],
+[`Vec4A`], [`Mat2A`], [`Mat3A`], [`Mat4A`], [`Affine2A`], [`Affine3A`],
+[`Proj2A`], [`Proj3A`], [`Rotor3A`], [`Mask3A`] and [`Mask4A`] (everything but
+[`Vec2A`], [`Rot2A`] and [`Mask2A`]).
+
+For unsupported element types, and on unsupported target configurations, SIMD
+types fall back to unaligned storage without padding. See the documentation on
+each SIMD type for precise layout information.
+
+Internally, appropriate functions have handwritten SIMD-optimized
+implementations using [`core::arch`] intrinsics.
+
+For storage in memory, SIMD alignment is a tradeoff. Alignment usually makes
+loading values into SIMD registers faster. Alignment usually results in padding;
+for example, 16-byte alignment pads [`Vec3A<f32>`] from 12 to 16 bytes, and
+[`Mat3A<f32>`] from 36 to 48 bytes. You can convert between unaligned and
+aligned types using the [`align`](Vector::align) and
+[`unalign`](Vector::unalign) methods.
+
+Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
+`aarch64`.
+
+# Generics
+
+`ggmath` supports generics. This is useful for avoiding duplicating code, or
+using macros, when defining functionality that should work for multiple variants
+of a math type. For example, for defining downstream types such as AABBs.
+
+For regular code, concrete types such as [`Vec3<f32>`] can be used without
+worrying about generics nor traits. Functionality is never placed in traits in
+order to keep the API simple.
+
+Underlying types are generic over:
+
+- `N`: The dimension
+- `T`: The element type
+- `A`: The SIMD-alignment mode (aligned or unaligned)
+
+The marker traits [`PrimitiveFloat`], [`PrimitiveInteger`], [`PrimitiveSigned`]
+and [`PrimitiveUnsigned`] give generic contexts access to most functionality
+specific to primitive types. These traits do not expose functionality directly,
+they only enable functionality for `ggmath` types. For complete primitive
+generics, combine this with a crate such as [`num-primitive`].
+
+# SoA
+
+SoA (Structure of Arrays) is an advanced feature that potentially enables much
+greater performance gains than "scalar" SIMD types, but requires code to be
+carefully designed around it.
+
+SoA refers to math types where each element is a SIMD vector representing
+multiple values. Whereas scalar SIMD makes an entire [`Vector`] a SIMD vector,
+as in [`Vec3A<f32>`], SoA makes each element a SIMD vector, as in
+[`Vec3<f32x4>`], which represents four 3D vectors. This approach is typically
+faster because it avoids both using SIMD shuffle, insert and extract operations,
+and having unused SIMD lanes, which are two frequent inefficiencies in scalar
+SIMD code.
+
+SoA is supported through an optional dependency for the [`wide`] crate, which
+provides SIMD-vector types. All appropriate functionality that exists where `T`
+is a primitive scalar type also exists where `T` is a [`wide`] SIMD-vector type.
+See [`wide` documentation](https://docs.rs/wide) for information about using
+SIMD vectors, then using them in `ggmath` types extends naturally.
+
+Note that SoA has common performance pitfalls. The overhead of converting
+between SoA and AoS storage can diminish the benefits of SoA. Using too many
+values can result in all SIMD registers being occupied, causing values to spill
+onto the stack.
+
+# Math conventions
+
+- **Most functionality is coordinate-system agnostic**. Currently, there are
+  some functions (`look_to_*`, `look_at_*` and [`Proj3`] projection
+  constructors) that rely on `X=right` and `Y=up` and have multiple variants for
+  specific conventions. It is planned to replace these with new functions that
+  are generic over the coordinate system in the future.
+
+- **Left-multiplication syntax** is used when transforming a vector by an
+  object, meaning you write `vector * t1 * t2`, not `t2 * t1 * vector`. This
+  decision is similar to using method syntax `v.f().g()` rather than function
+  syntax `g(f(v))`. Naturally because of left-multiplication, **vectors are
+  interpreted as row matrices**, and **matrices are stored in row-major order**.
+
+- **Angles are passed in radians**. Rust primitive floats provide
+  [`to_degrees`](f32::to_degrees) and [`to_radians`](f32::to_radians) methods to
+  convert between units.
+
+# Design goals
+
+`ggmath` aims to be suitable for general-purpose game engines; thus, its
+overarching goals are supporting as many use cases as possible and retaining
+simplicity.
+
+- **Support all features that games may need, even advanced/niche ones.**
+  These include:
+
+  - SIMD (the "vector3 is a SIMD vector" kind)
+  - Generics (for avoiding duplicating code or using macros)
+  - SoA
+  - Alternative element types (such as fixed-point numbers)
+
+- **Prioritize performance.** Design around SIMD. Only provide types that have
+  an optimal representation for their intended purpose; for example, providing
+  [`Rot2`] rather than `Rotor2`.
+
+- **Intuitive math API for inexperienced users, even at the cost of diverging
+  from popular conventions.** Examples are, (of course these things are
+  subjective, but) providing rotors rather than quaternions, providing a
+  dedicated [`Proj3`] type rather than using a raw [`Mat4`], and using
+  left-multiplication (row vectors) rather than right-multiplication (column
+  vectors).
+
+- **Minimal number of newtypes.** Only provide newtypes that simplify usage for
+  most users. For example, [`Rot2`], [`Rotor3`] and [`Proj3`], but not points,
+  bivectors, rotation matrices nor unit vectors. Niche newtypes can always be
+  defined downstream.
+
+- **No functionality in traits.** Expose all functionality through inherent
+  `impl` blocks. There are still marker traits, but those do not expose any
+  functionality; they are only used for trait bounds in generic contexts.
+
+- **No type duplication.** In order to keep the API small and comprehensible,
+  type aliases are generic over `T`, rather than there being a separate alias
+  per element type (`Vec3`, `DVec3`, `IVec3`, `UVec3`, etc).
+
+# Usage
+
+Rust must be updated to version `1.95.0` or later.
+
+Add this to your Cargo.toml:
+
+```toml
+[dependencies]
+ggmath = "0.18.2"
+```
+
+For [`no_std`] support, enable the [`libm`] feature:
+
+```toml
+[dependencies]
+ggmath = { version = "0.18.2", features = ["libm"] }
+```
+
+# Cargo features
+
+- [`bytemuck`]: Implements [`bytemuck`] traits for `ggmath` types.
+
+- [`fixed`]: Implements element traits for fixed-point numbers.
+
+- [`half`]: Implements element traits for
+  [`f16`](https://docs.rs/half/latest/half/struct.f16.html) and
+  [`bf16`](https://docs.rs/half/latest/half/struct.bf16.html).
+
+- [`libm`]: Uses [`libm`] instead of [`std`] as the backend for floating-point
+  functions. This makes the crate [`no_std`].
+
+- [`mint`]: Implements conversions between `ggmath` and [`mint`] types.
+
+- [`rand`]: Implements [`rand`] traits for `ggmath` types.
+
+- [`serde`]: Implements [`Serialize`] and [`Deserialize`] for `ggmath` types.
+
+- [`wide`]: Enables SoA functionality.
+
+[`num-primitive`]: https://crates.io/crates/num-primitive
+
+[`wide`]: https://crates.io/crates/wide
+
+[`no_std`]: https://docs.rust-embedded.org/book/intro/no-std.html
+[`libm`]: https://crates.io/crates/libm
+
+[`bytemuck`]: https://crates.io/crates/bytemuck
+[`fixed`]: https://crates.io/crates/fixed
+[`half`]: https://crates.io/crates/half
+[`std`]: https://doc.rust-lang.org/std
+[`mint`]: https://crates.io/crates/mint
+[`rand`]: https://crates.io/crates/rand
+[`serde`]: https://crates.io/crates/serde
+[`Serialize`]: https://docs.rs/serde/latest/serde/trait.Serialize.html
+[`Deserialize`]: https://docs.rs/serde/latest/serde/trait.Deserialize.html
+*/
 
 #![forbid(missing_docs)]
 #![cfg_attr(feature = "libm", no_std)]

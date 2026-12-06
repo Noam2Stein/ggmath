@@ -30,20 +30,18 @@ mod wide;
 #[cfg(feature = "wide")]
 mod wide_float;
 
-/// A rotor representing rotation.
+/// The underlying generic rotor type.
+///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. For `N = 3`,
+/// this type has the same API, storage, capabilities and semantics as
+/// traditional `Quat` types. See the [type overview](crate#rotors).
+///
+/// Note that currently, only 3D rotors are supported. However, this underlying
+/// type is still generic over `N`, in order to open up the future posibility of
+/// supporting 4D rotors, which may be useful in *4D games*.
 ///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.
@@ -78,14 +76,25 @@ mod wide_float;
 /// 3D rotors are supported, and their representation is `yz, zx, xy, s` rather
 /// than the natural `s, xy, xz, yz`.
 ///
+/// # Fields
+///
+/// For `N = 3`:
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
+///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # Memory layout
+/// # Memory layout guarantees
 ///
-/// [`Rotor<3, T, A>`] is a transparent wrapper around [`Vector<4, T, A>`].
+/// [`Rotor<N, T, A>`] is a transparent wrapper over
+/// [`Vector<rotor_len(N), T, A>`].
 ///
-/// If additional dimensions are ever supported, [`Rotor<N, T, A>`] would remain
-/// a transparent wrapper around [`Vector<rotor_len(N), T, A>`], where
+/// - `rotor_len(3) = 4`.
+///
+/// The exact formula is
 /// `rotor_len(n) = sum((0..=n).step_by(2).map(|k| (n choose k)))`.
 ///
 /// [`rotor.normalize()`]: Rotor#method.normalize
@@ -105,18 +114,12 @@ where
 
 /// A 3D rotor representing 3D rotation.
 ///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. This type has
+/// the same API, storage, capabilities and semantics as traditional `Quat`
+/// types. See the [type overview](crate#rotors).
+///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.
@@ -129,22 +132,29 @@ where
 ///
 /// This type stores four elements, with this order in memory:
 ///
-/// - `yz: T = plane_of_rotation.yz * sin(angle/2)`
-/// - `zx: T = plane_of_rotation.zx * sin(angle/2)`
-/// - `xy: T = plane_of_rotation.xy * sin(angle/2)`
-/// - `s: T = cos(angle/2)`
+/// - `yz = plane_of_rotation.yz * sin(angle/2)`
+/// - `zx = plane_of_rotation.zx * sin(angle/2)`
+/// - `xy = plane_of_rotation.xy * sin(angle/2)`
+/// - `s = cos(angle/2)`
 ///
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
 ///
-/// Although the natural representation would be `s, xy, xz, yz`, this type
-/// uses the right-handed dual representation `yz, zx, xy, s`. This ordering
-/// and choice of signs is tailored for SIMD, allowing some operations to avoid
-/// element rearrangement.
+/// Although the natural representation would be `s, xy, xz, yz`, this type uses
+/// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
+/// signs is the most efficient, as it leads to the least SIMD shuffle and
+/// masked-negation operations.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
 /// > traditional convention, `R = e^(-B/2)` and `RvR~`.
+///
+/// # Fields
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
 ///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
@@ -153,18 +163,12 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 
 /// A 3D rotor representing 3D rotation.
 ///
+/// Rotors are a generalization of **quaternions**, which you may be familiar
+/// with, from 3D rotations to rotations in arbitrary dimensions. This type has
+/// the same API, storage, capabilities and semantics as traditional `Quat`
+/// types. See the [type overview](crate#rotors).
+///
 /// Use `vector * rotor` to transform vectors.
-///
-/// A rotor is a mathematical object used to represent rotations. You may be
-/// familiar with quaternions, which are mathematically identical to 3D rotors,
-/// however rotors tend to be easier to understand, and extend better to
-/// dimensions other than 3D.
-///
-/// In comparison to rotation matrices, rotors are more compact, are faster to
-/// chain, and can be properly interpolated, making them the best type for
-/// manipulating rotations. Applying a rotor on a vector is slower than applying
-/// a matrix, so consider converting your rotor to a matrix before rotating a
-/// lot of vectors.
 ///
 /// This rotor is intended to be normalized, but may denormalize due to floating
 /// point "error creep" which can occur when successive operations are applied.
@@ -177,40 +181,44 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 ///
 /// This type stores four elements, with this order in memory:
 ///
-/// - `yz: T = plane_of_rotation.yz * sin(angle/2)`
-/// - `zx: T = plane_of_rotation.zx * sin(angle/2)`
-/// - `xy: T = plane_of_rotation.xy * sin(angle/2)`
-/// - `s: T = cos(angle/2)`
+/// - `yz = plane_of_rotation.yz * sin(angle/2)`
+/// - `zx = plane_of_rotation.zx * sin(angle/2)`
+/// - `xy = plane_of_rotation.xy * sin(angle/2)`
+/// - `s = cos(angle/2)`
 ///
 /// Each plane element rotates one axis to another (e.g., `xy` rotates `+X` to
 /// `+Y`).
 ///
-/// Although the natural representation would be `s, xy, xz, yz`, this type
-/// uses the right-handed dual representation `yz, zx, xy, s`. This ordering
-/// and choice of signs is tailored for SIMD, allowing some operations to avoid
-/// element rearrangement.
+/// Although the natural representation would be `s, xy, xz, yz`, this type uses
+/// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
+/// signs is the most efficient, as it leads to the least SIMD shuffle and
+/// masked-negation operations.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
 /// > traditional convention, `R = e^(-B/2)` and `RvR~`.
 ///
+/// # Fields
+///
+/// - `yz: T` The plane element of a rotor rotating `+Y` to `+Z`.
+/// - `zx: T` The plane element of a rotor rotating `+Z` to `+X`.
+/// - `xy: T` The plane element of a rotor rotating `+X` to `+Y`.
+/// - `s: T` The scalar element of a rotor.
+///
 /// Fields are exposed by implementing [`Deref`] and [`DerefMut`].
 ///
-/// # SIMD alignment
+/// # SIMD storage
 ///
-/// [`Rotor3A<T>`] is stored as [`Vec4A<T>`]. The following table shows for what
-/// `T` types and target configurations [`Rotor3A<T>`] has SIMD alignment. When
-/// there is SIMD alignment, appropriate functions use specialized SIMD
-/// implementations. This table could be changed in future versions, so do not
-/// rely on the current representations.
+/// [`Rotor3A<T>`] is a SIMD-backed type (see the
+/// [crate-level documentation](crate#simd)). This section explains when it
+/// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 4]`.
+/// Note that everything here could change in the future.
 ///
-/// For cases not mentioned in this table, the representation falls back to
-/// `[T; 4]`.
+/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | `T`   | `cfg` condition                                         | Representation | Size (bytes) | Alignment (bytes) |
-/// | ----- | ------------------------------------------------------- | -------------- | ------------ | ----------------- |
-/// | `f32` | `target_feature = "sse2"`                               | `__m128`       | 16           | 16                |
-/// | `f32` | `all(target_arch = "aarch64", target_feature = "neon")` | `float32x4_t`  | 16           | 16                |
+/// | Type                  | Storage                | Size (bytes) | Alignment (bytes) |
+/// | --------------------- | ---------------------- | ------------ | ----------------- |
+/// | [`Rotor3A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
 ///
 /// [`rotor.normalize()`]: Rotor#method.normalize
 /// [`Vec4A<T>`]: crate::Vec4A
@@ -257,28 +265,34 @@ where
 #[doc(hidden)]
 #[repr(C)]
 pub struct Rotor3Fields<T> {
-    /// The plane element rotating `+Y` to `+Z`.
+    /// The plane element of a rotor rotating `+Y` to `+Z`.
+    ///
+    /// In traditional rotation-axis terms, this rotates on the `+X` axis.
     ///
     /// Equal to `plane_of_rotation.yz * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub yz: T,
-    /// The plane element rotating `+Z` to `+X`.
+    /// The plane element of a rotor rotating `+Z` to `+X`.
+    ///
+    /// In traditional rotation-axis terms, this rotates on the `+Y` axis.
     ///
     /// Equal to `plane_of_rotation.zx * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub zx: T,
-    /// The plane element rotating `+X` to `+Y`.
+    /// The plane element of a rotor rotating `+X` to `+Y`.
+    ///
+    /// In traditional rotation-axis terms, this rotates on the `+Z` axis.
     ///
     /// Equal to `plane_of_rotation.xy * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub xy: T,
-    /// The scalar element.
+    /// The scalar element of a rotor.
     ///
     /// Equal to `cos(angle/2)`.
     ///
