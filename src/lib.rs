@@ -35,8 +35,9 @@ exist for SIMD optimization purposes.
 
 ## Linear, affine and projective transformations
 
-[`Mat2`] and [`Mat3`] represent 2D and 3D linear transformations. [`Mat4`] is
-mainly used for raw 4x4 matrix operations.
+[`Mat2`] and [`Mat3`] represent 2D and 3D linear transformations, that is,
+rotation, scale and shear. [`Mat4`] is mainly used for raw 4x4 matrix
+operations.
 
 [`Affine2`] and [`Affine3`] represent 2D and 3D affine transformations, that is,
 linear transformations and translation. They are composed of a matrix and a
