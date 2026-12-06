@@ -142,8 +142,8 @@ where
 ///
 /// Although the natural representation would be `s, xy, xz, yz`, this type uses
 /// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
-/// signs is tailored for SIMD, allowing some operations to avoid element
-/// rearrangement.
+/// signs is the most efficient, as it leads to the least SIMD shuffle and
+/// masked-negation operations.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
@@ -191,8 +191,8 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 ///
 /// Although the natural representation would be `s, xy, xz, yz`, this type uses
 /// the cyclic dual representation `yz, zx, xy, s`. This ordering and choice of
-/// signs is tailored for SIMD, allowing some operations to avoid element
-/// rearrangement.
+/// signs is the most efficient, as it leads to the least SIMD shuffle and
+/// masked-negation operations.
 ///
 /// > In advanced Geometric Algebra terms, this type uses the rotor convention
 /// > `R = e^(B/2)` with vector multiplication `R~vR`. This differs from the
@@ -267,6 +267,8 @@ where
 pub struct Rotor3Fields<T> {
     /// The plane element of a rotor rotating `+Y` to `+Z`.
     ///
+    /// In traditional rotation-axis terms, this rotates on the `+X` axis.
+    ///
     /// Equal to `plane_of_rotation.yz * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
@@ -274,12 +276,16 @@ pub struct Rotor3Fields<T> {
     pub yz: T,
     /// The plane element of a rotor rotating `+Z` to `+X`.
     ///
+    /// In traditional rotation-axis terms, this rotates on the `+Y` axis.
+    ///
     /// Equal to `plane_of_rotation.zx * sin(angle/2)`.
     ///
     /// Unless you are familiar with rotor/quaternion math, avoid using rotor
     /// elements directly. Instead, use higher level helper functions.
     pub zx: T,
     /// The plane element of a rotor rotating `+X` to `+Y`.
+    ///
+    /// In traditional rotation-axis terms, this rotates on the `+Z` axis.
     ///
     /// Equal to `plane_of_rotation.xy * sin(angle/2)`.
     ///
