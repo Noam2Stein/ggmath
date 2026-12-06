@@ -113,7 +113,6 @@ where
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
 /// [`Mat3`]: crate::Mat3
-/// [`Mat3::from_scale`]: crate::Mat3::from_scale
 pub type Proj2<T> = Projective<2, T, Unaligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
@@ -144,7 +143,6 @@ pub type Proj2<T> = Projective<2, T, Unaligned>;
 /// [`transform_vector`]: Projective::transform_vector
 /// [`project_point`]: Projective::project_point
 /// [`Mat4`]: crate::Mat4
-/// [`Mat4::from_scale`]: crate::Mat4::from_scale
 pub type Proj3<T> = Projective<3, T, Unaligned>;
 
 /// A 2D projective transform represented by a homogeneous 3x3 matrix.
@@ -191,7 +189,6 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 /// [`project_point`]: Projective::project_point
 /// [`Mat3A`]: crate::Mat3A
 /// [`Mat3`]: crate::Mat3
-/// [`Mat3::from_scale`]: crate::Mat3::from_scale
 pub type Proj2A<T> = Projective<2, T, Aligned>;
 
 /// A 3D projective transform represented by a homogeneous 4x4 matrix.
@@ -241,7 +238,6 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 /// [`project_point`]: Projective::project_point
 /// [`Mat4A`]: crate::Mat4A
 /// [`Mat4`]: crate::Mat4
-/// [`Mat4::from_scale`]: crate::Mat4::from_scale
 pub type Proj3A<T> = Projective<3, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Projective<N, T, A>

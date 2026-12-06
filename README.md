@@ -117,8 +117,11 @@ For storage in memory, SIMD alignment is a tradeoff. Alignment usually makes
 loading values into SIMD registers faster. Alignment usually results in padding;
 for example, 16-byte alignment pads [`Vec3A<f32>`] from 12 to 16 bytes, and
 [`Mat3A<f32>`] from 36 to 48 bytes. You can convert between unaligned and
-aligned types using the [`align`](Vector::align) and
-[`unalign`](Vector::unalign) methods.
+aligned types using the
+[`align`](https://docs.rs/ggmath/latest/ggmath/struct.Vector.html#method.align)
+and
+[`unalign`](https://docs.rs/ggmath/latest/ggmath/struct.Vector.html#method.unalign)
+methods.
 
 Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
 `aarch64`.
@@ -185,8 +188,10 @@ onto the stack.
   interpreted as row matrices**, and **matrices are stored in row-major order**.
 
 - **Angles are passed in radians**. Rust primitive floats provide
-  [`to_degrees`](f32::to_degrees) and [`to_radians`](f32::to_radians) methods to
-  convert between units.
+  [`to_degrees`](https://doc.rust-lang.org/core/primitive.f32.html#method.to_degrees)
+  and
+  [`to_radians`](https://doc.rust-lang.org/core/primitive.f32.html#method.to_radians)
+  methods to convert between units.
 
 ## Design goals
 

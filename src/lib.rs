@@ -268,11 +268,6 @@ ggmath = { version = "0.18.2", features = ["libm"] }
 
 [`wide`]: https://crates.io/crates/wide
 
-[`glam`]: https://crates.io/crates/glam
-[`ultraviolet`]: https://crates.io/crates/ultraviolet
-[`cgmath`]: https://crates.io/crates/cgmath
-[`nalgebra`]: https://crates.io/crates/nalgebra
-
 [`no_std`]: https://docs.rust-embedded.org/book/intro/no-std.html
 [`libm`]: https://crates.io/crates/libm
 
