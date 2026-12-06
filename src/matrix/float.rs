@@ -476,7 +476,7 @@ where
 {
     /// Creates a 3x3 matrix from an angle (in radians) rotating `+X` to `+Y`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `+Z` axis.
+    /// In traditional rotation-axis terms, this rotates on the `+Z` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_xy(angle: T) -> Self {
@@ -490,7 +490,7 @@ where
 
     /// Creates a 3x3 matrix from an angle (in radians) rotating `+X` to `+Z`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `-Y` axis.
+    /// In traditional rotation-axis terms, this rotates on the `-Y` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_xz(angle: T) -> Self {
@@ -504,7 +504,7 @@ where
 
     /// Creates a 3x3 matrix from an angle (in radians) rotating `+Y` to `+Z`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `+X` axis.
+    /// In traditional rotation-axis terms, this rotates on the `+X` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_yz(angle: T) -> Self {
@@ -518,7 +518,7 @@ where
 
     /// Creates a 3x3 matrix from a rotation axis and an angle (in radians).
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -558,7 +558,7 @@ where
 
     /// Converts a 3x3 matrix to a rotation axis and an angle (in radians).
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -590,7 +590,7 @@ where
     /// )
     /// ```
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -629,7 +629,7 @@ where
     /// axis * angle
     /// ```
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`

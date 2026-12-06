@@ -625,7 +625,7 @@ where
     /// Creates a 3D projective transform from an angle (in radians) rotating
     /// `+X` to `+Y`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `+Z` axis.
+    /// In traditional rotation-axis terms, this rotates on the `+Z` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_xy(angle: T) -> Self {
@@ -641,7 +641,7 @@ where
     /// Creates a 3D projective transform from an angle (in radians) rotating
     /// `+X` to `+Z`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `-Y` axis.
+    /// In traditional rotation-axis terms, this rotates on the `-Y` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_xz(angle: T) -> Self {
@@ -657,7 +657,7 @@ where
     /// Creates a 3D projective transform from an angle (in radians) rotating
     /// `+Y` to `+Z`.
     ///
-    /// In cyclic rotation-axis notation, this rotates on the `+X` axis.
+    /// In traditional rotation-axis terms, this rotates on the `+X` axis.
     #[inline]
     #[must_use]
     pub fn from_rotation_yz(angle: T) -> Self {
@@ -673,7 +673,7 @@ where
     /// Creates a 3D projective transform from a rotation axis and an angle (in
     /// radians).
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -715,7 +715,7 @@ where
     /// Converts a 3D projective transform to a rotation axis and an angle (in
     /// radians).
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -749,7 +749,7 @@ where
     /// )
     /// ```
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
@@ -789,7 +789,7 @@ where
     /// axis * angle
     /// ```
     ///
-    /// This follows cyclic rotation-axis notation:
+    /// This follows the traditional sign convention:
     ///
     /// - `+X` rotates `+Y` to `+Z`
     /// - `+Y` rotates `+Z` to `+X`
