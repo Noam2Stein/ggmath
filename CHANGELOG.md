@@ -26,10 +26,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 
+- [#116](https://github.com/Noam2Stein/ggmath/pull/116): Basically rewrite the
+  readme / crate-level documentation
+
+- [#116](https://github.com/Noam2Stein/ggmath/pull/116): Add examples for more
+  functions
+
+- [#116](https://github.com/Noam2Stein/ggmath/pull/116): Provide helpful notes
+  clarifying what rotation axis each rotation plane corresponds too, and mention
+  the traditional cross-product sign convention more precisely
+
 - [#113](https://github.com/Noam2Stein/ggmath/pull/113): Simplify primitive API
   signatures such that `<T as PrimitiveFloat>::Bits` becomes `T::Bits`,
   `<T as PrimitiveSigned>::Unsigned` becomes `T::Unsigned` and
   `<T as PrimitiveUnsigned>::Signed` becomes `T::Signed`
+
+- [#116](https://github.com/Noam2Stein/ggmath/pull/116): Make small wording
+  changes in type-level documentation
 
 ## [0.18.2] - 2026-09-26
 
