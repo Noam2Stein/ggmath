@@ -10,33 +10,24 @@ use divan::Bencher;
 
 use crate::ARRAY_LEN;
 
-/// Benchmarks multiple related functions by reading and writing into an array.
+/// Benchmarks a functions by reading and writing into an array.
 ///
 /// ```ignore
-/// bench!(
-///     {function-name},
-///     ({variant-name}, {callable-function}),
-///     ({variant-name}, {callable-function}),
-///     ...
-/// );
-/// ```
-///
-/// `{function-name}` is the name of the function being compared.
-///
-/// `{callable-function}` can be either a function path or a closure.
-///
-/// `{variant-name}` follows the convention:
-///
-/// ```ignore
-/// unaligned
-/// unaligned_{alternative-crate-name}
-/// aligned
-/// aligned_{alternative-crate-name}
-/// x{soa-lane-count}_unaligned
-/// x{soa-lane-count}_unaligned_{alternative-crate-name}
+/// bench!({benchmark-name}, {function-path-or-closure-expression});
 /// ```
 #[macro_export(local_inner_macros)]
 macro_rules! bench {
+    ($name:ident, $f:expr $(,)?) => {
+        #[divan::bench(
+            sample_count = $crate::SAMPLE_COUNT,
+            sample_size = $crate::SAMPLE_SIZE,
+        )]
+        fn $name(bencher: divan::Bencher) {
+            $crate::bench::bench_helper(bencher, $f);
+        }
+    };
+
+    // TODO: remove the old benchmarks and this macro arm
     ($fn_name:ident, $(($type_name:ident, $f:expr)),* $(,)?) => {
         mod $fn_name {
             use super::*;
