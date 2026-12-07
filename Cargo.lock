@@ -202,6 +202,7 @@ dependencies = [
  "libm",
  "mint",
  "num-primitive",
+ "pastey",
  "rand",
  "repetitive",
  "serde",
@@ -318,6 +319,12 @@ name = "num-primitive"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "26b23299578ce8114a8360c92ee8ee19874fc8771fcaced71dcc1666a93481bd"
+
+[[package]]
+name = "pastey"
+version = "0.2.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 
 [[package]]
 name = "prettyplease"
