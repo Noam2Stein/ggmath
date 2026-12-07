@@ -18,10 +18,7 @@ use crate::ARRAY_LEN;
 /// ```
 macro_rules! bench {
     ($name:ident, $f:expr $(,)?) => {
-        #[divan::bench(
-            sample_count = $crate::SAMPLE_COUNT,
-            sample_size = $crate::SAMPLE_SIZE,
-        )]
+        #[divan::bench(sample_count = $crate::SAMPLE_COUNT, sample_size = $crate::SAMPLE_SIZE)]
         fn $name(bencher: divan::Bencher) {
             $crate::utils::bench_helper(bencher, $f);
         }
@@ -48,94 +45,31 @@ pub(crate) use bench;
 
 #[doc(hidden)]
 #[expect(private_bounds)]
-pub fn bench_helper<F, I, O>(bencher: Bencher, f: F)
+pub fn bench_helper<Storage>(bencher: Bencher, f: impl Fn(&mut Storage))
 where
-    F: VariadicFn<I, O>,
-    I: BenchIo,
-    O: BenchIo,
+    Storage: BenchStorage,
 {
-    const {
-        assert!(I::LANES == O::LANES);
-    }
+    let lanes = Storage::LANES.unwrap_or(1);
+    let mut storage = black_box(Box::from_iter(
+        random_iter::<Storage>().take(ARRAY_LEN / lanes),
+    ));
 
-    let inputs = Box::from_iter(random_iter::<I>().take(ARRAY_LEN / I::LANES));
-    let mut outputs = Box::from_iter(random_iter::<O>().take(ARRAY_LEN / I::LANES));
-
-    for _ in 0..ARRAY_LEN / I::LANES {
-        let inputs = black_box(&inputs);
-        let outputs = black_box(&mut outputs);
-
-        for (input, output) in inputs.iter().copied().zip(outputs.iter_mut()) {
-            *output = f.invoke(input);
-        }
-
-        black_box(inputs);
-        black_box(outputs);
+    for storage in &mut storage {
+        f(storage);
     }
 
     bencher.bench_local(|| {
-        let inputs = black_box(&inputs);
-        let outputs = black_box(&mut outputs);
-
-        for (input, output) in inputs.iter().copied().zip(outputs.iter_mut()) {
-            *output = f.invoke(input);
+        for storage in black_box(&mut storage) {
+            f(storage);
         }
-
-        black_box(inputs);
-        black_box(outputs);
     });
 
-    black_box(inputs);
-    black_box(outputs);
-}
-
-trait VariadicFn<I, O>: Copy {
-    fn invoke(self, input: I) -> O;
-}
-
-impl<F, I0, O> VariadicFn<(I0,), O> for F
-where
-    F: Copy + Fn(I0) -> O,
-{
-    #[inline(always)]
-    fn invoke(self, input: (I0,)) -> O {
-        self(input.0)
-    }
-}
-
-impl<F, I0, I1, O> VariadicFn<(I0, I1), O> for F
-where
-    F: Copy + Fn(I0, I1) -> O,
-{
-    #[inline(always)]
-    fn invoke(self, input: (I0, I1)) -> O {
-        self(input.0, input.1)
-    }
-}
-
-impl<F, I0, I1, I2, O> VariadicFn<(I0, I1, I2), O> for F
-where
-    F: Copy + Fn(I0, I1, I2) -> O,
-{
-    #[inline(always)]
-    fn invoke(self, input: (I0, I1, I2)) -> O {
-        self(input.0, input.1, input.2)
-    }
-}
-
-impl<F, I0, I1, I2, I3, O> VariadicFn<(I0, I1, I2, I3), O> for F
-where
-    F: Copy + Fn(I0, I1, I2, I3) -> O,
-{
-    #[inline(always)]
-    fn invoke(self, input: (I0, I1, I2, I3)) -> O {
-        self(input.0, input.1, input.2, input.3)
-    }
+    black_box(storage);
 }
 
 fn random_iter<T>() -> impl Iterator<Item = T>
 where
-    T: BenchIo,
+    T: BenchStorage,
 {
     let mut rng = StdRng::from_seed([
         45, 12, 90, 120, 102, 15, 162, 12, 36, 78, 250, 125, 195, 104, 26, 75, 28, 68, 11, 16, 104,
@@ -145,16 +79,16 @@ where
     std::iter::from_fn(move || Some(T::random(&mut rng)))
 }
 
-trait BenchIo: Copy {
-    const LANES: usize;
+trait BenchStorage: Copy {
+    const LANES: Option<usize>;
 
     fn random(rng: &mut StdRng) -> Self;
 }
 
 macro_rules! primitive_impl {
     ($T:ident) => {
-        impl BenchIo for $T {
-            const LANES: usize = 1;
+        impl BenchStorage for $T {
+            const LANES: Option<usize> = Some(1);
 
             fn random(rng: &mut StdRng) -> Self {
                 rng.random()
@@ -166,183 +100,141 @@ primitive_impl!(f32);
 primitive_impl!(f64);
 primitive_impl!(bool);
 
-impl<T, const N: usize> BenchIo for [T; N]
+impl<T, const N: usize> BenchStorage for [T; N]
 where
-    T: BenchIo,
+    T: BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
         std::array::from_fn(|_| T::random(rng))
     }
 }
 
-impl<T0> BenchIo for (T0,)
-where
-    T0: BenchIo,
-{
-    const LANES: usize = T0::LANES;
+macro_rules! variadic {
+    ($($T:ident),*) => {
+        impl<$($T),*> BenchStorage for ($($T,)*)
+        where
+            $($T: BenchStorage,)*
+        {
+            #[allow(unused_labels)]
+            const LANES: Option<usize> = 'lanes: {
+                $(if let Some(result) = $T::LANES {
+                    break 'lanes Some(result);
+                })*
+                None
+            };
 
-    fn random(rng: &mut StdRng) -> Self {
-        (T0::random(rng),)
-    }
-}
-
-impl<T0, T1> BenchIo for (T0, T1)
-where
-    T0: BenchIo,
-    T1: BenchIo,
-{
-    const LANES: usize = T0::LANES;
-
-    fn random(rng: &mut StdRng) -> Self {
-        const {
-            assert!(T0::LANES == T1::LANES);
+            fn random(#[allow(unused_variables)] rng: &mut StdRng) -> Self {
+                #[allow(clippy::unused_unit)]
+                ($($T::random(rng),)*)
+            }
         }
-
-        (T0::random(rng), T1::random(rng))
-    }
+    };
 }
+variadic!();
+variadic!(T0);
+variadic!(T0, T1);
+variadic!(T0, T1, T2);
+variadic!(T0, T1, T2, T3);
+variadic!(T0, T1, T2, T3, T4);
 
-impl<T0, T1, T2> BenchIo for (T0, T1, T2)
-where
-    T0: BenchIo,
-    T1: BenchIo,
-    T2: BenchIo,
-{
-    const LANES: usize = T0::LANES;
-
-    fn random(rng: &mut StdRng) -> Self {
-        const {
-            assert!(T0::LANES == T1::LANES);
-            assert!(T1::LANES == T2::LANES);
-        }
-
-        (T0::random(rng), T1::random(rng), T2::random(rng))
-    }
-}
-
-impl<T0, T1, T2, T3> BenchIo for (T0, T1, T2, T3)
-where
-    T0: BenchIo,
-    T1: BenchIo,
-    T2: BenchIo,
-    T3: BenchIo,
-{
-    const LANES: usize = T0::LANES;
-
-    fn random(rng: &mut StdRng) -> Self {
-        const {
-            assert!(T0::LANES == T1::LANES);
-            assert!(T1::LANES == T2::LANES);
-            assert!(T2::LANES == T3::LANES);
-        }
-
-        (
-            T0::random(rng),
-            T1::random(rng),
-            T2::random(rng),
-            T3::random(rng),
-        )
-    }
-}
-
-impl<const N: usize, T, A: Alignment> BenchIo for Vector<N, T, A>
+impl<const N: usize, T, A: Alignment> BenchStorage for Vector<N, T, A>
 where
     Dim<N>: TwoThreeOrFour,
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
         Self::from_fn(|_| T::random(rng))
     }
 }
 
-impl<const N: usize, T, A: Alignment> BenchIo for Matrix<N, T, A>
+impl<const N: usize, T, A: Alignment> BenchStorage for Matrix<N, T, A>
 where
     Dim<N>: TwoThreeOrFour,
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
         Self::from_row_fn(|_| Vector::random(rng))
     }
 }
 
-impl<const N: usize, T, A: Alignment> BenchIo for Mask<N, T, A>
+impl<const N: usize, T, A: Alignment> BenchStorage for Mask<N, T, A>
 where
     Dim<N>: TwoThreeOrFour,
     T: Element,
 {
-    const LANES: usize = 1;
+    const LANES: Option<usize> = Some(1);
 
     fn random(rng: &mut StdRng) -> Self {
         Self::from_fn(|_| bool::random(rng))
     }
 }
 
-impl<const N: usize, T, A: Alignment> BenchIo for Affine<N, T, A>
+impl<const N: usize, T, A: Alignment> BenchStorage for Affine<N, T, A>
 where
     Dim<N>: TwoThreeOrFour,
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
         Self::from_row_fn(|_| Vector::random(rng))
     }
 }
 
-impl<T, A: Alignment> BenchIo for Projective<2, T, A>
+impl<T, A: Alignment> BenchStorage for Projective<2, T, A>
 where
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
-        Self::from_row_fn(|_| BenchIo::random(rng))
+        Self::from_row_fn(|_| BenchStorage::random(rng))
     }
 }
 
-impl<T, A: Alignment> BenchIo for Projective<3, T, A>
+impl<T, A: Alignment> BenchStorage for Projective<3, T, A>
 where
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
-        Self::from_row_fn(|_| BenchIo::random(rng))
+        Self::from_row_fn(|_| BenchStorage::random(rng))
     }
 }
 
-impl<T, A: Alignment> BenchIo for Rotation2<T, A>
+impl<T, A: Alignment> BenchStorage for Rotation2<T, A>
 where
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
-        Self::from_vector(BenchIo::random(rng))
+        Self::from_vector(BenchStorage::random(rng))
     }
 }
 
-impl<T, A: Alignment> BenchIo for Rotor<3, T, A>
+impl<T, A: Alignment> BenchStorage for Rotor<3, T, A>
 where
-    T: Element + BenchIo,
+    T: Element + BenchStorage,
 {
-    const LANES: usize = T::LANES;
+    const LANES: Option<usize> = T::LANES;
 
     fn random(rng: &mut StdRng) -> Self {
-        Self::from_vector(BenchIo::random(rng))
+        Self::from_vector(BenchStorage::random(rng))
     }
 }
 
 macro_rules! glam_vector_impl {
     ($T:ty) => {
-        impl BenchIo for $T {
-            const LANES: usize = 1;
+        impl BenchStorage for $T {
+            const LANES: Option<usize> = Some(1);
 
             fn random(rng: &mut StdRng) -> Self {
                 Self::from_array(rng.random())
@@ -367,8 +259,8 @@ glam_vector_impl!(glam::DQuat);
 
 macro_rules! glam_matrix_impl {
     ($T:ty) => {
-        impl BenchIo for $T {
-            const LANES: usize = 1;
+        impl BenchStorage for $T {
+            const LANES: Option<usize> = Some(1);
 
             fn random(rng: &mut StdRng) -> Self {
                 Self::from_cols_array(&rng.random())
@@ -391,8 +283,8 @@ glam_matrix_impl!(glam::DAffine3);
 
 macro_rules! wide_impl {
     ($LANES:literal, $Wide:ident) => {
-        impl BenchIo for $Wide {
-            const LANES: usize = $LANES;
+        impl BenchStorage for $Wide {
+            const LANES: Option<usize> = Some($LANES);
 
             fn random(rng: &mut StdRng) -> Self {
                 Self::new(rng.random())

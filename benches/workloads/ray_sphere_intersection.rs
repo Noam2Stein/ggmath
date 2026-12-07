@@ -9,17 +9,17 @@ use crate::utils::bench;
 
 macro_rules! function {
     ($Vec3:ty) => {
-        |ray_direction: $Vec3| {
+        |(ray_direction, output): &mut ($Vec3, f32)| {
             let sphere_center = black_box(<$Vec3>::ZERO);
             let sphere_radius_squared = black_box(100.0);
             let ray_origin = black_box(<$Vec3>::new(0.0, 0.0, -11.0));
 
             let oc = ray_origin - sphere_center;
-            let b = oc.dot(ray_direction);
+            let b = oc.dot(*ray_direction);
             let c = oc.length_squared() - sphere_radius_squared;
             let discriminant = b * b - c;
 
-            if discriminant > 0.0 {
+            *output = if discriminant > 0.0 {
                 let discriminant_sqrt = discriminant.sqrt();
                 let t1 = -b - discriminant_sqrt;
 
@@ -32,14 +32,14 @@ macro_rules! function {
                 }
             } else {
                 f32::MAX
-            }
+            };
         }
     };
 }
 
 macro_rules! soa_function {
     ($Vec3:ty, $Simd:ty) => {
-        |ray_direction: $Vec3| {
+        |(ray_direction, output): &mut ($Vec3, $Simd)| {
             let sphere_center = black_box(<$Vec3>::ZERO);
             let sphere_radius_squared = black_box(100.0);
             let ray_origin = black_box(<$Vec3>::new(
@@ -49,7 +49,7 @@ macro_rules! soa_function {
             ));
 
             let oc = ray_origin - sphere_center;
-            let b = oc.dot(ray_direction);
+            let b = oc.dot(*ray_direction);
             let c = oc.length_squared() - sphere_radius_squared;
             let discriminant = b * b - c;
 
@@ -58,10 +58,10 @@ macro_rules! soa_function {
             let t2 = -b + discriminant_sqrt;
 
             let discriminant_is_positive = discriminant.simd_gt(<$Simd>::ZERO);
-            (discriminant_is_positive & t1.simd_gt(<$Simd>::ZERO)).select(
+            *output = (discriminant_is_positive & t1.simd_gt(<$Simd>::ZERO)).select(
                 t1,
                 (discriminant_is_positive & t2.simd_gt(<$Simd>::ZERO)).select(t2, <$Simd>::MAX),
-            )
+            );
         }
     };
 }

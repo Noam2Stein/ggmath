@@ -7,28 +7,24 @@ use crate::utils::bench;
 
 macro_rules! function {
     ($Vector:ty) => {
-        |mut position: $Vector, mut velocity: $Vector| {
+        |(position, velocity): &mut ($Vector, $Vector)| {
             let acceleration = black_box(<$Vector>::splat(20.0));
             let delta_time = black_box(0.02);
 
-            velocity += acceleration * delta_time;
-            position += velocity * delta_time;
-
-            (position, velocity)
+            *velocity += acceleration * delta_time;
+            *position += *velocity * delta_time;
         }
     };
 }
 
 macro_rules! soa_function {
     ($Vector:ty, $Simd:ty) => {
-        |mut position: $Vector, mut velocity: $Vector| {
+        |(position, velocity): &mut ($Vector, $Vector)| {
             let acceleration = black_box(<$Vector>::splat(<$Simd>::splat(20.0)));
             let delta_time = black_box(<$Simd>::splat(0.02));
 
-            velocity += acceleration * delta_time;
-            position += velocity * delta_time;
-
-            (position, velocity)
+            *velocity += acceleration * delta_time;
+            *position += *velocity * delta_time;
         }
     };
 }
