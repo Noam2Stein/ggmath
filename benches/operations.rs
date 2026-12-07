@@ -2,56 +2,34 @@
 //!
 //! This is helpful for improving the performance of individual functions.
 
-use crate::utils::operation_benches;
+use crate::utils::bench_for_types;
 
-operation_benches!(
+bench_for_types!(
     inverse,
-    libraries = ["ggmath"],
-    objects = ["matrix", "affine", "projective", "rot2", "rotor"],
-    element_types = ["float"],
     |t: &mut Object| *t = t.inverse(),
+    {ggmath, glam}::{matrix, affine, projective, rotor}::{float},
+    {ggmath}::{rot2}::{float},
 );
-operation_benches!(
+bench_for_types!(
     inverse,
-    libraries = ["glam"],
-    objects = ["matrix", "affine", "projective", "rotor"],
-    element_types = ["float"],
-    |t: &mut Object| *t = t.inverse(),
-);
-operation_benches!(
-    inverse,
-    libraries = ["glam"],
-    objects = ["rot2"],
-    element_types = ["float"],
     |t: &mut Object| *t = Object::new(t.x, -t.y),
+    {glam}::{rot2}::{float},
 );
 
-operation_benches!(
+bench_for_types!(
     transpose,
-    libraries = ["ggmath", "glam"],
-    objects = ["matrix"],
-    element_types = ["float"],
     |t: &mut Object| *t = t.transpose(),
+    {ggmath, glam}::{matrix}::{float},
 );
 
-operation_benches!(
+bench_for_types!(
     mul,
-    libraries = ["ggmath"],
-    objects = ["matrix", "affine", "projective", "rot2", "rotor"],
-    element_types = ["float"],
     |(a, b): &mut (Object, Object)| *a *= *b,
+    {ggmath, glam}::{matrix, affine, projective, rotor}::{float},
+    {ggmath}::{rot2}::{float},
 );
-operation_benches!(
+bench_for_types!(
     mul,
-    libraries = ["glam"],
-    objects = ["matrix", "affine", "projective", "rotor"],
-    element_types = ["float"],
-    |(a, b): &mut (Object, Object)| *a *= *b,
-);
-operation_benches!(
-    mul,
-    libraries = ["glam"],
-    objects = ["rot2"],
-    element_types = ["float"],
     |(a, b): &mut (Object, Object)| *a = a.rotate(*b),
+    {glam}::{rot2}::{float},
 );

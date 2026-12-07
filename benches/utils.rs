@@ -1,4 +1,4 @@
-pub(crate) use self::{bench::*, operation_benches::*};
+pub(crate) use self::{bench::*, bench_for_types::*};
 
 mod bench;
-mod operation_benches;
+mod bench_for_types;
