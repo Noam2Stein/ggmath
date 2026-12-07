@@ -23,12 +23,11 @@ const SAMPLE_COUNT: u32 = 100;
 /// [`sample_size`]: https://docs.rs/divan/latest/divan/attr.bench.html#sample_size
 const SAMPLE_SIZE: u32 = 100;
 
-/// Benchmarks operate on arrays of inputs and outputs. This contols the default
-/// number of elements in those arrays.
+/// Benchmarks operate on arrays of inputs and outputs. This contols the number
+/// of elements in those arrays.
 ///
-/// As this number grows, the bottleneck of benchmarks moves from computation
-/// throughput to memory bandwidth. You can tune this number to find out when
-/// SIMD-alignment stops improving performance.
+/// For SoA functions, this length is divided by the lane count in order to
+/// benchmark a consistent amount of data.
 const ARRAY_LEN: usize = 20_000;
 
 /// The number of values batched together in batch-operation benchmarks.

@@ -3,11 +3,10 @@ use std::ops::{Add, Div, Mul, Neg, Rem, Sub};
 use ggmath::{Vec4, Vec4A};
 use wide::f32x4;
 
-use crate::{ARRAY_LEN, bench};
+use crate::bench;
 
 bench!(
     acos,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::acos),
     (aligned, Vec4A::<f32>::acos),
     // This function is not in `glam`.
@@ -16,7 +15,6 @@ bench!(
 
 bench!(
     add,
-    ARRAY_LEN,
     (unaligned, <Vec4::<f32> as Add>::add),
     (aligned, <Vec4A::<f32> as Add>::add),
     (aligned_glam, <glam::Vec4 as Add>::add),
@@ -25,7 +23,6 @@ bench!(
 
 bench!(
     asin,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::asin),
     (aligned, Vec4A::<f32>::asin),
     // This function is not in `glam`.
@@ -34,7 +31,6 @@ bench!(
 
 bench!(
     atan,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::atan),
     (aligned, Vec4A::<f32>::atan),
     // This function is not in `glam`.
@@ -43,7 +39,6 @@ bench!(
 
 bench!(
     ceil,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::ceil),
     (aligned, Vec4A::<f32>::ceil),
     (aligned_glam, glam::Vec4::ceil),
@@ -52,7 +47,6 @@ bench!(
 
 bench!(
     clamp_length,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::clamp_length),
     (aligned, Vec4A::<f32>::clamp_length),
     (aligned_glam, glam::Vec4::clamp_length),
@@ -61,7 +55,6 @@ bench!(
 
 bench!(
     cos,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::cos),
     (aligned, Vec4A::<f32>::cos),
     (aligned_glam, glam::Vec4::cos),
@@ -70,7 +63,6 @@ bench!(
 
 bench!(
     div,
-    ARRAY_LEN,
     (unaligned, <Vec4::<f32> as Div>::div),
     (aligned, <Vec4A::<f32> as Div>::div),
     (aligned_glam, <glam::Vec4 as Div>::div),
@@ -79,7 +71,6 @@ bench!(
 
 bench!(
     dot,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::dot),
     (aligned, Vec4A::<f32>::dot),
     (aligned_glam, glam::Vec4::dot),
@@ -88,7 +79,6 @@ bench!(
 
 bench!(
     floor,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::floor),
     (aligned, Vec4A::<f32>::floor),
     (aligned_glam, glam::Vec4::floor),
@@ -97,7 +87,6 @@ bench!(
 
 bench!(
     fract,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::fract),
     (aligned, Vec4A::<f32>::fract),
     (aligned_glam, glam::Vec4::fract),
@@ -106,7 +95,6 @@ bench!(
 
 bench!(
     length,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::length),
     (aligned, Vec4A::<f32>::length),
     (aligned_glam, glam::Vec4::length),
@@ -115,7 +103,6 @@ bench!(
 
 bench!(
     move_towards,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::move_towards),
     (aligned, Vec4A::<f32>::move_towards),
     (aligned_glam, glam::Vec4::move_towards),
@@ -124,7 +111,6 @@ bench!(
 
 bench!(
     mul,
-    ARRAY_LEN,
     (unaligned, <Vec4::<f32> as Mul>::mul),
     (aligned, <Vec4A::<f32> as Mul>::mul),
     (aligned_glam, <glam::Vec4 as Mul>::mul),
@@ -133,7 +119,6 @@ bench!(
 
 bench!(
     neg,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::neg),
     (aligned, Vec4A::<f32>::neg),
     (aligned_glam, glam::Vec4::neg),
@@ -142,7 +127,6 @@ bench!(
 
 bench!(
     normalize,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::normalize),
     (aligned, Vec4A::<f32>::normalize),
     (aligned_glam, glam::Vec4::normalize),
@@ -151,7 +135,6 @@ bench!(
 
 bench!(
     rem,
-    ARRAY_LEN,
     (unaligned, <Vec4::<f32> as Rem>::rem),
     (aligned, <Vec4A::<f32> as Rem>::rem),
     (aligned_glam, <glam::Vec4 as Rem>::rem),
@@ -160,7 +143,6 @@ bench!(
 
 bench!(
     rotate_towards,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::rotate_towards),
     (aligned, Vec4A::<f32>::rotate_towards),
     // This function is not in `glam`.
@@ -169,7 +151,6 @@ bench!(
 
 bench!(
     rotate_towards_normalized,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::rotate_towards_normalized),
     (aligned, Vec4A::<f32>::rotate_towards_normalized),
     (x4_unaligned, Vec4::<f32x4>::rotate_towards_normalized),
@@ -177,7 +158,6 @@ bench!(
 
 bench!(
     round,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::round),
     (aligned, Vec4A::<f32>::round),
     (aligned_glam, glam::Vec4::round),
@@ -186,7 +166,6 @@ bench!(
 
 bench!(
     sin,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::sin),
     (aligned, Vec4A::<f32>::sin),
     (aligned_glam, glam::Vec4::sin),
@@ -195,7 +174,6 @@ bench!(
 
 bench!(
     slerp,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::slerp),
     (aligned, Vec4A::<f32>::slerp),
     // This function is not in `glam`.
@@ -204,7 +182,6 @@ bench!(
 
 bench!(
     slerp_normalized,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::slerp_normalized),
     (aligned, Vec4A::<f32>::slerp_normalized),
     (x4_unaligned, Vec4::<f32x4>::slerp_normalized),
@@ -212,7 +189,6 @@ bench!(
 
 bench!(
     sub,
-    ARRAY_LEN,
     (unaligned, <Vec4::<f32> as Sub>::sub),
     (aligned, <Vec4A::<f32> as Sub>::sub),
     (aligned_glam, <glam::Vec4 as Sub>::sub),
@@ -221,7 +197,6 @@ bench!(
 
 bench!(
     tan,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::tan),
     (aligned, Vec4A::<f32>::tan),
     // This function is not in `glam`.
@@ -230,7 +205,6 @@ bench!(
 
 bench!(
     trunc,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::trunc),
     (aligned, Vec4A::<f32>::trunc),
     (aligned_glam, glam::Vec4::trunc),
@@ -239,7 +213,6 @@ bench!(
 
 bench!(
     with_max_length,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::with_max_length),
     (aligned, Vec4A::<f32>::with_max_length),
     (aligned_glam, glam::Vec4::clamp_length_max),
@@ -248,7 +221,6 @@ bench!(
 
 bench!(
     with_min_length,
-    ARRAY_LEN,
     (unaligned, Vec4::<f32>::with_min_length),
     (aligned, Vec4A::<f32>::with_min_length),
     (aligned_glam, glam::Vec4::clamp_length_min),

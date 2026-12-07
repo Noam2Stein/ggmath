@@ -1,11 +1,10 @@
 use ggmath::{Mask3, Mask3A, Vec3};
 use wide::f32x4;
 
-use crate::{ARRAY_LEN, bench};
+use crate::bench;
 
 bench!(
     all,
-    ARRAY_LEN,
     (unaligned, Mask3::<f32>::all),
     (unaligned_glam, glam::BVec3::all),
     (aligned, Mask3A::<f32>::all),
@@ -15,7 +14,6 @@ bench!(
 
 bench!(
     any,
-    ARRAY_LEN,
     (unaligned, Mask3::<f32>::any),
     (unaligned_glam, glam::BVec3::any),
     (aligned, Mask3A::<f32>::any),
@@ -25,7 +23,6 @@ bench!(
 
 bench!(
     select,
-    ARRAY_LEN,
     (unaligned, Mask3::<f32>::select),
     (unaligned_glam, glam::Vec3::select),
     (aligned, Mask3A::<f32>::select),

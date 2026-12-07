@@ -8,12 +8,13 @@ use std::hint::black_box;
 
 use divan::Bencher;
 
+use crate::ARRAY_LEN;
+
 /// Benchmarks multiple related functions by reading and writing into an array.
 ///
 /// ```ignore
 /// bench!(
 ///     {function-name},
-///     {array-length},
 ///     ({variant-name}, {callable-function}),
 ///     ({variant-name}, {callable-function}),
 ///     ...
@@ -21,10 +22,6 @@ use divan::Bencher;
 /// ```
 ///
 /// `{function-name}` is the name of the function being compared.
-///
-/// `{array-length}` controls the number of input and output values used to call
-/// the functions. The inputs are randomly generated based on function
-/// signatures.
 ///
 /// `{callable-function}` can be either a function path or a closure.
 ///
@@ -40,7 +37,7 @@ use divan::Bencher;
 /// ```
 #[macro_export(local_inner_macros)]
 macro_rules! bench {
-    ($fn_name:ident, $array_len:expr, $(($type_name:ident, $f:expr)),* $(,)?) => {
+    ($fn_name:ident, $(($type_name:ident, $f:expr)),* $(,)?) => {
         mod $fn_name {
             use super::*;
 
@@ -50,7 +47,7 @@ macro_rules! bench {
                     sample_size = $crate::SAMPLE_SIZE,
                 )]
                 fn $type_name(bencher: divan::Bencher) {
-                    $crate::bench::bench_helper(bencher, $f, $array_len);
+                    $crate::bench::bench_helper(bencher, $f);
                 }
             )*
         }
@@ -59,7 +56,7 @@ macro_rules! bench {
 
 #[doc(hidden)]
 #[expect(private_bounds)]
-pub fn bench_helper<F, I, O>(bencher: Bencher, f: F, array_len: usize)
+pub fn bench_helper<F, I, O>(bencher: Bencher, f: F)
 where
     F: VariadicFn<I, O>,
     I: BenchIo,
@@ -69,10 +66,10 @@ where
         assert!(I::LANES == O::LANES);
     }
 
-    let inputs = Box::from_iter(random_iter::<I>().take(array_len / I::LANES));
-    let mut outputs = Box::from_iter(random_iter::<O>().take(array_len / I::LANES));
+    let inputs = Box::from_iter(random_iter::<I>().take(ARRAY_LEN / I::LANES));
+    let mut outputs = Box::from_iter(random_iter::<O>().take(ARRAY_LEN / I::LANES));
 
-    for _ in 0..array_len / I::LANES {
+    for _ in 0..ARRAY_LEN / I::LANES {
         let inputs = black_box(&inputs);
         let outputs = black_box(&mut outputs);
 

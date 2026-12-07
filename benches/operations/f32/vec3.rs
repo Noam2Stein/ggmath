@@ -3,11 +3,10 @@ use std::ops::{Add, Div, Mul, Neg, Rem, Sub};
 use ggmath::{Vec3, Vec3A};
 use wide::f32x4;
 
-use crate::{ARRAY_LEN, bench};
+use crate::bench;
 
 bench!(
     add,
-    ARRAY_LEN,
     (unaligned, <Vec3::<f32> as Add>::add),
     (unaligned_glam, <glam::Vec3 as Add>::add),
     (aligned, <Vec3A::<f32> as Add>::add),
@@ -17,7 +16,6 @@ bench!(
 
 bench!(
     angle_between,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::angle_between),
     (unaligned_glam, glam::Vec3::angle_between),
     (aligned, Vec3A::<f32>::angle_between),
@@ -27,7 +25,6 @@ bench!(
 
 bench!(
     angle_between_normalized,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::angle_between_normalized),
     (aligned, Vec3A::<f32>::angle_between_normalized),
     (x4_unaligned, Vec3::<f32x4>::angle_between_normalized),
@@ -35,7 +32,6 @@ bench!(
 
 bench!(
     any_orthogonal_vector,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::any_orthogonal_vector),
     (unaligned_glam, glam::Vec3::any_orthogonal_vector),
     (aligned, Vec3A::<f32>::any_orthogonal_vector),
@@ -45,7 +41,6 @@ bench!(
 
 bench!(
     any_orthonormal_pair,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::any_orthonormal_pair),
     (unaligned_glam, glam::Vec3::any_orthonormal_pair),
     (aligned, Vec3A::<f32>::any_orthonormal_pair),
@@ -55,7 +50,6 @@ bench!(
 
 bench!(
     any_orthonormal_vector,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::any_orthonormal_vector),
     (unaligned_glam, glam::Vec3::any_orthonormal_vector),
     (aligned, Vec3A::<f32>::any_orthonormal_vector),
@@ -65,7 +59,6 @@ bench!(
 
 bench!(
     ceil,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::ceil),
     (unaligned_glam, glam::Vec3::ceil),
     (aligned, Vec3A::<f32>::ceil),
@@ -75,7 +68,6 @@ bench!(
 
 bench!(
     clamp_length,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::clamp_length),
     (unaligned_glam, glam::Vec3::clamp_length),
     (aligned, Vec3A::<f32>::clamp_length),
@@ -85,7 +77,6 @@ bench!(
 
 bench!(
     cross,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::cross),
     (unaligned_glam, glam::Vec3::cross),
     (aligned, Vec3A::<f32>::cross),
@@ -95,7 +86,6 @@ bench!(
 
 bench!(
     div,
-    ARRAY_LEN,
     (unaligned, <Vec3::<f32> as Div>::div),
     (unaligned_glam, <glam::Vec3 as Div>::div),
     (aligned, <Vec3A::<f32> as Div>::div),
@@ -105,7 +95,6 @@ bench!(
 
 bench!(
     dot,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::dot),
     (unaligned_glam, glam::Vec3::dot),
     (aligned, Vec3A::<f32>::dot),
@@ -115,7 +104,6 @@ bench!(
 
 bench!(
     floor,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::floor),
     (unaligned_glam, glam::Vec3::floor),
     (aligned, Vec3A::<f32>::floor),
@@ -125,7 +113,6 @@ bench!(
 
 bench!(
     fract,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::fract),
     (unaligned_glam, glam::Vec3::fract),
     (aligned, Vec3A::<f32>::fract),
@@ -135,7 +122,6 @@ bench!(
 
 bench!(
     length,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::length),
     (unaligned_glam, glam::Vec3::length),
     (aligned, Vec3A::<f32>::length),
@@ -145,7 +131,6 @@ bench!(
 
 bench!(
     move_towards,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::move_towards),
     (unaligned_glam, glam::Vec3::move_towards),
     (aligned, Vec3A::<f32>::move_towards),
@@ -155,7 +140,6 @@ bench!(
 
 bench!(
     mul,
-    ARRAY_LEN,
     (unaligned, <Vec3::<f32> as Mul>::mul),
     (unaligned_glam, <glam::Vec3 as Mul>::mul),
     (aligned, <Vec3A::<f32> as Mul>::mul),
@@ -165,7 +149,6 @@ bench!(
 
 bench!(
     neg,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::neg),
     (unaligned_glam, glam::Vec3::neg),
     (aligned, Vec3A::<f32>::neg),
@@ -175,7 +158,6 @@ bench!(
 
 bench!(
     normalize,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::normalize),
     (unaligned_glam, glam::Vec3::normalize),
     (aligned, Vec3A::<f32>::normalize),
@@ -185,7 +167,6 @@ bench!(
 
 bench!(
     project_onto,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::project_onto),
     (unaligned_glam, glam::Vec3::project_onto),
     (aligned, Vec3A::<f32>::project_onto),
@@ -195,7 +176,6 @@ bench!(
 
 bench!(
     reflect,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::reflect_off_normalized),
     (unaligned_glam, glam::Vec3::reflect),
     (aligned, Vec3A::<f32>::reflect_off_normalized),
@@ -205,7 +185,6 @@ bench!(
 
 bench!(
     refract,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::refract),
     (unaligned_glam, glam::Vec3::refract),
     (aligned, Vec3A::<f32>::refract),
@@ -215,7 +194,6 @@ bench!(
 
 bench!(
     reject_from,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::reject_from),
     (unaligned_glam, glam::Vec3::reject_from),
     (aligned, Vec3A::<f32>::reject_from),
@@ -225,7 +203,6 @@ bench!(
 
 bench!(
     rem,
-    ARRAY_LEN,
     (unaligned, <Vec3::<f32> as Rem>::rem),
     (unaligned_glam, <glam::Vec3 as Rem>::rem),
     (aligned, <Vec3A::<f32> as Rem>::rem),
@@ -235,7 +212,6 @@ bench!(
 
 bench!(
     rotate_towards,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::rotate_towards),
     (unaligned_glam, glam::Vec3::rotate_towards),
     (aligned, Vec3A::<f32>::rotate_towards),
@@ -245,7 +221,6 @@ bench!(
 
 bench!(
     rotate_towards_normalized,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::rotate_towards_normalized),
     (aligned, Vec3A::<f32>::rotate_towards_normalized),
     (x4_unaligned, Vec3::<f32x4>::rotate_towards_normalized),
@@ -253,7 +228,6 @@ bench!(
 
 bench!(
     round,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::round),
     (unaligned_glam, glam::Vec3::round),
     (aligned, Vec3A::<f32>::round),
@@ -263,7 +237,6 @@ bench!(
 
 bench!(
     slerp,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::slerp),
     (unaligned_glam, glam::Vec3::slerp),
     (aligned, Vec3A::<f32>::slerp),
@@ -273,7 +246,6 @@ bench!(
 
 bench!(
     slerp_normalized,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::slerp_normalized),
     (aligned, Vec3A::<f32>::slerp_normalized),
     (x4_unaligned, Vec3::<f32x4>::slerp_normalized),
@@ -281,7 +253,6 @@ bench!(
 
 bench!(
     sub,
-    ARRAY_LEN,
     (unaligned, <Vec3::<f32> as Sub>::sub),
     (unaligned_glam, <glam::Vec3 as Sub>::sub),
     (aligned, <Vec3A::<f32> as Sub>::sub),
@@ -291,7 +262,6 @@ bench!(
 
 bench!(
     trunc,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::trunc),
     (unaligned_glam, glam::Vec3::trunc),
     (aligned, Vec3A::<f32>::trunc),
@@ -301,7 +271,6 @@ bench!(
 
 bench!(
     with_max_length,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::with_max_length),
     (unaligned_glam, glam::Vec3::clamp_length_max),
     (aligned, Vec3A::<f32>::with_max_length),
@@ -311,7 +280,6 @@ bench!(
 
 bench!(
     with_min_length,
-    ARRAY_LEN,
     (unaligned, Vec3::<f32>::with_min_length),
     (unaligned_glam, glam::Vec3::clamp_length_min),
     (aligned, Vec3A::<f32>::with_min_length),

@@ -3,11 +3,10 @@ use std::ops::Mul;
 use ggmath::{Mat3, Mat3A, Vec3, Vec3A};
 use wide::f32x4;
 
-use crate::{ARRAY_LEN, BATCH_LEN, bench};
+use crate::{BATCH_LEN, bench};
 
 bench!(
     determinant,
-    ARRAY_LEN,
     (unaligned, |m: Mat3<f32>| m.determinant()),
     (unaligned_glam, |m: glam::Mat3| m.determinant()),
     (aligned, |m: Mat3A<f32>| m.determinant()),
@@ -17,7 +16,6 @@ bench!(
 
 bench!(
     inverse,
-    ARRAY_LEN,
     (unaligned, |m: Mat3<f32>| m.inverse()),
     (unaligned_glam, |m: glam::Mat3| m.inverse()),
     (aligned, |m: Mat3A<f32>| m.inverse()),
@@ -27,7 +25,6 @@ bench!(
 
 bench!(
     mul,
-    ARRAY_LEN,
     (unaligned, <Mat3<f32> as Mul>::mul),
     (unaligned_glam, <glam::Mat3 as Mul>::mul),
     (aligned, <Mat3A<f32> as Mul>::mul),
@@ -37,7 +34,6 @@ bench!(
 
 bench!(
     vector_mul,
-    ARRAY_LEN,
     (unaligned, <Vec3<f32> as Mul<Mat3<f32>>>::mul),
     (unaligned_glam, <glam::Mat3 as Mul<glam::Vec3>>::mul),
     (aligned, <Vec3A<f32> as Mul<Mat3A<f32>>>::mul),
@@ -47,7 +43,6 @@ bench!(
 
 bench!(
     vector_mul_batched,
-    ARRAY_LEN / BATCH_LEN,
     (
         unaligned,
         |vectors: [Vec3<f32>; BATCH_LEN], m: Mat3<f32>| vectors.map(|v| v * m)
