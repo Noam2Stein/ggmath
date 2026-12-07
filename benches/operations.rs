@@ -141,112 +141,132 @@ bench!(glam_proj3u_f64_vector_mul, |(a, b): &mut (
 bench_for_types!(
     point_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a *= *b },
+    work_factor = BATCH_LEN,
     {ggmath}::{matrix, rot2, rotor}::{float},
 );
 bench_for_types!(
     point_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = b.transform_point(*a) },
+    work_factor = BATCH_LEN,
     {ggmath}::{affine, projective}::{float},
 );
 bench_for_types!(
     point_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = *b * *a },
+    work_factor = BATCH_LEN,
     {glam}::{matrix, rotor}::{float},
 );
 bench_for_types!(
     point_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = a.rotate(*b) },
+    work_factor = BATCH_LEN,
     {glam}::{rot2}::{float},
 );
 bench_for_types!(
     point_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = b.transform_point2(*a) },
+    work_factor = BATCH_LEN,
     {glam}::{affine2, proj2}::{float},
 );
-bench!(glam_affine3a_f32_point_mul_batched, |(a, b): &mut (
-    [glam::Vec3A; BATCH_LEN],
-    glam::Affine3A
-)| for a in a {
-    *a = b.transform_point3a(*a)
-});
-bench!(glam_affine3u_f32_point_mul_batched, |(a, b): &mut (
-    [glam::Vec3; BATCH_LEN],
-    glam::Affine3
-)| for a in a {
-    *a = b.transform_point3(*a)
-});
-bench!(glam_affine3u_f64_point_mul_batched, |(a, b): &mut (
-    [glam::DVec3; BATCH_LEN],
-    glam::DAffine3
-)| for a in a {
-    *a = b.transform_point3(*a)
-});
-bench!(glam_proj3a_f32_point_mul_batched, |(a, b): &mut (
-    [glam::Vec3A; BATCH_LEN],
-    glam::Mat4
-)| for a in a {
-    *a = b.transform_point3a(*a)
-});
-bench!(glam_proj3u_f64_point_mul_batched, |(a, b): &mut (
-    [glam::DVec3; BATCH_LEN],
-    glam::DMat4
-)| for a in a {
-    *a = b.transform_point3(*a)
-});
+bench!(
+    glam_affine3a_f32_point_mul_batched,
+    |(a, b): &mut ([glam::Vec3A; BATCH_LEN], glam::Affine3A)| for a in a {
+        *a = b.transform_point3a(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_affine3u_f32_point_mul_batched,
+    |(a, b): &mut ([glam::Vec3; BATCH_LEN], glam::Affine3)| for a in a {
+        *a = b.transform_point3(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_affine3u_f64_point_mul_batched,
+    |(a, b): &mut ([glam::DVec3; BATCH_LEN], glam::DAffine3)| for a in a {
+        *a = b.transform_point3(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_proj3a_f32_point_mul_batched,
+    |(a, b): &mut ([glam::Vec3A; BATCH_LEN], glam::Mat4)| for a in a {
+        *a = b.transform_point3a(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_proj3u_f64_point_mul_batched,
+    |(a, b): &mut ([glam::DVec3; BATCH_LEN], glam::DMat4)| for a in a {
+        *a = b.transform_point3(*a)
+    },
+    work_factor = BATCH_LEN,
+);
 
 // vector mul transformation batched
 bench_for_types!(
     vector_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a *= *b },
+    work_factor = BATCH_LEN,
     {ggmath}::{matrix, rot2, rotor}::{float},
 );
 bench_for_types!(
     vector_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = b.transform_vector(*a) },
+    work_factor = BATCH_LEN,
     {ggmath}::{affine, projective}::{float},
 );
 bench_for_types!(
     vector_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = *b * *a },
+    work_factor = BATCH_LEN,
     {glam}::{matrix, rotor}::{float},
 );
 bench_for_types!(
     vector_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = a.rotate(*b) },
+    work_factor = BATCH_LEN,
     {glam}::{rot2}::{float},
 );
 bench_for_types!(
     vector_mul_batched,
     |(a, b): &mut ([Vector; BATCH_LEN], Object)| for a in a { *a = b.transform_vector2(*a) },
+    work_factor = BATCH_LEN,
     {glam}::{affine2, proj2}::{float},
 );
-bench!(glam_affine3a_f32_vector_mul_batched, |(a, b): &mut (
-    [glam::Vec3A; BATCH_LEN],
-    glam::Affine3A
-)| for a in a {
-    *a = b.transform_vector3a(*a)
-});
-bench!(glam_affine3u_f32_vector_mul_batched, |(a, b): &mut (
-    [glam::Vec3; BATCH_LEN],
-    glam::Affine3
-)| for a in a {
-    *a = b.transform_vector3(*a)
-});
-bench!(glam_affine3u_f64_vector_mul_batched, |(a, b): &mut (
-    [glam::DVec3; BATCH_LEN],
-    glam::DAffine3
-)| for a in a {
-    *a = b.transform_vector3(*a)
-});
-bench!(glam_proj3a_f32_vector_mul_batched, |(a, b): &mut (
-    [glam::Vec3A; BATCH_LEN],
-    glam::Mat4
-)| for a in a {
-    *a = b.transform_vector3a(*a)
-});
-bench!(glam_proj3u_f64_vector_mul_batched, |(a, b): &mut (
-    [glam::DVec3; BATCH_LEN],
-    glam::DMat4
-)| for a in a {
-    *a = b.transform_vector3(*a)
-});
+bench!(
+    glam_affine3a_f32_vector_mul_batched,
+    |(a, b): &mut ([glam::Vec3A; BATCH_LEN], glam::Affine3A)| for a in a {
+        *a = b.transform_vector3a(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_affine3u_f32_vector_mul_batched,
+    |(a, b): &mut ([glam::Vec3; BATCH_LEN], glam::Affine3)| for a in a {
+        *a = b.transform_vector3(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_affine3u_f64_vector_mul_batched,
+    |(a, b): &mut ([glam::DVec3; BATCH_LEN], glam::DAffine3)| for a in a {
+        *a = b.transform_vector3(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_proj3a_f32_vector_mul_batched,
+    |(a, b): &mut ([glam::Vec3A; BATCH_LEN], glam::Mat4)| for a in a {
+        *a = b.transform_vector3a(*a)
+    },
+    work_factor = BATCH_LEN,
+);
+bench!(
+    glam_proj3u_f64_vector_mul_batched,
+    |(a, b): &mut ([glam::DVec3; BATCH_LEN], glam::DMat4)| for a in a {
+        *a = b.transform_vector3(*a)
+    },
+    work_factor = BATCH_LEN,
+);

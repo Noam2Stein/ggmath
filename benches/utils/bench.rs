@@ -9,18 +9,16 @@ use std::hint::black_box;
 
 use divan::Bencher;
 
-use crate::ARRAY_LEN;
-
 /// Benchmarks a function by reading and writing into an array.
 ///
 /// ```ignore
 /// bench!({benchmark-name}, {function-path-or-closure-expression});
 /// ```
 macro_rules! bench {
-    ($name:ident, $f:expr $(,)?) => {
+    ($name:ident, $f:expr $(, work_factor = $work_factor:expr)? $(,)?) => {
         #[divan::bench(sample_count = $crate::SAMPLE_COUNT, sample_size = $crate::SAMPLE_SIZE)]
         fn $name(bencher: divan::Bencher) {
-            $crate::utils::bench_helper(bencher, $f);
+            $crate::utils::bench_helper(bencher, $f, 1 $(* $work_factor)?);
         }
     };
 
@@ -35,7 +33,7 @@ macro_rules! bench {
                     sample_size = $crate::SAMPLE_SIZE,
                 )]
                 fn $type_name(bencher: divan::Bencher) {
-                    $crate::utils::bench_helper(bencher, $f);
+                    $crate::utils::bench_helper(bencher, $f, 1);
                 }
             )*
         }
@@ -43,15 +41,17 @@ macro_rules! bench {
 }
 pub(crate) use bench;
 
+use crate::ARRAY_LEN;
+
 #[doc(hidden)]
 #[expect(private_bounds)]
-pub fn bench_helper<Storage>(bencher: Bencher, f: impl Fn(&mut Storage))
+pub fn bench_helper<Storage>(bencher: Bencher, f: impl Fn(&mut Storage), work_factor: usize)
 where
     Storage: BenchStorage,
 {
     let lanes = Storage::LANES.unwrap_or(1);
     let mut storage = black_box(Box::from_iter(
-        random_iter::<Storage>().take(ARRAY_LEN / lanes),
+        random_iter::<Storage>().take(ARRAY_LEN / work_factor / lanes),
     ));
 
     for storage in &mut storage {

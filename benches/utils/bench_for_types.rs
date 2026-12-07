@@ -2,17 +2,28 @@ macro_rules! bench_for_types {
     // This is the only public arm. All other arms are internal helpers.
     (
         $name:ident,
-        $f:expr,
+        $f:expr
+        $(, work_factor = $work_factor:expr)?
+        $(, {$($library:ident),*}::{$($object:tt),*}::{$($element:tt),*})*
+        $(,)?
+    ) => {
+        $crate::utils::bench_for_types!(
+            args = ($name, $f $(, work_factor = $work_factor)?),
+            $({$($library),*}::{$($object),*}::{$($element),*},)*
+        );
+    };
+
+    (
+        args = $args:tt,
         $({$($library:ident),*}::{$($object:tt),*}::{$($element:tt),*},)*
     ) => {
         $($crate::utils::bench_for_types!(
             libraries = [$($library),*],
             objects = [$($object),*],
             elements = [$($element),*],
-            args = ($name, $f)
+            args = $args
         );)*
     };
-
     (
         libraries = [$($library:tt),*],
         objects = $objects:tt,
@@ -511,7 +522,7 @@ macro_rules! bench_for_types {
         name_prefix = $name_prefix:ident,
         Object = $Object:ty,
         Vector = $Vector:ty,
-        args = ($name:ident, $f:expr)
+        args = ($name:ident, $f:expr $(, $($args:tt)*)?)
     ) => {
         pastey::paste! {
             $crate::utils::bench!(
@@ -524,6 +535,7 @@ macro_rules! bench_for_types {
 
                     $f
                 }
+                $(, $($args)*)?
             );
         }
     };
