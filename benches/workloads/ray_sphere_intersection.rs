@@ -5,7 +5,7 @@ use std::hint::black_box;
 use ggmath::{Vec3, Vec3A};
 use wide::{f32x4, f32x8};
 
-use crate::bench;
+use crate::utils::bench;
 
 macro_rules! function {
     ($Vec3:ty) => {

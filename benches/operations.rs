@@ -2,23 +2,23 @@
 //!
 //! This is helpful for improving the performance of individual functions.
 
-use crate::generate_benches;
+use crate::utils::operation_benches;
 
-generate_benches!(
+operation_benches!(
     inverse,
     libraries = ["ggmath"],
     objects = ["matrix", "affine", "projective", "rot2", "rotor"],
     element_types = ["float"],
     |t: Object| t.inverse(),
 );
-generate_benches!(
+operation_benches!(
     inverse,
     libraries = ["glam"],
     objects = ["matrix", "affine", "projective", "rotor"],
     element_types = ["float"],
     |t: Object| t.inverse(),
 );
-generate_benches!(
+operation_benches!(
     inverse,
     libraries = ["glam"],
     objects = ["rot2"],
@@ -26,7 +26,7 @@ generate_benches!(
     |t: Object| Object::new(t.x, -t.y),
 );
 
-generate_benches!(
+operation_benches!(
     transpose,
     libraries = ["ggmath", "glam"],
     objects = ["matrix"],
@@ -34,21 +34,21 @@ generate_benches!(
     |t: Object| t.transpose(),
 );
 
-generate_benches!(
+operation_benches!(
     mul,
     libraries = ["ggmath"],
     objects = ["matrix", "affine", "projective", "rot2", "rotor"],
     element_types = ["float"],
     |a: Object, b: Object| a * b,
 );
-generate_benches!(
+operation_benches!(
     mul,
     libraries = ["glam"],
     objects = ["matrix", "affine", "projective", "rotor"],
     element_types = ["float"],
     |a: Object, b: Object| b * a,
 );
-generate_benches!(
+operation_benches!(
     mul,
     libraries = ["glam"],
     objects = ["rot2"],
