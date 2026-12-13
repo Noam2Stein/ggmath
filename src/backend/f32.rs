@@ -744,6 +744,15 @@ impl FloatVectorBackend<3, Aligned> for f32 {
                 let vector = float32x4_t::from(vector.0);
                 vmaxvq_f32(vsetq_lane_f32::<3>(f32::NEG_INFINITY, vector))
             }
+            all(target_arch = "wasm32", target_feature = "relaxed-simd") => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = i32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = i32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_relaxed_max(f32x4_relaxed_max(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
+            }
             target_arch = "wasm32" => {
                 let vector = v128::from(vector.0);
                 let e0 = vector;
@@ -776,6 +785,15 @@ impl FloatVectorBackend<3, Aligned> for f32 {
             target_arch = "aarch64" => {
                 let vector = float32x4_t::from(vector.0);
                 vminvq_f32(vsetq_lane_f32::<3>(f32::INFINITY, vector))
+            }
+            all(target_arch = "wasm32", target_feature = "relaxed-simd") => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = i32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = i32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_relaxed_min(f32x4_relaxed_min(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
             }
             target_arch = "wasm32" => {
                 let vector = v128::from(vector.0);
