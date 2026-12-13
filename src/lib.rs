@@ -99,11 +99,11 @@ are named with an `A` suffix (e.g., [`Vec3A<T>`] for [`Vec3<T>`]), which stands
 for "aligned". The use of SIMD typically enables better performance than using
 scalar operations.
 
-For `T = f32`, appropriate types use 128-bit SIMD storage and operations. This
-means they have an increased alignment of 16 bytes. These types are [`Vec3A`],
-[`Vec4A`], [`Mat2A`], [`Mat3A`], [`Mat4A`], [`Affine2A`], [`Affine3A`],
-[`Proj2A`], [`Proj3A`], [`Rotor3A`], [`Mask3A`] and [`Mask4A`] (everything but
-[`Vec2A`], [`Rot2A`] and [`Mask2A`]).
+For `T = f32, i32, u32`, appropriate types use 128-bit SIMD storage and
+operations. This means they have an increased alignment of 16 bytes. These types
+are [`Vec3A`], [`Vec4A`], [`Mat2A`], [`Mat3A`], [`Mat4A`], [`Affine2A`],
+[`Affine3A`], [`Proj2A`], [`Proj3A`], [`Rotor3A`], [`Mask3A`] and [`Mask4A`]
+(everything but [`Vec2A`], [`Rot2A`] and [`Mask2A`]).
 
 For unsupported element types, and on unsupported target configurations, SIMD
 types fall back to unaligned storage without padding. See the documentation on
