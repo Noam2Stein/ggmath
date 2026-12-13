@@ -36,10 +36,10 @@ where
     /// assert_eq!(
     ///     Rotor3::<i32x4>::from_lanes(&lanes),
     ///     Rotor3::from_elements(
-    ///         i32x4::new([1, 11, 21, 31]),
-    ///         i32x4::new([2, 12, 22, 32]),
-    ///         i32x4::new([3, 13, 23, 33]),
-    ///         i32x4::new([4, 14, 24, 34]),
+    ///         i32x4::from_array([1, 11, 21, 31]),
+    ///         i32x4::from_array([2, 12, 22, 32]),
+    ///         i32x4::from_array([3, 13, 23, 33]),
+    ///         i32x4::from_array([4, 14, 24, 34]),
     ///     ),
     /// );
     /// ```
@@ -59,10 +59,10 @@ where
     /// # use wide::i32x4;
     /// #
     /// let soa = Rotor3::from_elements(
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
     /// );
     /// assert_eq!(
     ///     soa.to_lanes(),
@@ -98,10 +98,10 @@ where
     /// assert_eq!(
     ///     Rotor3::<i32x4>::from_lane_fn(|lane_index| lanes[lane_index]),
     ///     Rotor3::from_elements(
-    ///         i32x4::new([1, 11, 21, 31]),
-    ///         i32x4::new([2, 12, 22, 32]),
-    ///         i32x4::new([3, 13, 23, 33]),
-    ///         i32x4::new([4, 14, 24, 34]),
+    ///         i32x4::from_array([1, 11, 21, 31]),
+    ///         i32x4::from_array([2, 12, 22, 32]),
+    ///         i32x4::from_array([3, 13, 23, 33]),
+    ///         i32x4::from_array([4, 14, 24, 34]),
     ///     ),
     /// );
     /// ```
@@ -129,10 +129,10 @@ where
     /// # use wide::i32x4;
     /// #
     /// let soa = Rotor3::from_elements(
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
     /// );
     /// assert_eq!(
     ///     soa.lane(1),
@@ -161,19 +161,19 @@ where
     /// # use wide::i32x4;
     /// #
     /// let mut soa = Rotor3::from_elements(
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
     /// );
     /// soa.set_lane(1, Rotor3::IDENTITY);
     /// assert_eq!(
     ///     soa,
     ///     Rotor3::from_elements(
-    ///         i32x4::new([1, 0, 21, 31]),
-    ///         i32x4::new([2, 0, 22, 32]),
-    ///         i32x4::new([3, 0, 23, 33]),
-    ///         i32x4::new([4, 1, 24, 34]),
+    ///         i32x4::from_array([1, 0, 21, 31]),
+    ///         i32x4::from_array([2, 0, 22, 32]),
+    ///         i32x4::from_array([3, 0, 23, 33]),
+    ///         i32x4::from_array([4, 1, 24, 34]),
     ///     ),
     /// );
     /// ```
@@ -277,10 +277,10 @@ mod tests {
                 Rotor3::from_elements(30, 31, 32, 33),
             ]),
             Rotor3::from_elements(
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
             ),
         );
     }
@@ -295,10 +295,10 @@ mod tests {
                 Rotor3::from_elements(30, 31, 32, 33),
             ][i]),
             Rotor3::from_elements(
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
             ),
         );
     }
@@ -307,10 +307,10 @@ mod tests {
     fn test_to_lanes() {
         assert_eq!(
             Rotor3::from_elements(
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
             )
             .to_lanes(),
             [
@@ -325,10 +325,10 @@ mod tests {
     #[test]
     fn test_lane() {
         let rotor = Rotor3::from_elements(
-            i32x4::new([0, 10, 20, 30]),
-            i32x4::new([1, 11, 21, 31]),
-            i32x4::new([2, 12, 22, 32]),
-            i32x4::new([3, 13, 23, 33]),
+            i32x4::from_array([0, 10, 20, 30]),
+            i32x4::from_array([1, 11, 21, 31]),
+            i32x4::from_array([2, 12, 22, 32]),
+            i32x4::from_array([3, 13, 23, 33]),
         );
 
         assert_eq!(rotor.lane(0), Rotor3::from_elements(0, 1, 2, 3));
@@ -341,50 +341,50 @@ mod tests {
     #[test]
     fn test_set_lane() {
         let mut rotor = Rotor3::from_elements(
-            i32x4::new([0, 10, 20, 30]),
-            i32x4::new([1, 11, 21, 31]),
-            i32x4::new([2, 12, 22, 32]),
-            i32x4::new([3, 13, 23, 33]),
+            i32x4::from_array([0, 10, 20, 30]),
+            i32x4::from_array([1, 11, 21, 31]),
+            i32x4::from_array([2, 12, 22, 32]),
+            i32x4::from_array([3, 13, 23, 33]),
         );
 
         rotor.set_lane(0, Rotor3::from_elements(-1, -2, -3, -4));
         assert_eq!(
             rotor,
             Rotor3::from_elements(
-                i32x4::new([-1, 10, 20, 30]),
-                i32x4::new([-2, 11, 21, 31]),
-                i32x4::new([-3, 12, 22, 32]),
-                i32x4::new([-4, 13, 23, 33]),
+                i32x4::from_array([-1, 10, 20, 30]),
+                i32x4::from_array([-2, 11, 21, 31]),
+                i32x4::from_array([-3, 12, 22, 32]),
+                i32x4::from_array([-4, 13, 23, 33]),
             )
         );
         rotor.set_lane(1, Rotor3::from_elements(-10, -11, -12, -13));
         assert_eq!(
             rotor,
             Rotor3::from_elements(
-                i32x4::new([-1, -10, 20, 30]),
-                i32x4::new([-2, -11, 21, 31]),
-                i32x4::new([-3, -12, 22, 32]),
-                i32x4::new([-4, -13, 23, 33]),
+                i32x4::from_array([-1, -10, 20, 30]),
+                i32x4::from_array([-2, -11, 21, 31]),
+                i32x4::from_array([-3, -12, 22, 32]),
+                i32x4::from_array([-4, -13, 23, 33]),
             )
         );
         rotor.set_lane(2, Rotor3::from_elements(-20, -21, -22, -23));
         assert_eq!(
             rotor,
             Rotor3::from_elements(
-                i32x4::new([-1, -10, -20, 30]),
-                i32x4::new([-2, -11, -21, 31]),
-                i32x4::new([-3, -12, -22, 32]),
-                i32x4::new([-4, -13, -23, 33]),
+                i32x4::from_array([-1, -10, -20, 30]),
+                i32x4::from_array([-2, -11, -21, 31]),
+                i32x4::from_array([-3, -12, -22, 32]),
+                i32x4::from_array([-4, -13, -23, 33]),
             )
         );
         rotor.set_lane(3, Rotor3::from_elements(-30, -31, -32, -33));
         assert_eq!(
             rotor,
             Rotor3::from_elements(
-                i32x4::new([-1, -10, -20, -30]),
-                i32x4::new([-2, -11, -21, -31]),
-                i32x4::new([-3, -12, -22, -32]),
-                i32x4::new([-4, -13, -23, -33]),
+                i32x4::from_array([-1, -10, -20, -30]),
+                i32x4::from_array([-2, -11, -21, -31]),
+                i32x4::from_array([-3, -12, -22, -32]),
+                i32x4::from_array([-4, -13, -23, -33]),
             )
         );
         assert_panic!(rotor.clone().set_lane(4, Rotor3::IDENTITY));
@@ -397,7 +397,7 @@ mod tests {
 
             assert_test_eq!(
                 a.simd_eq(&b),
-                i32x4::new(std::array::from_fn(
+                i32x4::from_array(std::array::from_fn(
                     |lane| if a.lane(lane) == b.lane(lane) { !0 } else { 0 }
                 ))
             );
@@ -411,7 +411,7 @@ mod tests {
 
             assert_test_eq!(
                 a.simd_ne(&b),
-                i32x4::new(std::array::from_fn(
+                i32x4::from_array(std::array::from_fn(
                     |lane| if a.lane(lane) != b.lane(lane) { !0 } else { 0 }
                 ))
             );

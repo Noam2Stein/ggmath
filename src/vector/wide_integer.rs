@@ -471,7 +471,7 @@ mod tests {
             for vector in random_iter::<Vector<N, i32x4, Unaligned>>().take(100) {
                 assert_eq!(
                     vector.max_element(),
-                    i32x4::new(std::array::from_fn(|lane| vector.lane(lane).max_element()))
+                    i32x4::from_array(std::array::from_fn(|lane| vector.lane(lane).max_element()))
                 );
             }
         });
@@ -483,7 +483,7 @@ mod tests {
             for vector in random_iter::<Vector<N, i32x4, Unaligned>>().take(100) {
                 assert_eq!(
                     vector.min_element(),
-                    i32x4::new(std::array::from_fn(|lane| vector.lane(lane).min_element()))
+                    i32x4::from_array(std::array::from_fn(|lane| vector.lane(lane).min_element()))
                 );
             }
         });

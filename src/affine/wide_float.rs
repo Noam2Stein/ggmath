@@ -915,7 +915,7 @@ mod tests {
                     affine.to_scale_angle(),
                     (
                         Vector::from_lane_fn(|lane| affine.lane(lane).to_scale_angle().0),
-                        Wide::new(core::array::from_fn(|lane| affine
+                        Wide::from_array(core::array::from_fn(|lane| affine
                             .lane(lane)
                             .to_scale_angle()
                             .1)),
@@ -943,7 +943,7 @@ mod tests {
                             .lane(lane)
                             .to_scale_angle_translation()
                             .0),
-                        Wide::new(core::array::from_fn(|lane| affine
+                        Wide::from_array(core::array::from_fn(|lane| affine
                             .lane(lane)
                             .to_scale_angle_translation()
                             .1)),
@@ -1140,15 +1140,15 @@ mod tests {
                     assert_test_eq_or_panic!(
                         affine.to_euler(order),
                         (
-                            Wide::new(std::array::from_fn(|lane| affine
+                            Wide::from_array(std::array::from_fn(|lane| affine
                                 .lane(lane)
                                 .to_euler(order)
                                 .0)),
-                            Wide::new(std::array::from_fn(|lane| affine
+                            Wide::from_array(std::array::from_fn(|lane| affine
                                 .lane(lane)
                                 .to_euler(order)
                                 .1)),
-                            Wide::new(std::array::from_fn(|lane| affine
+                            Wide::from_array(std::array::from_fn(|lane| affine
                                 .lane(lane)
                                 .to_euler(order)
                                 .2))

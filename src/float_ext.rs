@@ -116,7 +116,7 @@ mod wide {
             for [value, other, t] in random_iter::<[f32x4; 3]>() {
                 assert_test_eq!(
                     value.lerp(other, t),
-                    f32x4::new(core::array::from_fn(
+                    f32x4::from_array(core::array::from_fn(
                         |i| value.to_array()[i].lerp(other.to_array()[i], t.to_array()[i])
                     ))
                 );
@@ -128,7 +128,7 @@ mod wide {
             for [value, target, max_delta] in random_iter::<[f32x4; 3]>() {
                 assert_test_eq!(
                     value.move_towards(target, max_delta),
-                    f32x4::new(core::array::from_fn(|i| value.to_array()[i]
+                    f32x4::from_array(core::array::from_fn(|i| value.to_array()[i]
                         .move_towards(target.to_array()[i], max_delta.to_array()[i])))
                 );
             }

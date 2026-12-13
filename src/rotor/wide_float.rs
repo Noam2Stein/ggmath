@@ -1194,7 +1194,7 @@ mod tests {
                     rotor.to_axis_angle(),
                     (
                         Vec3::from_lane_fn(|lane| rotor.lane(lane).to_axis_angle().0),
-                        Wide::new(std::array::from_fn(|lane| rotor
+                        Wide::from_array(std::array::from_fn(|lane| rotor
                             .lane(lane)
                             .to_axis_angle()
                             .1))
@@ -1226,15 +1226,15 @@ mod tests {
                     assert_test_eq_or_panic!(
                         rotor.to_euler(order),
                         (
-                            Wide::new(std::array::from_fn(|lane| rotor
+                            Wide::from_array(std::array::from_fn(|lane| rotor
                                 .lane(lane)
                                 .to_euler(order)
                                 .0)),
-                            Wide::new(std::array::from_fn(|lane| rotor
+                            Wide::from_array(std::array::from_fn(|lane| rotor
                                 .lane(lane)
                                 .to_euler(order)
                                 .1)),
-                            Wide::new(std::array::from_fn(|lane| rotor
+                            Wide::from_array(std::array::from_fn(|lane| rotor
                                 .lane(lane)
                                 .to_euler(order)
                                 .2))

@@ -41,15 +41,15 @@ where
     /// assert_eq!(
     ///     Proj2::<i32x4>::from_lanes(&lanes),
     ///     Proj2::from_row_array(&[
-    ///         i32x4::new([1, 11, 21, 31]),
-    ///         i32x4::new([2, 12, 22, 32]),
-    ///         i32x4::new([3, 13, 23, 33]),
-    ///         i32x4::new([4, 14, 24, 34]),
-    ///         i32x4::new([5, 15, 25, 35]),
-    ///         i32x4::new([6, 16, 26, 36]),
-    ///         i32x4::new([7, 17, 27, 37]),
-    ///         i32x4::new([8, 18, 28, 38]),
-    ///         i32x4::new([9, 19, 29, 39]),
+    ///         i32x4::from_array([1, 11, 21, 31]),
+    ///         i32x4::from_array([2, 12, 22, 32]),
+    ///         i32x4::from_array([3, 13, 23, 33]),
+    ///         i32x4::from_array([4, 14, 24, 34]),
+    ///         i32x4::from_array([5, 15, 25, 35]),
+    ///         i32x4::from_array([6, 16, 26, 36]),
+    ///         i32x4::from_array([7, 17, 27, 37]),
+    ///         i32x4::from_array([8, 18, 28, 38]),
+    ///         i32x4::from_array([9, 19, 29, 39]),
     ///     ]),
     /// );
     /// ```
@@ -70,15 +70,15 @@ where
     /// # use wide::i32x4;
     /// #
     /// let soa = Proj2::from_row_array(&[
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
-    ///     i32x4::new([5, 15, 25, 35]),
-    ///     i32x4::new([6, 16, 26, 36]),
-    ///     i32x4::new([7, 17, 27, 37]),
-    ///     i32x4::new([8, 18, 28, 38]),
-    ///     i32x4::new([9, 19, 29, 39]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
+    ///     i32x4::from_array([5, 15, 25, 35]),
+    ///     i32x4::from_array([6, 16, 26, 36]),
+    ///     i32x4::from_array([7, 17, 27, 37]),
+    ///     i32x4::from_array([8, 18, 28, 38]),
+    ///     i32x4::from_array([9, 19, 29, 39]),
     /// ]);
     /// assert_eq!(
     ///     soa.to_lanes(),
@@ -114,15 +114,15 @@ where
     /// assert_eq!(
     ///     Proj2::<i32x4>::from_lane_fn(|lane_index| lanes[lane_index]),
     ///     Proj2::from_row_array(&[
-    ///         i32x4::new([1, 11, 21, 31]),
-    ///         i32x4::new([2, 12, 22, 32]),
-    ///         i32x4::new([3, 13, 23, 33]),
-    ///         i32x4::new([4, 14, 24, 34]),
-    ///         i32x4::new([5, 15, 25, 35]),
-    ///         i32x4::new([6, 16, 26, 36]),
-    ///         i32x4::new([7, 17, 27, 37]),
-    ///         i32x4::new([8, 18, 28, 38]),
-    ///         i32x4::new([9, 19, 29, 39]),
+    ///         i32x4::from_array([1, 11, 21, 31]),
+    ///         i32x4::from_array([2, 12, 22, 32]),
+    ///         i32x4::from_array([3, 13, 23, 33]),
+    ///         i32x4::from_array([4, 14, 24, 34]),
+    ///         i32x4::from_array([5, 15, 25, 35]),
+    ///         i32x4::from_array([6, 16, 26, 36]),
+    ///         i32x4::from_array([7, 17, 27, 37]),
+    ///         i32x4::from_array([8, 18, 28, 38]),
+    ///         i32x4::from_array([9, 19, 29, 39]),
     ///     ]),
     /// );
     /// ```
@@ -150,15 +150,15 @@ where
     /// # use wide::i32x4;
     /// #
     /// let soa = Proj2::from_row_array(&[
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
-    ///     i32x4::new([5, 15, 25, 35]),
-    ///     i32x4::new([6, 16, 26, 36]),
-    ///     i32x4::new([7, 17, 27, 37]),
-    ///     i32x4::new([8, 18, 28, 38]),
-    ///     i32x4::new([9, 19, 29, 39]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
+    ///     i32x4::from_array([5, 15, 25, 35]),
+    ///     i32x4::from_array([6, 16, 26, 36]),
+    ///     i32x4::from_array([7, 17, 27, 37]),
+    ///     i32x4::from_array([8, 18, 28, 38]),
+    ///     i32x4::from_array([9, 19, 29, 39]),
     /// ]);
     /// assert_eq!(
     ///     soa.lane(1),
@@ -187,29 +187,29 @@ where
     /// # use wide::i32x4;
     /// #
     /// let mut soa = Proj2::from_row_array(&[
-    ///     i32x4::new([1, 11, 21, 31]),
-    ///     i32x4::new([2, 12, 22, 32]),
-    ///     i32x4::new([3, 13, 23, 33]),
-    ///     i32x4::new([4, 14, 24, 34]),
-    ///     i32x4::new([5, 15, 25, 35]),
-    ///     i32x4::new([6, 16, 26, 36]),
-    ///     i32x4::new([7, 17, 27, 37]),
-    ///     i32x4::new([8, 18, 28, 38]),
-    ///     i32x4::new([9, 19, 29, 39]),
+    ///     i32x4::from_array([1, 11, 21, 31]),
+    ///     i32x4::from_array([2, 12, 22, 32]),
+    ///     i32x4::from_array([3, 13, 23, 33]),
+    ///     i32x4::from_array([4, 14, 24, 34]),
+    ///     i32x4::from_array([5, 15, 25, 35]),
+    ///     i32x4::from_array([6, 16, 26, 36]),
+    ///     i32x4::from_array([7, 17, 27, 37]),
+    ///     i32x4::from_array([8, 18, 28, 38]),
+    ///     i32x4::from_array([9, 19, 29, 39]),
     /// ]);
     /// soa.set_lane(1, Proj2::ZERO);
     /// assert_eq!(
     ///     soa,
     ///     Proj2::from_row_array(&[
-    ///         i32x4::new([1, 0, 21, 31]),
-    ///         i32x4::new([2, 0, 22, 32]),
-    ///         i32x4::new([3, 0, 23, 33]),
-    ///         i32x4::new([4, 0, 24, 34]),
-    ///         i32x4::new([5, 0, 25, 35]),
-    ///         i32x4::new([6, 0, 26, 36]),
-    ///         i32x4::new([7, 0, 27, 37]),
-    ///         i32x4::new([8, 0, 28, 38]),
-    ///         i32x4::new([9, 0, 29, 39]),
+    ///         i32x4::from_array([1, 0, 21, 31]),
+    ///         i32x4::from_array([2, 0, 22, 32]),
+    ///         i32x4::from_array([3, 0, 23, 33]),
+    ///         i32x4::from_array([4, 0, 24, 34]),
+    ///         i32x4::from_array([5, 0, 25, 35]),
+    ///         i32x4::from_array([6, 0, 26, 36]),
+    ///         i32x4::from_array([7, 0, 27, 37]),
+    ///         i32x4::from_array([8, 0, 28, 38]),
+    ///         i32x4::from_array([9, 0, 29, 39]),
     ///     ]),
     /// );
     /// ```
@@ -461,15 +461,15 @@ mod tests {
                 Proj2::from_row_array(&[30, 31, 32, 33, 34, 35, 36, 37, 38]),
             ]),
             Proj2::from_row_array(&[
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
-                i32x4::new([4, 14, 24, 34]),
-                i32x4::new([5, 15, 25, 35]),
-                i32x4::new([6, 16, 26, 36]),
-                i32x4::new([7, 17, 27, 37]),
-                i32x4::new([8, 18, 28, 38]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
+                i32x4::from_array([4, 14, 24, 34]),
+                i32x4::from_array([5, 15, 25, 35]),
+                i32x4::from_array([6, 16, 26, 36]),
+                i32x4::from_array([7, 17, 27, 37]),
+                i32x4::from_array([8, 18, 28, 38]),
             ]),
         );
     }
@@ -484,15 +484,15 @@ mod tests {
                 Proj2::from_row_array(&[30, 31, 32, 33, 34, 35, 36, 37, 38]),
             ][i]),
             Proj2::from_row_array(&[
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
-                i32x4::new([4, 14, 24, 34]),
-                i32x4::new([5, 15, 25, 35]),
-                i32x4::new([6, 16, 26, 36]),
-                i32x4::new([7, 17, 27, 37]),
-                i32x4::new([8, 18, 28, 38]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
+                i32x4::from_array([4, 14, 24, 34]),
+                i32x4::from_array([5, 15, 25, 35]),
+                i32x4::from_array([6, 16, 26, 36]),
+                i32x4::from_array([7, 17, 27, 37]),
+                i32x4::from_array([8, 18, 28, 38]),
             ]),
         );
     }
@@ -501,15 +501,15 @@ mod tests {
     fn test_to_lanes() {
         assert_eq!(
             Proj2::from_row_array(&[
-                i32x4::new([0, 10, 20, 30]),
-                i32x4::new([1, 11, 21, 31]),
-                i32x4::new([2, 12, 22, 32]),
-                i32x4::new([3, 13, 23, 33]),
-                i32x4::new([4, 14, 24, 34]),
-                i32x4::new([5, 15, 25, 35]),
-                i32x4::new([6, 16, 26, 36]),
-                i32x4::new([7, 17, 27, 37]),
-                i32x4::new([8, 18, 28, 38]),
+                i32x4::from_array([0, 10, 20, 30]),
+                i32x4::from_array([1, 11, 21, 31]),
+                i32x4::from_array([2, 12, 22, 32]),
+                i32x4::from_array([3, 13, 23, 33]),
+                i32x4::from_array([4, 14, 24, 34]),
+                i32x4::from_array([5, 15, 25, 35]),
+                i32x4::from_array([6, 16, 26, 36]),
+                i32x4::from_array([7, 17, 27, 37]),
+                i32x4::from_array([8, 18, 28, 38]),
             ])
             .to_lanes(),
             [
@@ -524,15 +524,15 @@ mod tests {
     #[test]
     fn test_lane() {
         let projective = Proj2::from_row_array(&[
-            i32x4::new([0, 10, 20, 30]),
-            i32x4::new([1, 11, 21, 31]),
-            i32x4::new([2, 12, 22, 32]),
-            i32x4::new([3, 13, 23, 33]),
-            i32x4::new([4, 14, 24, 34]),
-            i32x4::new([5, 15, 25, 35]),
-            i32x4::new([6, 16, 26, 36]),
-            i32x4::new([7, 17, 27, 37]),
-            i32x4::new([8, 18, 28, 38]),
+            i32x4::from_array([0, 10, 20, 30]),
+            i32x4::from_array([1, 11, 21, 31]),
+            i32x4::from_array([2, 12, 22, 32]),
+            i32x4::from_array([3, 13, 23, 33]),
+            i32x4::from_array([4, 14, 24, 34]),
+            i32x4::from_array([5, 15, 25, 35]),
+            i32x4::from_array([6, 16, 26, 36]),
+            i32x4::from_array([7, 17, 27, 37]),
+            i32x4::from_array([8, 18, 28, 38]),
         ]);
 
         assert_eq!(
@@ -557,15 +557,15 @@ mod tests {
     #[test]
     fn test_set_lane() {
         let mut projective = Proj2::from_row_array(&[
-            i32x4::new([0, 10, 20, 30]),
-            i32x4::new([1, 11, 21, 31]),
-            i32x4::new([2, 12, 22, 32]),
-            i32x4::new([3, 13, 23, 33]),
-            i32x4::new([4, 14, 24, 34]),
-            i32x4::new([5, 15, 25, 35]),
-            i32x4::new([6, 16, 26, 36]),
-            i32x4::new([7, 17, 27, 37]),
-            i32x4::new([8, 18, 28, 38]),
+            i32x4::from_array([0, 10, 20, 30]),
+            i32x4::from_array([1, 11, 21, 31]),
+            i32x4::from_array([2, 12, 22, 32]),
+            i32x4::from_array([3, 13, 23, 33]),
+            i32x4::from_array([4, 14, 24, 34]),
+            i32x4::from_array([5, 15, 25, 35]),
+            i32x4::from_array([6, 16, 26, 36]),
+            i32x4::from_array([7, 17, 27, 37]),
+            i32x4::from_array([8, 18, 28, 38]),
         ]);
 
         projective.set_lane(
@@ -575,15 +575,15 @@ mod tests {
         assert_eq!(
             projective,
             Proj2::from_row_array(&[
-                i32x4::new([-1, 10, 20, 30]),
-                i32x4::new([-2, 11, 21, 31]),
-                i32x4::new([-3, 12, 22, 32]),
-                i32x4::new([-4, 13, 23, 33]),
-                i32x4::new([-5, 14, 24, 34]),
-                i32x4::new([-6, 15, 25, 35]),
-                i32x4::new([-7, 16, 26, 36]),
-                i32x4::new([-8, 17, 27, 37]),
-                i32x4::new([-9, 18, 28, 38]),
+                i32x4::from_array([-1, 10, 20, 30]),
+                i32x4::from_array([-2, 11, 21, 31]),
+                i32x4::from_array([-3, 12, 22, 32]),
+                i32x4::from_array([-4, 13, 23, 33]),
+                i32x4::from_array([-5, 14, 24, 34]),
+                i32x4::from_array([-6, 15, 25, 35]),
+                i32x4::from_array([-7, 16, 26, 36]),
+                i32x4::from_array([-8, 17, 27, 37]),
+                i32x4::from_array([-9, 18, 28, 38]),
             ])
         );
         projective.set_lane(
@@ -593,15 +593,15 @@ mod tests {
         assert_eq!(
             projective,
             Proj2::from_row_array(&[
-                i32x4::new([-1, -10, 20, 30]),
-                i32x4::new([-2, -11, 21, 31]),
-                i32x4::new([-3, -12, 22, 32]),
-                i32x4::new([-4, -13, 23, 33]),
-                i32x4::new([-5, -14, 24, 34]),
-                i32x4::new([-6, -15, 25, 35]),
-                i32x4::new([-7, -16, 26, 36]),
-                i32x4::new([-8, -17, 27, 37]),
-                i32x4::new([-9, -18, 28, 38]),
+                i32x4::from_array([-1, -10, 20, 30]),
+                i32x4::from_array([-2, -11, 21, 31]),
+                i32x4::from_array([-3, -12, 22, 32]),
+                i32x4::from_array([-4, -13, 23, 33]),
+                i32x4::from_array([-5, -14, 24, 34]),
+                i32x4::from_array([-6, -15, 25, 35]),
+                i32x4::from_array([-7, -16, 26, 36]),
+                i32x4::from_array([-8, -17, 27, 37]),
+                i32x4::from_array([-9, -18, 28, 38]),
             ])
         );
         projective.set_lane(
@@ -611,15 +611,15 @@ mod tests {
         assert_eq!(
             projective,
             Proj2::from_row_array(&[
-                i32x4::new([-1, -10, -20, 30]),
-                i32x4::new([-2, -11, -21, 31]),
-                i32x4::new([-3, -12, -22, 32]),
-                i32x4::new([-4, -13, -23, 33]),
-                i32x4::new([-5, -14, -24, 34]),
-                i32x4::new([-6, -15, -25, 35]),
-                i32x4::new([-7, -16, -26, 36]),
-                i32x4::new([-8, -17, -27, 37]),
-                i32x4::new([-9, -18, -28, 38]),
+                i32x4::from_array([-1, -10, -20, 30]),
+                i32x4::from_array([-2, -11, -21, 31]),
+                i32x4::from_array([-3, -12, -22, 32]),
+                i32x4::from_array([-4, -13, -23, 33]),
+                i32x4::from_array([-5, -14, -24, 34]),
+                i32x4::from_array([-6, -15, -25, 35]),
+                i32x4::from_array([-7, -16, -26, 36]),
+                i32x4::from_array([-8, -17, -27, 37]),
+                i32x4::from_array([-9, -18, -28, 38]),
             ])
         );
         projective.set_lane(
@@ -629,15 +629,15 @@ mod tests {
         assert_eq!(
             projective,
             Proj2::from_row_array(&[
-                i32x4::new([-1, -10, -20, -30]),
-                i32x4::new([-2, -11, -21, -31]),
-                i32x4::new([-3, -12, -22, -32]),
-                i32x4::new([-4, -13, -23, -33]),
-                i32x4::new([-5, -14, -24, -34]),
-                i32x4::new([-6, -15, -25, -35]),
-                i32x4::new([-7, -16, -26, -36]),
-                i32x4::new([-8, -17, -27, -37]),
-                i32x4::new([-9, -18, -28, -38]),
+                i32x4::from_array([-1, -10, -20, -30]),
+                i32x4::from_array([-2, -11, -21, -31]),
+                i32x4::from_array([-3, -12, -22, -32]),
+                i32x4::from_array([-4, -13, -23, -33]),
+                i32x4::from_array([-5, -14, -24, -34]),
+                i32x4::from_array([-6, -15, -25, -35]),
+                i32x4::from_array([-7, -16, -26, -36]),
+                i32x4::from_array([-8, -17, -27, -37]),
+                i32x4::from_array([-9, -18, -28, -38]),
             ])
         );
         assert_panic!(projective.clone().set_lane(4, Projective::ZERO));
@@ -652,13 +652,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_eq(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) == b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) == b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
 
@@ -668,13 +668,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_eq(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) == b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) == b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
         });
@@ -689,13 +689,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_ne(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) != b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) != b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
 
@@ -705,13 +705,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_ne(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) != b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) != b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
         });

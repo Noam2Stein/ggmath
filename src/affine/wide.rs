@@ -39,12 +39,12 @@ where
     /// assert_eq!(
     ///     Affine2::<i32x4>::from_lanes(&lanes),
     ///     Affine2::from_row_array(&[
-    ///         i32x4::new([1, 7, 13, 19]),
-    ///         i32x4::new([2, 8, 14, 20]),
-    ///         i32x4::new([3, 9, 15, 21]),
-    ///         i32x4::new([4, 10, 16, 22]),
-    ///         i32x4::new([5, 11, 17, 23]),
-    ///         i32x4::new([6, 12, 18, 24]),
+    ///         i32x4::from_array([1, 7, 13, 19]),
+    ///         i32x4::from_array([2, 8, 14, 20]),
+    ///         i32x4::from_array([3, 9, 15, 21]),
+    ///         i32x4::from_array([4, 10, 16, 22]),
+    ///         i32x4::from_array([5, 11, 17, 23]),
+    ///         i32x4::from_array([6, 12, 18, 24]),
     ///     ]),
     /// );
     /// ```
@@ -64,12 +64,12 @@ where
     /// # use wide::i32x4;
     /// #
     /// let affine = Affine2::from_row_array(&[
-    ///     i32x4::new([1, 7, 13, 19]),
-    ///     i32x4::new([2, 8, 14, 20]),
-    ///     i32x4::new([3, 9, 15, 21]),
-    ///     i32x4::new([4, 10, 16, 22]),
-    ///     i32x4::new([5, 11, 17, 23]),
-    ///     i32x4::new([6, 12, 18, 24]),
+    ///     i32x4::from_array([1, 7, 13, 19]),
+    ///     i32x4::from_array([2, 8, 14, 20]),
+    ///     i32x4::from_array([3, 9, 15, 21]),
+    ///     i32x4::from_array([4, 10, 16, 22]),
+    ///     i32x4::from_array([5, 11, 17, 23]),
+    ///     i32x4::from_array([6, 12, 18, 24]),
     /// ]);
     /// assert_eq!(
     ///     affine.to_lanes(),
@@ -105,12 +105,12 @@ where
     /// assert_eq!(
     ///     Affine2::<i32x4>::from_lane_fn(|lane_index| lanes[lane_index]),
     ///     Affine2::from_row_array(&[
-    ///         i32x4::new([1, 7, 13, 19]),
-    ///         i32x4::new([2, 8, 14, 20]),
-    ///         i32x4::new([3, 9, 15, 21]),
-    ///         i32x4::new([4, 10, 16, 22]),
-    ///         i32x4::new([5, 11, 17, 23]),
-    ///         i32x4::new([6, 12, 18, 24]),
+    ///         i32x4::from_array([1, 7, 13, 19]),
+    ///         i32x4::from_array([2, 8, 14, 20]),
+    ///         i32x4::from_array([3, 9, 15, 21]),
+    ///         i32x4::from_array([4, 10, 16, 22]),
+    ///         i32x4::from_array([5, 11, 17, 23]),
+    ///         i32x4::from_array([6, 12, 18, 24]),
     ///     ]),
     /// );
     /// ```
@@ -138,12 +138,12 @@ where
     /// # use wide::i32x4;
     /// #
     /// let affine = Affine2::from_row_array(&[
-    ///     i32x4::new([1, 7, 13, 19]),
-    ///     i32x4::new([2, 8, 14, 20]),
-    ///     i32x4::new([3, 9, 15, 21]),
-    ///     i32x4::new([4, 10, 16, 22]),
-    ///     i32x4::new([5, 11, 17, 23]),
-    ///     i32x4::new([6, 12, 18, 24]),
+    ///     i32x4::from_array([1, 7, 13, 19]),
+    ///     i32x4::from_array([2, 8, 14, 20]),
+    ///     i32x4::from_array([3, 9, 15, 21]),
+    ///     i32x4::from_array([4, 10, 16, 22]),
+    ///     i32x4::from_array([5, 11, 17, 23]),
+    ///     i32x4::from_array([6, 12, 18, 24]),
     /// ]);
     /// assert_eq!(affine.lane(1), Affine2::from_row_array(&[7, 8, 9, 10, 11, 12]));
     /// ```
@@ -168,23 +168,23 @@ where
     /// # use wide::i32x4;
     /// #
     /// let mut affine = Affine2::from_row_array(&[
-    ///     i32x4::new([1, 7, 13, 19]),
-    ///     i32x4::new([2, 8, 14, 20]),
-    ///     i32x4::new([3, 9, 15, 21]),
-    ///     i32x4::new([4, 10, 16, 22]),
-    ///     i32x4::new([5, 11, 17, 23]),
-    ///     i32x4::new([6, 12, 18, 24]),
+    ///     i32x4::from_array([1, 7, 13, 19]),
+    ///     i32x4::from_array([2, 8, 14, 20]),
+    ///     i32x4::from_array([3, 9, 15, 21]),
+    ///     i32x4::from_array([4, 10, 16, 22]),
+    ///     i32x4::from_array([5, 11, 17, 23]),
+    ///     i32x4::from_array([6, 12, 18, 24]),
     /// ]);
     /// affine.set_lane(1, Affine2::ZERO);
     /// assert_eq!(
     ///     affine,
     ///     Affine2::from_row_array(&[
-    ///         i32x4::new([1, 0, 13, 19]),
-    ///         i32x4::new([2, 0, 14, 20]),
-    ///         i32x4::new([3, 0, 15, 21]),
-    ///         i32x4::new([4, 0, 16, 22]),
-    ///         i32x4::new([5, 0, 17, 23]),
-    ///         i32x4::new([6, 0, 18, 24]),
+    ///         i32x4::from_array([1, 0, 13, 19]),
+    ///         i32x4::from_array([2, 0, 14, 20]),
+    ///         i32x4::from_array([3, 0, 15, 21]),
+    ///         i32x4::from_array([4, 0, 16, 22]),
+    ///         i32x4::from_array([5, 0, 17, 23]),
+    ///         i32x4::from_array([6, 0, 18, 24]),
     ///     ]),
     /// );
     /// ```
@@ -225,12 +225,12 @@ where
     #[inline(always)]
     fn from_lanes_backend(lanes: &[Affine<2, T, A>; LANES]) -> Self {
         Self::from_row_array(&[
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.y)),
         ])
     }
 }
@@ -244,18 +244,18 @@ where
     #[inline(always)]
     fn from_lanes_backend(lanes: &[Affine<3, T, A>; LANES]) -> Self {
         Self::from_row_array(&[
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.z)),
         ])
     }
 }
@@ -269,26 +269,26 @@ where
     #[inline(always)]
     fn from_lanes_backend(lanes: &[Affine<4, T, A>; LANES]) -> Self {
         Self::from_row_array(&[
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.w)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.w)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.w)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.w)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.z)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].translation.w)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.x_axis.w)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.y_axis.w)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.z_axis.w)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].matrix.w_axis.w)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.z)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].translation.w)),
         ])
     }
 }
@@ -369,12 +369,12 @@ mod tests {
                 Affine2A::from_row_array(&[19, 20, 21, 22, 23, 24]),
             ]),
             Affine2A::from_row_array(&[
-                i32x4::new([1, 7, 13, 19]),
-                i32x4::new([2, 8, 14, 20]),
-                i32x4::new([3, 9, 15, 21]),
-                i32x4::new([4, 10, 16, 22]),
-                i32x4::new([5, 11, 17, 23]),
-                i32x4::new([6, 12, 18, 24]),
+                i32x4::from_array([1, 7, 13, 19]),
+                i32x4::from_array([2, 8, 14, 20]),
+                i32x4::from_array([3, 9, 15, 21]),
+                i32x4::from_array([4, 10, 16, 22]),
+                i32x4::from_array([5, 11, 17, 23]),
+                i32x4::from_array([6, 12, 18, 24]),
             ]),
         );
     }
@@ -389,12 +389,12 @@ mod tests {
                 Affine2A::from_row_array(&[19, 20, 21, 22, 23, 24]),
             ][i]),
             Affine2A::from_row_array(&[
-                i32x4::new([1, 7, 13, 19]),
-                i32x4::new([2, 8, 14, 20]),
-                i32x4::new([3, 9, 15, 21]),
-                i32x4::new([4, 10, 16, 22]),
-                i32x4::new([5, 11, 17, 23]),
-                i32x4::new([6, 12, 18, 24]),
+                i32x4::from_array([1, 7, 13, 19]),
+                i32x4::from_array([2, 8, 14, 20]),
+                i32x4::from_array([3, 9, 15, 21]),
+                i32x4::from_array([4, 10, 16, 22]),
+                i32x4::from_array([5, 11, 17, 23]),
+                i32x4::from_array([6, 12, 18, 24]),
             ]),
         );
     }
@@ -403,12 +403,12 @@ mod tests {
     fn test_to_lanes() {
         assert_eq!(
             Affine2A::from_row_array(&[
-                i32x4::new([1, 7, 13, 19]),
-                i32x4::new([2, 8, 14, 20]),
-                i32x4::new([3, 9, 15, 21]),
-                i32x4::new([4, 10, 16, 22]),
-                i32x4::new([5, 11, 17, 23]),
-                i32x4::new([6, 12, 18, 24]),
+                i32x4::from_array([1, 7, 13, 19]),
+                i32x4::from_array([2, 8, 14, 20]),
+                i32x4::from_array([3, 9, 15, 21]),
+                i32x4::from_array([4, 10, 16, 22]),
+                i32x4::from_array([5, 11, 17, 23]),
+                i32x4::from_array([6, 12, 18, 24]),
             ])
             .to_lanes(),
             [
@@ -423,12 +423,12 @@ mod tests {
     #[test]
     fn test_lane() {
         let affine = Affine2A::from_row_array(&[
-            i32x4::new([1, 7, 13, 19]),
-            i32x4::new([2, 8, 14, 20]),
-            i32x4::new([3, 9, 15, 21]),
-            i32x4::new([4, 10, 16, 22]),
-            i32x4::new([5, 11, 17, 23]),
-            i32x4::new([6, 12, 18, 24]),
+            i32x4::from_array([1, 7, 13, 19]),
+            i32x4::from_array([2, 8, 14, 20]),
+            i32x4::from_array([3, 9, 15, 21]),
+            i32x4::from_array([4, 10, 16, 22]),
+            i32x4::from_array([5, 11, 17, 23]),
+            i32x4::from_array([6, 12, 18, 24]),
         ]);
 
         assert_eq!(
@@ -453,60 +453,60 @@ mod tests {
     #[test]
     fn test_set_lane() {
         let mut affine = Affine2A::from_row_array(&[
-            i32x4::new([1, 7, 13, 19]),
-            i32x4::new([2, 8, 14, 20]),
-            i32x4::new([3, 9, 15, 21]),
-            i32x4::new([4, 10, 16, 22]),
-            i32x4::new([5, 11, 17, 23]),
-            i32x4::new([6, 12, 18, 24]),
+            i32x4::from_array([1, 7, 13, 19]),
+            i32x4::from_array([2, 8, 14, 20]),
+            i32x4::from_array([3, 9, 15, 21]),
+            i32x4::from_array([4, 10, 16, 22]),
+            i32x4::from_array([5, 11, 17, 23]),
+            i32x4::from_array([6, 12, 18, 24]),
         ]);
 
         affine.set_lane(0, Affine2A::from_row_array(&[-1, -2, -3, -4, -5, -6]));
         assert_eq!(
             affine,
             Affine2A::from_row_array(&[
-                i32x4::new([-1, 7, 13, 19]),
-                i32x4::new([-2, 8, 14, 20]),
-                i32x4::new([-3, 9, 15, 21]),
-                i32x4::new([-4, 10, 16, 22]),
-                i32x4::new([-5, 11, 17, 23]),
-                i32x4::new([-6, 12, 18, 24]),
+                i32x4::from_array([-1, 7, 13, 19]),
+                i32x4::from_array([-2, 8, 14, 20]),
+                i32x4::from_array([-3, 9, 15, 21]),
+                i32x4::from_array([-4, 10, 16, 22]),
+                i32x4::from_array([-5, 11, 17, 23]),
+                i32x4::from_array([-6, 12, 18, 24]),
             ])
         );
         affine.set_lane(1, Affine2A::from_row_array(&[-7, -8, -9, -10, -11, -12]));
         assert_eq!(
             affine,
             Affine2A::from_row_array(&[
-                i32x4::new([-1, -7, 13, 19]),
-                i32x4::new([-2, -8, 14, 20]),
-                i32x4::new([-3, -9, 15, 21]),
-                i32x4::new([-4, -10, 16, 22]),
-                i32x4::new([-5, -11, 17, 23]),
-                i32x4::new([-6, -12, 18, 24]),
+                i32x4::from_array([-1, -7, 13, 19]),
+                i32x4::from_array([-2, -8, 14, 20]),
+                i32x4::from_array([-3, -9, 15, 21]),
+                i32x4::from_array([-4, -10, 16, 22]),
+                i32x4::from_array([-5, -11, 17, 23]),
+                i32x4::from_array([-6, -12, 18, 24]),
             ])
         );
         affine.set_lane(2, Affine2A::from_row_array(&[-13, -14, -15, -16, -17, -18]));
         assert_eq!(
             affine,
             Affine2A::from_row_array(&[
-                i32x4::new([-1, -7, -13, 19]),
-                i32x4::new([-2, -8, -14, 20]),
-                i32x4::new([-3, -9, -15, 21]),
-                i32x4::new([-4, -10, -16, 22]),
-                i32x4::new([-5, -11, -17, 23]),
-                i32x4::new([-6, -12, -18, 24]),
+                i32x4::from_array([-1, -7, -13, 19]),
+                i32x4::from_array([-2, -8, -14, 20]),
+                i32x4::from_array([-3, -9, -15, 21]),
+                i32x4::from_array([-4, -10, -16, 22]),
+                i32x4::from_array([-5, -11, -17, 23]),
+                i32x4::from_array([-6, -12, -18, 24]),
             ])
         );
         affine.set_lane(3, Affine2A::from_row_array(&[-19, -20, -21, -22, -23, -24]));
         assert_eq!(
             affine,
             Affine2A::from_row_array(&[
-                i32x4::new([-1, -7, -13, -19]),
-                i32x4::new([-2, -8, -14, -20]),
-                i32x4::new([-3, -9, -15, -21]),
-                i32x4::new([-4, -10, -16, -22]),
-                i32x4::new([-5, -11, -17, -23]),
-                i32x4::new([-6, -12, -18, -24]),
+                i32x4::from_array([-1, -7, -13, -19]),
+                i32x4::from_array([-2, -8, -14, -20]),
+                i32x4::from_array([-3, -9, -15, -21]),
+                i32x4::from_array([-4, -10, -16, -22]),
+                i32x4::from_array([-5, -11, -17, -23]),
+                i32x4::from_array([-6, -12, -18, -24]),
             ])
         );
         assert_panic!(affine.clone().set_lane(4, Affine::ZERO));
@@ -521,13 +521,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_eq(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) == b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) == b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
         });
@@ -542,13 +542,13 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_ne(&b),
-                    Wide::new(std::array::from_fn(
-                        |lane| if a.lane(lane) != b.lane(lane) {
+                    Wide::from_array(std::array::from_fn(|lane| {
+                        if a.lane(lane) != b.lane(lane) {
                             T::from_bits(!0)
                         } else {
                             0.0
                         }
-                    ))
+                    }))
                 );
             }
         });

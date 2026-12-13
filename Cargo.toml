@@ -7,18 +7,18 @@ edition = "2024"
 keywords = ["vector", "simd", "linear-algebra", "geometric-algebra"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Noam2Stein/ggmath"
-rust-version = "1.95.0"
+rust-version = "1.100.1"
 description = "A linear algebra library for games and graphics supporting SIMD and generics."
 
 [dependencies]
-bytemuck = { version = "1.25.0", optional = true, default-features = false }
+bytemuck = { version = "1.25.2", optional = true, default-features = false }
 fixed = { version = "1.31.0", optional = true, default-features = false }
 half = { version = "2.7.1", optional = true, default-features = false }
 libm = { version = "0.2.16", optional = true, default-features = false }
 mint = { version = "0.5.9", optional = true, default-features = false }
-rand = { version = "0.10.1", optional = true, default-features = false }
-serde = { version = "1.0.228", optional = true, default-features = false }
-wide = { version = "1.7.0", optional = true, default-features = false }
+rand = { version = "0.10.5", optional = true, default-features = false }
+serde = { version = "1.0.230", optional = true, default-features = false }
+wide = { version = "1.8.0", optional = true, default-features = false }
 
 [package.metadata.docs.rs]
 features = ["wide"]
@@ -27,11 +27,11 @@ features = ["wide"]
 assert-impl-trait = "1.0.0"
 colored = "3.1.1"
 divan = "0.1.21"
-glam = "0.33.1"
-num-primitive = "0.3.7"
-rand = "0.10.1"
+glam = "0.34.3"
+num-primitive = "0.3.10"
+rand = "0.10.5"
 repetitive = "0.3.2"
-serde_json = "1.0.150"
+serde_json = "1.0.157"
 
 [[bench]]
 name = "main"
