@@ -268,7 +268,8 @@ ggmath = { version = "0.18.3", features = ["libm"] }
 
 - [`serde`]: Implements [`Serialize`] and [`Deserialize`] for `ggmath` types.
 
-- [`wide`]: Enables SoA functionality.
+- [`wide`]: Enables SoA functionality. (Note that even if the [`wide`] Cargo
+  feature is disabled, [`wide`] may still be used as an internal dependency.)
 
 ## Inspirations
 
