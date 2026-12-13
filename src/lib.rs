@@ -121,8 +121,8 @@ for example, 16-byte alignment pads [`Vec3A<f32>`] from 12 to 16 bytes, and
 aligned types using the [`align`](Vector::align) and
 [`unalign`](Vector::unalign) methods.
 
-Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
-`aarch64`.
+Currently, SIMD is only supported on target architectures `x86`, `x86_64`,
+`aarch64` and `wasm32`.
 
 # Generics
 

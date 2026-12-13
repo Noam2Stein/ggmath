@@ -24,7 +24,8 @@ wide = { version = "1.8.0", optional = true, default-features = false }
 #
 # - `target_feature = "sse2"`
 # - `target_arch = "aarch64"`
-[target.'cfg(any(target_feature = "sse2", target_arch = "aarch64"))'.dependencies]
+# - `all(target_arch = "wasm32", target_feature = "simd128")`
+[target.'cfg(any(target_feature = "sse2", target_arch = "aarch64", all(target_arch = "wasm32", target_feature = "simd128")))'.dependencies]
 wide = { version = "1.8.0", default-features = false }
 
 [package.metadata.docs.rs]

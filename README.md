@@ -125,8 +125,8 @@ and
 [`unalign`](https://docs.rs/ggmath/latest/ggmath/struct.Vector.html#method.unalign)
 methods.
 
-Currently, SIMD is only supported on target architectures `x86`, `x86_64` and
-`aarch64`.
+Currently, SIMD is only supported on target architectures `x86`, `x86_64`,
+`aarch64` and `wasm32`.
 
 ## Generics
 

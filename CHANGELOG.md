@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Performance
+
+- [#121](https://github.com/Noam2Stein/ggmath/pull/121): Use SIMD on WASM
+  targets
+
 ### Changes
 
 - [#119](https://github.com/Noam2Stein/ggmath/pull/119): Bump the MSRV (Minimum

@@ -176,7 +176,8 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 /// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 9]`.
 /// Note that everything here could change in the future.
 ///
-/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
+/// On target configurations `x86`/`x86_64` with SSE2, `aarch64` with NEON, and
+/// `wasm32` with SIMD128:
 ///
 /// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
@@ -225,7 +226,8 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 /// actually uses SIMD. Unmentioned cases use the fallback storage `[T; 16]`.
 /// Note that everything here could change in the future.
 ///
-/// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
+/// On target configurations `x86`/`x86_64` with SSE2, `aarch64` with NEON, and
+/// `wasm32` with SIMD128:
 ///
 /// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
