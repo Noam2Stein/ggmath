@@ -7,7 +7,7 @@ edition = "2024"
 keywords = ["vector", "simd", "linear-algebra", "geometric-algebra"]
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Noam2Stein/ggmath"
-rust-version = "1.95.0"
+rust-version = "1.100.1"
 description = "A linear algebra library for games and graphics supporting SIMD and generics."
 
 [dependencies]

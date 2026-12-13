@@ -28,7 +28,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@master
       with:
-        toolchain: "1.95.0"
+        toolchain: "1.100.1"
         target:  ${{ matrix.config.target }}
         components: clippy
     - uses: Swatinem/rust-cache@master
@@ -77,7 +77,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@master
       with:
-        toolchain: "1.95.0"
+        toolchain: "1.100.1"
         target: ${{ matrix.config.target }}
         components: clippy
     - uses: Swatinem/rust-cache@master
@@ -99,7 +99,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@master
       with:
-        toolchain: 1.95.0
+        toolchain: 1.100.1
         components: rustfmt
     - uses: Swatinem/rust-cache@master
 

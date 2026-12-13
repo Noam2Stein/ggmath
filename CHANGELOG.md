@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changes
 
+- [#119](https://github.com/Noam2Stein/ggmath/pull/119): Bump the MSRV (Minimum
+  Supported Rust Version) from `1.95.0` to `1.100.1`
+
 - [#119](https://github.com/Noam2Stein/ggmath/pull/119): Update all dependencies
   to their newest versions
 
