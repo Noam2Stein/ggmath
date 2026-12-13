@@ -39,10 +39,10 @@ where
     /// assert_eq!(
     ///     Mat2::<i32x4>::from_lanes(&lanes),
     ///     Mat2::from_row_array(&[
-    ///         i32x4::new([1, 5, 9, 13]),
-    ///         i32x4::new([2, 6, 10, 14]),
-    ///         i32x4::new([3, 7, 11, 15]),
-    ///         i32x4::new([4, 8, 12, 16]),
+    ///         i32x4::from_array([1, 5, 9, 13]),
+    ///         i32x4::from_array([2, 6, 10, 14]),
+    ///         i32x4::from_array([3, 7, 11, 15]),
+    ///         i32x4::from_array([4, 8, 12, 16]),
     ///     ]),
     /// );
     /// ```
@@ -62,10 +62,10 @@ where
     /// # use wide::i32x4;
     /// #
     /// let matrix = Mat2::from_row_array(&[
-    ///     i32x4::new([1, 5, 9, 13]),
-    ///     i32x4::new([2, 6, 10, 14]),
-    ///     i32x4::new([3, 7, 11, 15]),
-    ///     i32x4::new([4, 8, 12, 16]),
+    ///     i32x4::from_array([1, 5, 9, 13]),
+    ///     i32x4::from_array([2, 6, 10, 14]),
+    ///     i32x4::from_array([3, 7, 11, 15]),
+    ///     i32x4::from_array([4, 8, 12, 16]),
     /// ]);
     /// assert_eq!(
     ///     matrix.to_lanes(),
@@ -101,10 +101,10 @@ where
     /// assert_eq!(
     ///     Mat2::<i32x4>::from_lane_fn(|lane_index| lanes[lane_index]),
     ///     Mat2::from_row_array(&[
-    ///         i32x4::new([1, 5, 9, 13]),
-    ///         i32x4::new([2, 6, 10, 14]),
-    ///         i32x4::new([3, 7, 11, 15]),
-    ///         i32x4::new([4, 8, 12, 16]),
+    ///         i32x4::from_array([1, 5, 9, 13]),
+    ///         i32x4::from_array([2, 6, 10, 14]),
+    ///         i32x4::from_array([3, 7, 11, 15]),
+    ///         i32x4::from_array([4, 8, 12, 16]),
     ///     ]),
     /// );
     /// ```
@@ -132,10 +132,10 @@ where
     /// # use wide::i32x4;
     /// #
     /// let matrix = Mat2::from_row_array(&[
-    ///     i32x4::new([1, 5, 9, 13]),
-    ///     i32x4::new([2, 6, 10, 14]),
-    ///     i32x4::new([3, 7, 11, 15]),
-    ///     i32x4::new([4, 8, 12, 16]),
+    ///     i32x4::from_array([1, 5, 9, 13]),
+    ///     i32x4::from_array([2, 6, 10, 14]),
+    ///     i32x4::from_array([3, 7, 11, 15]),
+    ///     i32x4::from_array([4, 8, 12, 16]),
     /// ]);
     /// assert_eq!(matrix.lane(1), Mat2::from_row_array(&[5, 6, 7, 8]));
     /// ```
@@ -161,19 +161,19 @@ where
     /// # use wide::i32x4;
     /// #
     /// let mut matrix = Mat2::from_row_array(&[
-    ///     i32x4::new([1, 5, 9, 13]),
-    ///     i32x4::new([2, 6, 10, 14]),
-    ///     i32x4::new([3, 7, 11, 15]),
-    ///     i32x4::new([4, 8, 12, 16]),
+    ///     i32x4::from_array([1, 5, 9, 13]),
+    ///     i32x4::from_array([2, 6, 10, 14]),
+    ///     i32x4::from_array([3, 7, 11, 15]),
+    ///     i32x4::from_array([4, 8, 12, 16]),
     /// ]);
     /// matrix.set_lane(1, Mat2::ZERO);
     /// assert_eq!(
     ///     matrix,
     ///     Mat2::from_row_array(&[
-    ///         i32x4::new([1, 0, 9, 13]),
-    ///         i32x4::new([2, 0, 10, 14]),
-    ///         i32x4::new([3, 0, 11, 15]),
-    ///         i32x4::new([4, 0, 12, 16]),
+    ///         i32x4::from_array([1, 0, 9, 13]),
+    ///         i32x4::from_array([2, 0, 10, 14]),
+    ///         i32x4::from_array([3, 0, 11, 15]),
+    ///         i32x4::from_array([4, 0, 12, 16]),
     ///     ]),
     /// );
     /// ```
@@ -213,10 +213,10 @@ where
     #[inline(always)]
     fn from_lanes_backend(lanes: &[Matrix<2, T, A>; LANES]) -> Self {
         Self::from_row_array(&[
-            Wide::new(core::array::from_fn(|lane| lanes[lane].x_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].x_axis.y)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].y_axis.x)),
-            Wide::new(core::array::from_fn(|lane| lanes[lane].y_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].x_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].x_axis.y)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].y_axis.x)),
+            <Wide as WideTy>::from_array(core::array::from_fn(|lane| lanes[lane].y_axis.y)),
         ])
     }
 
@@ -480,10 +480,10 @@ mod tests {
                 Mat2A::from_row_array(&[13, 14, 15, 16]),
             ]),
             Mat2A::from_row_array(&[
-                i32x4::new([1, 5, 9, 13]),
-                i32x4::new([2, 6, 10, 14]),
-                i32x4::new([3, 7, 11, 15]),
-                i32x4::new([4, 8, 12, 16]),
+                i32x4::from_array([1, 5, 9, 13]),
+                i32x4::from_array([2, 6, 10, 14]),
+                i32x4::from_array([3, 7, 11, 15]),
+                i32x4::from_array([4, 8, 12, 16]),
             ]),
         );
     }
@@ -498,10 +498,10 @@ mod tests {
                 Mat2A::from_row_array(&[13, 14, 15, 16]),
             ][i]),
             Mat2A::from_row_array(&[
-                i32x4::new([1, 5, 9, 13]),
-                i32x4::new([2, 6, 10, 14]),
-                i32x4::new([3, 7, 11, 15]),
-                i32x4::new([4, 8, 12, 16]),
+                i32x4::from_array([1, 5, 9, 13]),
+                i32x4::from_array([2, 6, 10, 14]),
+                i32x4::from_array([3, 7, 11, 15]),
+                i32x4::from_array([4, 8, 12, 16]),
             ]),
         );
     }
@@ -510,10 +510,10 @@ mod tests {
     fn test_to_lanes() {
         assert_eq!(
             Mat2A::from_row_array(&[
-                i32x4::new([1, 5, 9, 13]),
-                i32x4::new([2, 6, 10, 14]),
-                i32x4::new([3, 7, 11, 15]),
-                i32x4::new([4, 8, 12, 16]),
+                i32x4::from_array([1, 5, 9, 13]),
+                i32x4::from_array([2, 6, 10, 14]),
+                i32x4::from_array([3, 7, 11, 15]),
+                i32x4::from_array([4, 8, 12, 16]),
             ])
             .to_lanes(),
             [
@@ -528,10 +528,10 @@ mod tests {
     #[test]
     fn test_lane() {
         let matrix = Mat2A::from_row_array(&[
-            i32x4::new([1, 5, 9, 13]),
-            i32x4::new([2, 6, 10, 14]),
-            i32x4::new([3, 7, 11, 15]),
-            i32x4::new([4, 8, 12, 16]),
+            i32x4::from_array([1, 5, 9, 13]),
+            i32x4::from_array([2, 6, 10, 14]),
+            i32x4::from_array([3, 7, 11, 15]),
+            i32x4::from_array([4, 8, 12, 16]),
         ]);
 
         assert_eq!(matrix.lane(0), Mat2A::from_row_array(&[1, 2, 3, 4]));
@@ -544,50 +544,50 @@ mod tests {
     #[test]
     fn test_set_lane() {
         let mut matrix = Mat2A::from_row_array(&[
-            i32x4::new([1, 5, 9, 13]),
-            i32x4::new([2, 6, 10, 14]),
-            i32x4::new([3, 7, 11, 15]),
-            i32x4::new([4, 8, 12, 16]),
+            i32x4::from_array([1, 5, 9, 13]),
+            i32x4::from_array([2, 6, 10, 14]),
+            i32x4::from_array([3, 7, 11, 15]),
+            i32x4::from_array([4, 8, 12, 16]),
         ]);
 
         matrix.set_lane(0, Mat2A::from_row_array(&[-1, -2, -3, -4]));
         assert_eq!(
             matrix,
             Mat2A::from_row_array(&[
-                i32x4::new([-1, 5, 9, 13]),
-                i32x4::new([-2, 6, 10, 14]),
-                i32x4::new([-3, 7, 11, 15]),
-                i32x4::new([-4, 8, 12, 16]),
+                i32x4::from_array([-1, 5, 9, 13]),
+                i32x4::from_array([-2, 6, 10, 14]),
+                i32x4::from_array([-3, 7, 11, 15]),
+                i32x4::from_array([-4, 8, 12, 16]),
             ])
         );
         matrix.set_lane(1, Mat2A::from_row_array(&[-5, -6, -7, -8]));
         assert_eq!(
             matrix,
             Mat2A::from_row_array(&[
-                i32x4::new([-1, -5, 9, 13]),
-                i32x4::new([-2, -6, 10, 14]),
-                i32x4::new([-3, -7, 11, 15]),
-                i32x4::new([-4, -8, 12, 16]),
+                i32x4::from_array([-1, -5, 9, 13]),
+                i32x4::from_array([-2, -6, 10, 14]),
+                i32x4::from_array([-3, -7, 11, 15]),
+                i32x4::from_array([-4, -8, 12, 16]),
             ])
         );
         matrix.set_lane(2, Mat2A::from_row_array(&[-9, -10, -11, -12]));
         assert_eq!(
             matrix,
             Mat2A::from_row_array(&[
-                i32x4::new([-1, -5, -9, 13]),
-                i32x4::new([-2, -6, -10, 14]),
-                i32x4::new([-3, -7, -11, 15]),
-                i32x4::new([-4, -8, -12, 16]),
+                i32x4::from_array([-1, -5, -9, 13]),
+                i32x4::from_array([-2, -6, -10, 14]),
+                i32x4::from_array([-3, -7, -11, 15]),
+                i32x4::from_array([-4, -8, -12, 16]),
             ])
         );
         matrix.set_lane(3, Mat2A::from_row_array(&[-13, -14, -15, -16]));
         assert_eq!(
             matrix,
             Mat2A::from_row_array(&[
-                i32x4::new([-1, -5, -9, -13]),
-                i32x4::new([-2, -6, -10, -14]),
-                i32x4::new([-3, -7, -11, -15]),
-                i32x4::new([-4, -8, -12, -16]),
+                i32x4::from_array([-1, -5, -9, -13]),
+                i32x4::from_array([-2, -6, -10, -14]),
+                i32x4::from_array([-3, -7, -11, -15]),
+                i32x4::from_array([-4, -8, -12, -16]),
             ])
         );
         assert_panic!(matrix.clone().set_lane(4, Matrix::ZERO));
@@ -602,7 +602,7 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_eq(&b),
-                    Wide::new(std::array::from_fn(
+                    Wide::from_array(std::array::from_fn(
                         |lane| if a.lane(lane) == b.lane(lane) {
                             T::from_bits(!0)
                         } else {
@@ -623,7 +623,7 @@ mod tests {
 
                 assert_test_eq!(
                     a.simd_ne(&b),
-                    Wide::new(std::array::from_fn(
+                    Wide::from_array(std::array::from_fn(
                         |lane| if a.lane(lane) != b.lane(lane) {
                             T::from_bits(!0)
                         } else {

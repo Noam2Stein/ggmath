@@ -13,7 +13,7 @@ pub(crate) trait WideTy:
 {
     type Array;
 
-    fn new(array: Self::Array) -> Self;
+    fn from_array(array: Self::Array) -> Self;
 
     fn simd_eq(self, other: Self) -> Self;
 
@@ -38,8 +38,8 @@ macro_rules! impl_wide {
             type Array = [$T; $LANES];
 
             #[inline(always)]
-            fn new(array: Self::Array) -> Self {
-                Self::new(array)
+            fn from_array(array: Self::Array) -> Self {
+                Self::from_array(array)
             }
 
             #[inline(always)]

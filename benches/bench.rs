@@ -353,7 +353,7 @@ macro_rules! wide_impl {
             const LANES: usize = $LANES;
 
             fn random(rng: &mut StdRng) -> Self {
-                Self::new(rng.random())
+                Self::from_array(rng.random())
             }
         }
     };

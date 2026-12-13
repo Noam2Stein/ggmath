@@ -364,7 +364,7 @@ mod wide {
                 type Input = [Category; $LANES];
 
                 fn random(state: &mut u64, input: Self::Input) -> Self {
-                    Self::new(std::array::from_fn(|lane| $T::random(state, input[lane])))
+                    Self::from_array(std::array::from_fn(|lane| $T::random(state, input[lane])))
                 }
             }
         };

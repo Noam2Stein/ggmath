@@ -255,7 +255,7 @@ mod wide {
 
                     // acos
                     let z3 = self.simd_lt($Wide::ZERO).select($Wide::PI - z1, z1);
-                    let z4 = $Wide::FRAC_PI_2 - z2.flip_signs(self);
+                    let z4 = $Wide::FRAC_PI_2 - z2.flipsign(self);
                     let acos = big.select(z3, z4);
 
                     acos

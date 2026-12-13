@@ -2747,7 +2747,7 @@ mod tests {
             for vector in random_iter::<Vector<N, Wide, Unaligned>>() {
                 assert_test_eq!(
                     vector.length(),
-                    Wide::new(std::array::from_fn(|lane| vector.lane(lane).length()))
+                    Wide::from_array(std::array::from_fn(|lane| vector.lane(lane).length()))
                 );
             }
         });
@@ -2759,7 +2759,7 @@ mod tests {
             for [a, b] in random_iter::<[Vector<N, Wide, Unaligned>; 2]>() {
                 assert_test_eq!(
                     a.distance(b),
-                    Wide::new(std::array::from_fn(|lane| a
+                    Wide::from_array(std::array::from_fn(|lane| a
                         .lane(lane)
                         .distance(b.lane(lane))))
                 );
@@ -2815,7 +2815,7 @@ mod tests {
                     vector.normalize_and_length(),
                     (
                         Vector::from_lane_fn(|lane| vector.lane(lane).normalize_and_length().0),
-                        Wide::new(std::array::from_fn(|lane| vector
+                        Wide::from_array(std::array::from_fn(|lane| vector
                             .lane(lane)
                             .normalize_and_length()
                             .1))
@@ -2831,7 +2831,7 @@ mod tests {
             for vector in random_iter::<Vector<N, Wide, Unaligned>>() {
                 assert_test_eq!(
                     vector.is_normalized(),
-                    Wide::new(std::array::from_fn(|lane| {
+                    Wide::from_array(std::array::from_fn(|lane| {
                         if vector.lane(lane).is_normalized() {
                             T::from_bits(!0)
                         } else {
@@ -2893,7 +2893,7 @@ mod tests {
             for [a, b] in random_iter::<[Vector<N, Wide, Unaligned>; 2]>() {
                 assert_test_eq_or_panic!(
                     a.angle_between(b),
-                    Wide::new(std::array::from_fn(|lane| {
+                    Wide::from_array(std::array::from_fn(|lane| {
                         a.lane(lane).angle_between(b.lane(lane))
                     })),
                     abs <= a.angle_between(b) * 1e-3 + 1e-3
@@ -3105,7 +3105,7 @@ mod tests {
             for [a, b] in random_iter::<[Vec2<Wide>; 2]>() {
                 assert_test_eq_or_panic!(
                     a.angle_to(b),
-                    Wide::new(core::array::from_fn(|lane| a
+                    Wide::from_array(core::array::from_fn(|lane| a
                         .lane(lane)
                         .angle_to(b.lane(lane)))),
                     abs <= a.angle_to(b).abs() * 1e-5 + 1e-5
@@ -3135,7 +3135,7 @@ mod tests {
             for [a, b] in random_iter::<[Vec2<Wide>; 2]>() {
                 assert_test_eq_or_panic!(
                     a.angle_from(b),
-                    Wide::new(core::array::from_fn(|lane| a
+                    Wide::from_array(core::array::from_fn(|lane| a
                         .lane(lane)
                         .angle_from(b.lane(lane)))),
                     abs <= a.angle_from(b).abs() * 1e-5 + 1e-5

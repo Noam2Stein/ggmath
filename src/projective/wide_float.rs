@@ -1811,7 +1811,7 @@ mod tests {
                     projective.to_scale_angle(),
                     (
                         Vec2::from_lane_fn(|lane| projective.lane(lane).to_scale_angle().0),
-                        Wide::new(std::array::from_fn(|lane| projective
+                        Wide::from_array(std::array::from_fn(|lane| projective
                             .lane(lane)
                             .to_scale_angle()
                             .1))
@@ -1841,7 +1841,7 @@ mod tests {
                             .lane(lane)
                             .to_scale_angle_translation()
                             .0),
-                        Wide::new(std::array::from_fn(|lane| projective
+                        Wide::from_array(std::array::from_fn(|lane| projective
                             .lane(lane)
                             .to_scale_angle_translation()
                             .1)),
@@ -2476,15 +2476,15 @@ mod tests {
                     assert_test_eq_or_panic!(
                         projective.to_euler(order),
                         (
-                            Wide::new(std::array::from_fn(|lane| projective
+                            Wide::from_array(std::array::from_fn(|lane| projective
                                 .lane(lane)
                                 .to_euler(order)
                                 .0)),
-                            Wide::new(std::array::from_fn(|lane| projective
+                            Wide::from_array(std::array::from_fn(|lane| projective
                                 .lane(lane)
                                 .to_euler(order)
                                 .1)),
-                            Wide::new(std::array::from_fn(|lane| projective
+                            Wide::from_array(std::array::from_fn(|lane| projective
                                 .lane(lane)
                                 .to_euler(order)
                                 .2))

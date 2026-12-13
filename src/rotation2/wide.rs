@@ -35,8 +35,8 @@ where
     /// assert_eq!(
     ///     Rot2::<i32x4>::from_lanes(&lanes),
     ///     Rot2::from_cos_sin(
-    ///         i32x4::new([1, 3, 5, 7]),
-    ///         i32x4::new([2, 4, 6, 8]),
+    ///         i32x4::from_array([1, 3, 5, 7]),
+    ///         i32x4::from_array([2, 4, 6, 8]),
     ///     ),
     /// );
     /// ```
@@ -56,8 +56,8 @@ where
     /// # use wide::i32x4;
     /// #
     /// let rotation = Rot2::from_cos_sin(
-    ///     i32x4::new([1, 3, 5, 7]),
-    ///     i32x4::new([2, 4, 6, 8]),
+    ///     i32x4::from_array([1, 3, 5, 7]),
+    ///     i32x4::from_array([2, 4, 6, 8]),
     /// );
     /// assert_eq!(
     ///     rotation.to_lanes(),
@@ -93,8 +93,8 @@ where
     /// assert_eq!(
     ///     Rot2::<i32x4>::from_lane_fn(|lane_index| lanes[lane_index]),
     ///     Rot2::from_cos_sin(
-    ///         i32x4::new([1, 3, 5, 7]),
-    ///         i32x4::new([2, 4, 6, 8]),
+    ///         i32x4::from_array([1, 3, 5, 7]),
+    ///         i32x4::from_array([2, 4, 6, 8]),
     ///     ),
     /// );
     /// ```
@@ -122,8 +122,8 @@ where
     /// # use wide::i32x4;
     /// #
     /// let rotation = Rot2::from_cos_sin(
-    ///     i32x4::new([1, 3, 5, 7]),
-    ///     i32x4::new([2, 4, 6, 8]),
+    ///     i32x4::from_array([1, 3, 5, 7]),
+    ///     i32x4::from_array([2, 4, 6, 8]),
     /// );
     /// assert_eq!(rotation.lane(1), Rot2::from_cos_sin(3, 4));
     /// ```
@@ -148,15 +148,15 @@ where
     /// # use wide::i32x4;
     /// #
     /// let mut rotation = Rot2::from_cos_sin(
-    ///     i32x4::new([1, 3, 5, 7]),
-    ///     i32x4::new([2, 4, 6, 8]),
+    ///     i32x4::from_array([1, 3, 5, 7]),
+    ///     i32x4::from_array([2, 4, 6, 8]),
     /// );
     /// rotation.set_lane(1, Rot2::IDENTITY);
     /// assert_eq!(
     ///     rotation,
     ///     Rot2::from_cos_sin(
-    ///         i32x4::new([1, 1, 5, 7]),
-    ///         i32x4::new([2, 0, 6, 8]),
+    ///         i32x4::from_array([1, 1, 5, 7]),
+    ///         i32x4::from_array([2, 0, 6, 8]),
     ///     ),
     /// );
     /// ```
@@ -256,7 +256,10 @@ mod tests {
                 Rot2A::from_cos_sin(5, 6),
                 Rot2A::from_cos_sin(7, 8),
             ]),
-            Rot2A::from_cos_sin(i32x4::new([1, 3, 5, 7]), i32x4::new([2, 4, 6, 8])),
+            Rot2A::from_cos_sin(
+                i32x4::from_array([1, 3, 5, 7]),
+                i32x4::from_array([2, 4, 6, 8])
+            ),
         );
     }
 
@@ -269,14 +272,21 @@ mod tests {
                 Rot2A::from_cos_sin(5, 6),
                 Rot2A::from_cos_sin(7, 8),
             ][i]),
-            Rot2A::from_cos_sin(i32x4::new([1, 3, 5, 7]), i32x4::new([2, 4, 6, 8])),
+            Rot2A::from_cos_sin(
+                i32x4::from_array([1, 3, 5, 7]),
+                i32x4::from_array([2, 4, 6, 8])
+            ),
         );
     }
 
     #[test]
     fn test_to_lanes() {
         assert_eq!(
-            Rot2A::from_cos_sin(i32x4::new([1, 3, 5, 7]), i32x4::new([2, 4, 6, 8])).to_lanes(),
+            Rot2A::from_cos_sin(
+                i32x4::from_array([1, 3, 5, 7]),
+                i32x4::from_array([2, 4, 6, 8])
+            )
+            .to_lanes(),
             [
                 Rot2A::from_cos_sin(1, 2),
                 Rot2A::from_cos_sin(3, 4),
@@ -288,7 +298,10 @@ mod tests {
 
     #[test]
     fn test_lane() {
-        let rotation = Rot2A::from_cos_sin(i32x4::new([1, 3, 5, 7]), i32x4::new([2, 4, 6, 8]));
+        let rotation = Rot2A::from_cos_sin(
+            i32x4::from_array([1, 3, 5, 7]),
+            i32x4::from_array([2, 4, 6, 8]),
+        );
 
         assert_eq!(rotation.lane(0), Rot2A::from_cos_sin(1, 2));
         assert_eq!(rotation.lane(1), Rot2A::from_cos_sin(3, 4));
@@ -299,27 +312,42 @@ mod tests {
 
     #[test]
     fn test_set_lane() {
-        let mut rotation = Rot2A::from_cos_sin(i32x4::new([1, 3, 5, 7]), i32x4::new([2, 4, 6, 8]));
+        let mut rotation = Rot2A::from_cos_sin(
+            i32x4::from_array([1, 3, 5, 7]),
+            i32x4::from_array([2, 4, 6, 8]),
+        );
 
         rotation.set_lane(0, Rot2A::from_cos_sin(-1, -2));
         assert_eq!(
             rotation,
-            Rot2A::from_cos_sin(i32x4::new([-1, 3, 5, 7]), i32x4::new([-2, 4, 6, 8]))
+            Rot2A::from_cos_sin(
+                i32x4::from_array([-1, 3, 5, 7]),
+                i32x4::from_array([-2, 4, 6, 8])
+            )
         );
         rotation.set_lane(1, Rot2A::from_cos_sin(-3, -4));
         assert_eq!(
             rotation,
-            Rot2A::from_cos_sin(i32x4::new([-1, -3, 5, 7]), i32x4::new([-2, -4, 6, 8]))
+            Rot2A::from_cos_sin(
+                i32x4::from_array([-1, -3, 5, 7]),
+                i32x4::from_array([-2, -4, 6, 8])
+            )
         );
         rotation.set_lane(2, Rot2A::from_cos_sin(-5, -6));
         assert_eq!(
             rotation,
-            Rot2A::from_cos_sin(i32x4::new([-1, -3, -5, 7]), i32x4::new([-2, -4, -6, 8]))
+            Rot2A::from_cos_sin(
+                i32x4::from_array([-1, -3, -5, 7]),
+                i32x4::from_array([-2, -4, -6, 8])
+            )
         );
         rotation.set_lane(3, Rot2A::from_cos_sin(-7, -8));
         assert_eq!(
             rotation,
-            Rot2A::from_cos_sin(i32x4::new([-1, -3, -5, -7]), i32x4::new([-2, -4, -6, -8]))
+            Rot2A::from_cos_sin(
+                i32x4::from_array([-1, -3, -5, -7]),
+                i32x4::from_array([-2, -4, -6, -8])
+            )
         );
         assert_panic!(rotation.clone().set_lane(4, Rot2A::IDENTITY));
     }
