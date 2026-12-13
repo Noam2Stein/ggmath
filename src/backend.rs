@@ -14,11 +14,21 @@ cfg_select! {
         all(target_arch = "wasm32", target_feature = "simd128"),
     ) => {
         mod f32;
+        mod i32;
+        mod u32;
     }
     _ => {
         impl DefaultBackend<3, Aligned> for f32 {}
 
         impl DefaultBackend<4, Aligned> for f32 {}
+
+        impl DefaultBackend<3, Aligned> for i32 {}
+
+        impl DefaultBackend<4, Aligned> for i32 {}
+
+        impl DefaultBackend<3, Aligned> for u32 {}
+
+        impl DefaultBackend<4, Aligned> for u32 {}
     }
 }
 
@@ -531,7 +541,9 @@ impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i8 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i16 {}
 
-impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i32 {}
+impl DefaultBackend<2, Aligned> for i32 {}
+
+impl<const N: usize> DefaultBackend<N, Unaligned> for i32 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i64 {}
 
@@ -543,7 +555,9 @@ impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u8 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u16 {}
 
-impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u32 {}
+impl DefaultBackend<2, Aligned> for u32 {}
+
+impl<const N: usize> DefaultBackend<N, Unaligned> for u32 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u64 {}
 
