@@ -181,6 +181,8 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 /// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Proj2A<f32>`](f32) | [`[wide::f32x4; 3]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 48           | 16                |
+/// | [`Proj2A<i32>`](i32) | [`[wide::i32x4; 3]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 48           | 16                |
+/// | [`Proj2A<u32>`](u32) | [`[wide::u32x4; 3]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 48           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Mat2A`]: crate::Mat2A
@@ -230,6 +232,8 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 /// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Proj3A<f32>`](f32) | [`[wide::f32x4; 4]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 64           | 16                |
+/// | [`Proj3A<i32>`](i32) | [`[wide::i32x4; 4]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 64           | 16                |
+/// | [`Proj3A<u32>`](u32) | [`[wide::u32x4; 4]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 64           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Mat3A`]: crate::Mat3A

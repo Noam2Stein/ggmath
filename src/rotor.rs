@@ -219,10 +219,14 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 /// | Type                  | Storage         | Size (bytes) | Alignment (bytes) |
 /// | --------------------- | --------------- | ------------ | ----------------- |
 /// | [`Rotor3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Rotor3A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Rotor3A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`rotor.normalize()`]: Rotor#method.normalize
 /// [`Vec4A<T>`]: crate::Vec4A
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Rotor3A<T> = Rotor<3, T, Aligned>;
 
 impl<T, A: Alignment> Rotor<3, T, A>

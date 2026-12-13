@@ -120,11 +120,15 @@ pub type Mask2A<T> = Mask<2, T, Aligned>;
 /// | Type                 | Storage         | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | --------------- | ------------ | ----------------- |
 /// | [`Mask3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Mask3A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Mask3A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
 /// [`Vec3A<T>`]: crate::Vec3A
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Mask3A<T> = Mask<3, T, Aligned>;
 
 /// A 4-element vector mask.
@@ -144,11 +148,15 @@ pub type Mask3A<T> = Mask<3, T, Aligned>;
 /// | Type                 | Storage         | Size (bytes) | Alignment (bytes) |
 /// | -------------------- | --------------- | ------------ | ----------------- |
 /// | [`Mask4A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Mask4A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Mask4A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
 /// [`Vec4A<T>`]: crate::Vec4A
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Mask4A<T> = Mask<4, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Mask<N, T, A>
