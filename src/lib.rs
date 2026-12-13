@@ -110,7 +110,9 @@ types fall back to unaligned storage without padding. See the documentation on
 each SIMD type for precise layout information.
 
 Internally, appropriate functions have handwritten SIMD-optimized
-implementations using [`core::arch`] intrinsics.
+implementations. [`wide`] is used to implement most SIMD code (it is `ggmath`'s
+only mandatory dependency). [`core::arch`] intrinsics are used when
+functionality is missing from [`wide`].
 
 For storage in memory, SIMD alignment is a tradeoff. Alignment usually makes
 loading values into SIMD registers faster. Alignment usually results in padding;
