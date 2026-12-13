@@ -178,9 +178,9 @@ pub type Proj3<T> = Projective<3, T, Unaligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                 | Storage                          | Size (bytes) | Alignment (bytes) |
-/// | -------------------- | -------------------------------- | ------------ | ----------------- |
-/// | [`Proj2A<f32>`](f32) | `[__m128; 3]`/`[float32x4_t; 3]` | 48           | 16                |
+/// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
+/// | [`Proj2A<f32>`](f32) | [`[wide::f32x4; 3]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 48           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Mat2A`]: crate::Mat2A
@@ -227,9 +227,9 @@ pub type Proj2A<T> = Projective<2, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                 | Storage                          | Size (bytes) | Alignment (bytes) |
-/// | -------------------- | -------------------------------- | ------------ | ----------------- |
-/// | [`Proj3A<f32>`](f32) | `[__m128; 4]`/`[float32x4_t; 4]` | 64           | 16                |
+/// | Type                 | Storage                                                                  | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
+/// | [`Proj3A<f32>`](f32) | [`[wide::f32x4; 4]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 64           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Mat3A`]: crate::Mat3A
