@@ -20,6 +20,13 @@ rand = { version = "0.10.5", optional = true, default-features = false }
 serde = { version = "1.0.230", optional = true, default-features = false }
 wide = { version = "1.8.0", optional = true, default-features = false }
 
+# `wide` is used internally for SIMD backends on target configurations with:
+#
+# - `target_feature = "sse2"`
+# - `target_arch = "aarch64"`
+[target.'cfg(any(target_feature = "sse2", target_arch = "aarch64"))'.dependencies]
+wide = { version = "1.8.0", default-features = false }
+
 [package.metadata.docs.rs]
 features = ["wide"]
 

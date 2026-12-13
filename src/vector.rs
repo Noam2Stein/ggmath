@@ -173,9 +173,11 @@ pub type Vec2A<T> = Vector<2, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
-/// | ------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Vec3A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
+/// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | --------------- | ------------ | ----------------- |
+/// | [`Vec3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+///
+/// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
 pub type Vec3A<T> = Vector<3, T, Aligned>;
 
 /// A 4D vector.
@@ -198,9 +200,11 @@ pub type Vec3A<T> = Vector<3, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
-/// | ------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Vec4A<f32>`](f32) | `__m128`/`float32x4_t` | 16           | 16                |
+/// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | --------------- | ------------ | ----------------- |
+/// | [`Vec4A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+///
+/// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
 pub type Vec4A<T> = Vector<4, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Vector<N, T, A>

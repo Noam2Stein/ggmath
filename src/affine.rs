@@ -152,9 +152,9 @@ pub type Affine3<T> = Affine<3, T, Unaligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                   | Storage                          | Size (bytes) | Alignment (bytes) |
-/// | ---------------------- | -------------------------------- | ------------ | ----------------- |
-/// | [`Affine2A<f32>`](f32) | `[__m128; 2]`/`[float32x4_t; 2]` | 32           | 16                |
+/// | Type                   | Storage                                                                  | Size (bytes) | Alignment (bytes) |
+/// | ---------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
+/// | [`Affine2A<f32>`](f32) | [`[wide::f32x4; 2]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 32           | 16                |
 ///
 /// [`Proj2A`]: crate::Proj2A
 /// [`Mat2A`]: crate::Mat2A
@@ -186,9 +186,9 @@ pub type Affine2A<T> = Affine<2, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                   | Storage                          | Size (bytes) | Alignment (bytes) |
-/// | ---------------------- | -------------------------------- | ------------ | ----------------- |
-/// | [`Affine3A<f32>`](f32) | `[__m128; 4]`/`[float32x4_t; 4]` | 64           | 16                |
+/// | Type                   | Storage                                                                  | Size (bytes) | Alignment (bytes) |
+/// | ---------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
+/// | [`Affine3A<f32>`](f32) | [`[wide::f32x4; 4]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 64           | 16                |
 ///
 /// [`Proj3A`]: crate::Proj3A
 /// [`Mat3A`]: crate::Mat3A
