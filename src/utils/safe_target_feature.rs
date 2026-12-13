@@ -25,6 +25,7 @@ macro_rules! safe_target_feature {
 
             // SAFETY: The function only requires target features that are
             // enabled via cfg.
+            #[allow(unused_unsafe)]
             unsafe { safe_target_feature_helper_fn($($param),*) }
         }
     };

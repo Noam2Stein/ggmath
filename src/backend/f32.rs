@@ -1,3 +1,5 @@
+#[cfg(target_arch = "wasm32")]
+use core::arch::wasm32::*;
 #[cfg(target_arch = "x86")]
 use core::arch::x86::*;
 #[cfg(target_arch = "x86_64")]
@@ -116,6 +118,15 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
                 // `-0.0`.
                 vaddvq_f32(vsetq_lane_f32(-0.0, vector, 3))
             }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = u32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = u32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_add(f32x4_add(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
+            }
         }
     }
     }
@@ -135,6 +146,15 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
             }
             target_arch = "aarch64" => {
                 vector.x * vector.y * vector.z
+            }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = u32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = u32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_mul(f32x4_mul(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
             }
         }
     }
@@ -266,6 +286,12 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
                 // (a + b) + (c + d)
                 vaddv_f32(vpadd_f32(vget_low_f32(vector), vget_high_f32(vector)))
             }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let vector = f32x4_add(vector, u32x4_shuffle::<1, 0, 3, 0>(vector, vector));
+                let vector = f32x4_add(vector, u32x4_shuffle::<2, 0, 0, 0>(vector, vector));
+                f32x4_extract_lane::<0>(vector)
+            }
         }
     }
     }
@@ -285,6 +311,12 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
                 let bcda = vextq_f32::<1>(vector, vector);
                 let temp = vmulq_f32(vector, bcda);
                 vgetq_lane_f32::<0>(temp) * vgetq_lane_f32::<2>(temp)
+            }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let vector = f32x4_mul(vector, u32x4_shuffle::<1, 0, 3, 0>(vector, vector));
+                let vector = f32x4_mul(vector, u32x4_shuffle::<2, 0, 0, 0>(vector, vector));
+                f32x4_extract_lane::<0>(vector)
             }
         }
     }
@@ -411,6 +443,9 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
 
                 bitmask == 0b111
             }
+            target_arch = "wasm32" => {
+                mask.0.to_bitmask() & 0b111 == 0b111
+            }
         }
     }
     }
@@ -435,6 +470,9 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
                 let bitmask = vget_lane_u32::<0>(reduce_2) | vget_lane_u32::<1>(reduce_2);
 
                 bitmask != 0
+            }
+            target_arch = "wasm32" => {
+                mask.0.to_bitmask() & 0b111 != 0
             }
         }
     }
@@ -497,6 +535,9 @@ unsafe impl MaskBackend<3, Aligned> for f32 {
                 let bitmask = vget_lane_u32::<0>(reduce_2) | vget_lane_u32::<1>(reduce_2);
 
                 bitmask == 0b111
+            }
+            target_arch = "wasm32" => {
+                mask.0.to_bitmask() & 0b111 == other.0.to_bitmask() & 0b111
             }
         }
     }
@@ -703,6 +744,15 @@ impl FloatVectorBackend<3, Aligned> for f32 {
                 let vector = float32x4_t::from(vector.0);
                 vmaxvq_f32(vsetq_lane_f32::<3>(f32::NEG_INFINITY, vector))
             }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = i32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = i32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_pmax(f32x4_pmax(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
+            }
         }
     }
     }
@@ -726,6 +776,15 @@ impl FloatVectorBackend<3, Aligned> for f32 {
             target_arch = "aarch64" => {
                 let vector = float32x4_t::from(vector.0);
                 vminvq_f32(vsetq_lane_f32::<3>(f32::INFINITY, vector))
+            }
+            target_arch = "wasm32" => {
+                let vector = v128::from(vector.0);
+                let e0 = vector;
+                let e1 = i32x4_shuffle::<1, 0, 0, 0>(vector, vector);
+                let e2 = i32x4_shuffle::<2, 0, 0, 0>(vector, vector);
+
+                let result = f32x4_pmin(f32x4_pmin(e0, e1), e2);
+                f32x4_extract_lane::<0>(result)
             }
         }
     }
