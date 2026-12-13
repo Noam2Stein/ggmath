@@ -216,9 +216,9 @@ pub type Rotor3<T> = Rotor<3, T, Unaligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                  | Storage                | Size (bytes) | Alignment (bytes) |
-/// | --------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Rotor3A<f32>`](f32) | [`wide::f32x4`]        | 16           | 16                |
+/// | Type                  | Storage         | Size (bytes) | Alignment (bytes) |
+/// | --------------------- | --------------- | ------------ | ----------------- |
+/// | [`Rotor3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
 ///
 /// [`rotor.normalize()`]: Rotor#method.normalize
 /// [`Vec4A<T>`]: crate::Vec4A

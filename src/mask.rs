@@ -117,9 +117,9 @@ pub type Mask2A<T> = Mask<2, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                 | Storage                | Size (bytes) | Alignment (bytes) |
-/// | -------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Mask3A<f32>`](f32) | [`wide::f32x4`]        | 16           | 16                |
+/// | Type                 | Storage         | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | --------------- | ------------ | ----------------- |
+/// | [`Mask3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A
@@ -141,9 +141,9 @@ pub type Mask3A<T> = Mask<3, T, Aligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                 | Storage                | Size (bytes) | Alignment (bytes) |
-/// | -------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Mask4A<f32>`](f32) | [`wide::f32x4`]        | 16           | 16                |
+/// | Type                 | Storage         | Size (bytes) | Alignment (bytes) |
+/// | -------------------- | --------------- | ------------ | ----------------- |
+/// | [`Mask4A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
 ///
 /// [`Vec3A<bool>`]: crate::Vec3A
 /// [`Vec3A<f32>`]: crate::Vec3A

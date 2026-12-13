@@ -193,9 +193,9 @@ pub type Mat4<T> = Matrix<4, T, Unaligned>;
 ///
 /// On target configurations `x86`/`x86_64` with SSE2, and `aarch64` with NEON:
 ///
-/// | Type                | Storage                | Size (bytes) | Alignment (bytes) |
-/// | ------------------- | ---------------------- | ------------ | ----------------- |
-/// | [`Mat2A<f32>`](f32) | [`wide::f32x4`]        | 16           | 16                |
+/// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
+/// | ------------------- | --------------- | ------------ | ----------------- |
+/// | [`Mat2A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Proj2A`]: crate::Proj2A
