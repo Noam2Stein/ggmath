@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#119](https://github.com/Noam2Stein/ggmath/pull/119): Update all dependencies
   to their newest versions
 
+- [#120](https://github.com/Noam2Stein/ggmath/pull/120): Add the `wide` crate as
+  a non-optional internal dependency, and refactor internal SIMD code to use it
+  where possible
+
 ## [0.18.3] - 2026-12-06
 
 ### Changed
