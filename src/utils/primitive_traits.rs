@@ -1,6 +1,8 @@
 #[cfg(feature = "libm")]
 use libm::Libm;
 
+use crate::{PrimitiveSigned, PrimitiveUnsigned};
+
 /// An internal trait that wraps primitive-float functions used in generic
 /// contexts.
 pub(crate) trait PrimitiveFloatUtils: Sized {
@@ -142,6 +144,42 @@ pub(crate) trait PrimitiveSignedUtils: Sized {
 
     #[expect(clippy::wrong_self_convention)]
     fn is_negative(self) -> bool;
+
+    fn saturating_add_unsigned(self, rhs: Self::Unsigned) -> Self
+    where
+        Self: PrimitiveSigned;
+
+    fn saturating_sub_unsigned(self, rhs: Self::Unsigned) -> Self
+    where
+        Self: PrimitiveSigned;
+
+    fn overflowing_add_unsigned(self, rhs: Self::Unsigned) -> (Self, bool)
+    where
+        Self: PrimitiveSigned;
+
+    fn overflowing_sub_unsigned(self, rhs: Self::Unsigned) -> (Self, bool)
+    where
+        Self: PrimitiveSigned;
+}
+
+/// An internal trait that wraps primitive-unsigned-integer functions used in
+/// generic contexts.
+pub(crate) trait PrimitiveUnsignedUtils: Sized {
+    fn saturating_add_signed(self, rhs: Self::Signed) -> Self
+    where
+        Self: PrimitiveUnsigned;
+
+    fn saturating_sub_signed(self, rhs: Self::Signed) -> Self
+    where
+        Self: PrimitiveUnsigned;
+
+    fn overflowing_add_signed(self, rhs: Self::Signed) -> (Self, bool)
+    where
+        Self: PrimitiveUnsigned;
+
+    fn overflowing_sub_signed(self, rhs: Self::Signed) -> (Self, bool)
+    where
+        Self: PrimitiveUnsigned;
 }
 
 macro_rules! impl_float {
@@ -606,6 +644,26 @@ macro_rules! impl_signed {
             fn is_negative(self) -> bool {
                 self.is_negative()
             }
+
+            #[inline(always)]
+            fn saturating_add_unsigned(self, rhs: $UnsignedT) -> Self {
+                self.saturating_add_unsigned(rhs)
+            }
+
+            #[inline(always)]
+            fn saturating_sub_unsigned(self, rhs: $UnsignedT) -> Self {
+                self.saturating_sub_unsigned(rhs)
+            }
+
+            #[inline(always)]
+            fn overflowing_add_unsigned(self, rhs: $UnsignedT) -> (Self, bool) {
+                self.overflowing_add_unsigned(rhs)
+            }
+
+            #[inline(always)]
+            fn overflowing_sub_unsigned(self, rhs: $UnsignedT) -> (Self, bool) {
+                self.overflowing_sub_unsigned(rhs)
+            }
         }
     };
 }
@@ -615,3 +673,35 @@ impl_signed!(i32, u32);
 impl_signed!(i64, u64);
 impl_signed!(i128, u128);
 impl_signed!(isize, usize);
+
+macro_rules! impl_unsigned {
+    ($T:ident, $SignedT:ident) => {
+        impl PrimitiveUnsignedUtils for $T {
+            #[inline(always)]
+            fn saturating_add_signed(self, rhs: $SignedT) -> Self {
+                self.saturating_add_signed(rhs)
+            }
+
+            #[inline(always)]
+            fn saturating_sub_signed(self, rhs: $SignedT) -> Self {
+                self.saturating_sub_signed(rhs)
+            }
+
+            #[inline(always)]
+            fn overflowing_add_signed(self, rhs: $SignedT) -> (Self, bool) {
+                self.overflowing_add_signed(rhs)
+            }
+
+            #[inline(always)]
+            fn overflowing_sub_signed(self, rhs: $SignedT) -> (Self, bool) {
+                self.overflowing_sub_signed(rhs)
+            }
+        }
+    };
+}
+impl_unsigned!(u8, i8);
+impl_unsigned!(u16, i16);
+impl_unsigned!(u32, i32);
+impl_unsigned!(u64, i64);
+impl_unsigned!(u128, i128);
+impl_unsigned!(usize, isize);
