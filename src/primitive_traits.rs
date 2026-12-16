@@ -133,6 +133,11 @@ pub trait PrimitiveInteger:
     + IntegerVectorBackend<3, Unaligned>
     + IntegerVectorBackend<4, Unaligned>
 {
+    /// The unsigned integer type with equal width.
+    type Unsigned: PrimitiveUnsigned<Signed = Self::Signed>;
+
+    /// The signed integer type with equal width.
+    type Signed: PrimitiveSigned<Unsigned = Self::Unsigned>;
 }
 
 /// A trait for all primitive signed integer types.
@@ -165,7 +170,7 @@ pub trait PrimitiveInteger:
 #[expect(private_bounds)]
 pub trait PrimitiveSigned:
     Sealed
-    + PrimitiveInteger
+    + PrimitiveInteger<Signed = Self>
     + Neg<Output = Self>
     + NegOne
     + PrimitiveSignedUtils
@@ -176,8 +181,6 @@ pub trait PrimitiveSigned:
     + SignedVectorBackend<3, Unaligned>
     + SignedVectorBackend<4, Unaligned>
 {
-    /// The unsigned integer type with equal width.
-    type Unsigned: PrimitiveUnsigned<Signed = Self>;
 }
 
 /// A trait for all primitive unsigned integer types.
@@ -194,7 +197,7 @@ pub trait PrimitiveSigned:
 #[expect(private_bounds)]
 pub trait PrimitiveUnsigned:
     Sealed
-    + PrimitiveInteger
+    + PrimitiveInteger<Unsigned = Self>
     + PrimitiveUnsignedUtils
     + UnsignedVectorBackend<2, Unaligned>
     + UnsignedVectorBackend<3, Unaligned>
@@ -203,8 +206,6 @@ pub trait PrimitiveUnsigned:
     + UnsignedVectorBackend<3, Aligned>
     + UnsignedVectorBackend<4, Aligned>
 {
-    /// The signed integer type with equal width.
-    type Signed: PrimitiveSigned<Unsigned = Self>;
 }
 
 impl PrimitiveFloat for f32 {
@@ -214,56 +215,68 @@ impl PrimitiveFloat for f64 {
     type Bits = u64;
 }
 
-impl PrimitiveInteger for i8 {}
-impl PrimitiveInteger for i16 {}
-impl PrimitiveInteger for i32 {}
-impl PrimitiveInteger for i64 {}
-impl PrimitiveInteger for i128 {}
-impl PrimitiveInteger for isize {}
-impl PrimitiveInteger for u8 {}
-impl PrimitiveInteger for u16 {}
-impl PrimitiveInteger for u32 {}
-impl PrimitiveInteger for u64 {}
-impl PrimitiveInteger for u128 {}
-impl PrimitiveInteger for usize {}
-
-impl PrimitiveSigned for i8 {
+impl PrimitiveInteger for i8 {
     type Unsigned = u8;
-}
-impl PrimitiveSigned for i16 {
-    type Unsigned = u16;
-}
-impl PrimitiveSigned for i32 {
-    type Unsigned = u32;
-}
-impl PrimitiveSigned for i64 {
-    type Unsigned = u64;
-}
-impl PrimitiveSigned for i128 {
-    type Unsigned = u128;
-}
-impl PrimitiveSigned for isize {
-    type Unsigned = usize;
-}
-
-impl PrimitiveUnsigned for u8 {
     type Signed = i8;
 }
-impl PrimitiveUnsigned for u16 {
+impl PrimitiveInteger for i16 {
+    type Unsigned = u16;
     type Signed = i16;
 }
-impl PrimitiveUnsigned for u32 {
+impl PrimitiveInteger for i32 {
+    type Unsigned = u32;
     type Signed = i32;
 }
-impl PrimitiveUnsigned for u64 {
+impl PrimitiveInteger for i64 {
+    type Unsigned = u64;
     type Signed = i64;
 }
-impl PrimitiveUnsigned for u128 {
+impl PrimitiveInteger for i128 {
+    type Unsigned = u128;
     type Signed = i128;
 }
-impl PrimitiveUnsigned for usize {
+impl PrimitiveInteger for isize {
+    type Unsigned = usize;
     type Signed = isize;
 }
+impl PrimitiveInteger for u8 {
+    type Unsigned = u8;
+    type Signed = i8;
+}
+impl PrimitiveInteger for u16 {
+    type Unsigned = u16;
+    type Signed = i16;
+}
+impl PrimitiveInteger for u32 {
+    type Unsigned = u32;
+    type Signed = i32;
+}
+impl PrimitiveInteger for u64 {
+    type Unsigned = u64;
+    type Signed = i64;
+}
+impl PrimitiveInteger for u128 {
+    type Unsigned = u128;
+    type Signed = i128;
+}
+impl PrimitiveInteger for usize {
+    type Unsigned = usize;
+    type Signed = isize;
+}
+
+impl PrimitiveSigned for i8 {}
+impl PrimitiveSigned for i16 {}
+impl PrimitiveSigned for i32 {}
+impl PrimitiveSigned for i64 {}
+impl PrimitiveSigned for i128 {}
+impl PrimitiveSigned for isize {}
+
+impl PrimitiveUnsigned for u8 {}
+impl PrimitiveUnsigned for u16 {}
+impl PrimitiveUnsigned for u32 {}
+impl PrimitiveUnsigned for u64 {}
+impl PrimitiveUnsigned for u128 {}
+impl PrimitiveUnsigned for usize {}
 
 trait Sealed {}
 
