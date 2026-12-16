@@ -3090,7 +3090,7 @@ where
     #[inline]
     fn saturating_add_unsigned(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<2, Self, A> {
         Vector::<2, T, A>::new(
             vector.x.saturating_add_unsigned(rhs.x),
@@ -3101,7 +3101,7 @@ where
     #[inline]
     fn saturating_sub_unsigned(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<2, Self, A> {
         Vector::<2, T, A>::new(
             vector.x.saturating_sub_unsigned(rhs.x),
@@ -3112,7 +3112,7 @@ where
     #[inline]
     fn overflowing_add_unsigned(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
@@ -3125,7 +3125,7 @@ where
     #[inline]
     fn overflowing_sub_unsigned(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
@@ -3193,7 +3193,7 @@ where
     #[inline]
     fn saturating_add_unsigned(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<3, Self, A> {
         Vector::<3, T, A>::new(
             vector.x.saturating_add_unsigned(rhs.x),
@@ -3205,7 +3205,7 @@ where
     #[inline]
     fn saturating_sub_unsigned(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<3, Self, A> {
         Vector::<3, T, A>::new(
             vector.x.saturating_sub_unsigned(rhs.x),
@@ -3217,7 +3217,7 @@ where
     #[inline]
     fn overflowing_add_unsigned(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
@@ -3231,7 +3231,7 @@ where
     #[inline]
     fn overflowing_sub_unsigned(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
@@ -3310,7 +3310,7 @@ where
     #[inline]
     fn saturating_add_unsigned(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<4, Self, A> {
         Vector::<4, T, A>::new(
             vector.x.saturating_add_unsigned(rhs.x),
@@ -3323,7 +3323,7 @@ where
     #[inline]
     fn saturating_sub_unsigned(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> Vector<4, Self, A> {
         Vector::<4, T, A>::new(
             vector.x.saturating_sub_unsigned(rhs.x),
@@ -3336,7 +3336,7 @@ where
     #[inline]
     fn overflowing_add_unsigned(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
@@ -3351,7 +3351,7 @@ where
     #[inline]
     fn overflowing_sub_unsigned(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveSigned>::Unsigned, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
     ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
@@ -3371,7 +3371,7 @@ where
     #[inline]
     fn saturating_add_signed(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_add_signed(rhs.x),
@@ -3382,7 +3382,7 @@ where
     #[inline]
     fn saturating_sub_signed(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_sub_signed(rhs.x),
@@ -3393,7 +3393,7 @@ where
     #[inline]
     fn overflowing_add_signed(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
@@ -3406,7 +3406,7 @@ where
     #[inline]
     fn overflowing_sub_signed(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
@@ -3424,7 +3424,7 @@ where
     #[inline]
     fn saturating_add_signed(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_add_signed(rhs.x),
@@ -3436,7 +3436,7 @@ where
     #[inline]
     fn saturating_sub_signed(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.saturating_sub_signed(rhs.x),
@@ -3448,7 +3448,7 @@ where
     #[inline]
     fn overflowing_add_signed(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
@@ -3462,7 +3462,7 @@ where
     #[inline]
     fn overflowing_sub_signed(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
@@ -3481,7 +3481,7 @@ where
     #[inline]
     fn saturating_add_signed(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_add_signed(rhs.x),
@@ -3494,7 +3494,7 @@ where
     #[inline]
     fn saturating_sub_signed(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
     ) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.saturating_sub_signed(rhs.x),
@@ -3507,7 +3507,7 @@ where
     #[inline]
     fn overflowing_add_signed(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
@@ -3522,7 +3522,7 @@ where
     #[inline]
     fn overflowing_sub_signed(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, <Self as PrimitiveUnsigned>::Signed, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
     ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
         let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
         let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
