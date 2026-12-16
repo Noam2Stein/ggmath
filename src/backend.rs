@@ -379,6 +379,8 @@ where
     #[track_caller]
     fn saturating_div(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
+    fn wrapping_neg(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
     fn wrapping_add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
     fn wrapping_sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
@@ -432,6 +434,8 @@ where
     fn positive_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
     fn negative_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+
+    fn saturating_neg(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
     fn saturating_add_unsigned(
         vector: Vector<N, Self, A>,
@@ -2499,6 +2503,11 @@ where
     }
 
     #[inline]
+    fn wrapping_neg(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_neg(), vector.y.wrapping_neg())
+    }
+
+    #[inline]
     fn wrapping_add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_add(rhs.x), vector.y.wrapping_add(rhs.y))
     }
@@ -2680,6 +2689,15 @@ where
             vector.x.saturating_div(rhs.x),
             vector.y.saturating_div(rhs.y),
             vector.z.saturating_div(rhs.z),
+        )
+    }
+
+    #[inline]
+    fn wrapping_neg(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_neg(),
+            vector.y.wrapping_neg(),
+            vector.z.wrapping_neg(),
         )
     }
 
@@ -2900,6 +2918,16 @@ where
     }
 
     #[inline]
+    fn wrapping_neg(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_neg(),
+            vector.y.wrapping_neg(),
+            vector.z.wrapping_neg(),
+            vector.w.wrapping_neg(),
+        )
+    }
+
+    #[inline]
     fn wrapping_add(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_add(rhs.x),
@@ -3055,6 +3083,11 @@ where
     }
 
     #[inline]
+    fn saturating_neg(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+        Vector::<2, T, A>::new(vector.x.saturating_neg(), vector.y.saturating_neg())
+    }
+
+    #[inline]
     fn saturating_add_unsigned(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, <Self as PrimitiveSigned>::Unsigned, A>,
@@ -3145,6 +3178,15 @@ where
             vector.x.is_negative(),
             vector.y.is_negative(),
             vector.z.is_negative(),
+        )
+    }
+
+    #[inline]
+    fn saturating_neg(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+        Vector::<3, T, A>::new(
+            vector.x.saturating_neg(),
+            vector.y.saturating_neg(),
+            vector.z.saturating_neg(),
         )
     }
 
@@ -3252,6 +3294,16 @@ where
             vector.y.is_negative(),
             vector.z.is_negative(),
             vector.w.is_negative(),
+        )
+    }
+
+    #[inline]
+    fn saturating_neg(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+        Vector::<4, T, A>::new(
+            vector.x.saturating_neg(),
+            vector.y.saturating_neg(),
+            vector.z.saturating_neg(),
+            vector.w.saturating_neg(),
         )
     }
 

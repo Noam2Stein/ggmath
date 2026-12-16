@@ -94,6 +94,7 @@ pub(crate) trait PrimitiveFloatUtils: Sized {
 /// contexts.
 pub(crate) trait PrimitiveIntegerUtils: Sized {
     const MIN: Self;
+    const IS_SIGNED: bool;
 
     fn checked_div(self, rhs: Self) -> Option<Self>;
 
@@ -106,6 +107,8 @@ pub(crate) trait PrimitiveIntegerUtils: Sized {
     fn saturating_mul(self, rhs: Self) -> Self;
 
     fn saturating_div(self, rhs: Self) -> Self;
+
+    fn wrapping_neg(self) -> Self;
 
     fn wrapping_add(self, rhs: Self) -> Self;
 
@@ -144,6 +147,8 @@ pub(crate) trait PrimitiveSignedUtils: Sized {
 
     #[expect(clippy::wrong_self_convention)]
     fn is_negative(self) -> bool;
+
+    fn saturating_neg(self) -> Self;
 
     fn saturating_add_unsigned(self, rhs: Self::Unsigned) -> Self
     where
@@ -518,9 +523,10 @@ impl_float!(f32, u32);
 impl_float!(f64, u64);
 
 macro_rules! impl_integer {
-    ($T:ident) => {
+    ($T:ident, $IS_SIGNED:expr) => {
         impl PrimitiveIntegerUtils for $T {
             const MIN: Self = Self::MIN;
+            const IS_SIGNED: bool = $IS_SIGNED;
 
             #[inline(always)]
             fn checked_div(self, rhs: Self) -> Option<Self> {
@@ -550,6 +556,11 @@ macro_rules! impl_integer {
             #[inline(always)]
             fn saturating_div(self, rhs: Self) -> Self {
                 self.saturating_div(rhs)
+            }
+
+            #[inline(always)]
+            fn wrapping_neg(self) -> Self {
+                self.wrapping_neg()
             }
 
             #[inline(always)]
@@ -604,18 +615,18 @@ macro_rules! impl_integer {
         }
     };
 }
-impl_integer!(i8);
-impl_integer!(i16);
-impl_integer!(i32);
-impl_integer!(i64);
-impl_integer!(i128);
-impl_integer!(isize);
-impl_integer!(u8);
-impl_integer!(u16);
-impl_integer!(u32);
-impl_integer!(u64);
-impl_integer!(u128);
-impl_integer!(usize);
+impl_integer!(i8, true);
+impl_integer!(i16, true);
+impl_integer!(i32, true);
+impl_integer!(i64, true);
+impl_integer!(i128, true);
+impl_integer!(isize, true);
+impl_integer!(u8, false);
+impl_integer!(u16, false);
+impl_integer!(u32, false);
+impl_integer!(u64, false);
+impl_integer!(u128, false);
+impl_integer!(usize, false);
 
 macro_rules! impl_signed {
     ($T:ident, $UnsignedT:ident) => {
@@ -643,6 +654,11 @@ macro_rules! impl_signed {
             #[inline(always)]
             fn is_negative(self) -> bool {
                 self.is_negative()
+            }
+
+            #[inline(always)]
+            fn saturating_neg(self) -> Self {
+                self.saturating_neg()
             }
 
             #[inline(always)]
