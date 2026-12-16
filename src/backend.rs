@@ -4,7 +4,7 @@ use crate::{
     Aligned, Alignment, Dim, Element, Mask, PrimitiveFloat, PrimitiveInteger, PrimitiveSigned,
     PrimitiveUnsigned, Rotor, TwoThreeOrFour, Unaligned, Vector,
     dim::Three,
-    utils::{Repr2, Repr3, Repr4},
+    utils::{PrimitiveIntegerUtils, PrimitiveUnsignedUtils, Repr2, Repr3, Repr4},
 };
 
 cfg_select! {
@@ -360,6 +360,28 @@ where
 
     fn min_element(vector: Vector<N, Self, A>) -> Self;
 
+    fn unbounded_shl(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn unbounded_shl_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn unbounded_shr(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn unbounded_shr_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
     fn checked_div(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
@@ -392,6 +414,28 @@ where
 
     #[track_caller]
     fn wrapping_rem(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
+    fn wrapping_shl(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shl_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shr(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shr_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
 
     fn overflowing_add(
         vector: Vector<N, Self, A>,
@@ -2449,6 +2493,46 @@ where
     }
 
     #[inline]
+    fn unbounded_shl(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shl_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.unbounded_shl(rhs), vector.y.unbounded_shl(rhs))
+    }
+
+    #[inline]
+    fn unbounded_shr(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.unbounded_shr(rhs), vector.y.unbounded_shr(rhs))
+    }
+
+    #[inline]
     fn checked_div(
         vector: Vector<2, Self, A>,
         rhs: Vector<2, Self, A>,
@@ -2530,6 +2614,38 @@ where
     #[inline]
     fn wrapping_rem(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_rem(rhs.x), vector.y.wrapping_rem(rhs.y))
+    }
+
+    #[inline]
+    fn wrapping_shl(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_shl(rhs), vector.y.wrapping_shl(rhs))
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_shr(rhs), vector.y.wrapping_shr(rhs))
     }
 
     #[inline]
@@ -2630,6 +2746,60 @@ where
     #[inline]
     fn min_element(vector: Vector<3, Self, A>) -> Self {
         vector.x.min(vector.y).min(vector.z)
+    }
+
+    #[inline]
+    fn unbounded_shl(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shl(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shl_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.unbounded_shl(rhs),
+            vector.y.unbounded_shl(rhs),
+            vector.z.unbounded_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shr(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.unbounded_shr(rhs),
+            vector.y.unbounded_shr(rhs),
+            vector.z.unbounded_shr(rhs),
+        )
     }
 
     #[inline]
@@ -2747,6 +2917,48 @@ where
     }
 
     #[inline]
+    fn wrapping_shl(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+            vector.z.wrapping_shl(rhs.z.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shl(rhs),
+            vector.y.wrapping_shl(rhs),
+            vector.z.wrapping_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+            vector.z.wrapping_shr(rhs.z.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shr(rhs),
+            vector.y.wrapping_shr(rhs),
+            vector.z.wrapping_shr(rhs),
+        )
+    }
+
+    #[inline]
     fn overflowing_add(
         vector: Vector<3, Self, A>,
         rhs: Vector<3, Self, A>,
@@ -2849,6 +3061,68 @@ where
     #[inline]
     fn min_element(vector: Vector<4, Self, A>) -> Self {
         vector.x.min(vector.y).min(vector.z.min(vector.w))
+    }
+
+    #[inline]
+    fn unbounded_shl(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shl(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .w
+                .unbounded_shl(rhs.w.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shl_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.unbounded_shl(rhs),
+            vector.y.unbounded_shl(rhs),
+            vector.z.unbounded_shl(rhs),
+            vector.w.unbounded_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shr(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .w
+                .unbounded_shr(rhs.w.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.unbounded_shr(rhs),
+            vector.y.unbounded_shr(rhs),
+            vector.z.unbounded_shr(rhs),
+            vector.w.unbounded_shr(rhs),
+        )
     }
 
     #[inline]
@@ -2974,6 +3248,52 @@ where
             vector.y.wrapping_rem(rhs.y),
             vector.z.wrapping_rem(rhs.z),
             vector.w.wrapping_rem(rhs.w),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+            vector.z.wrapping_shl(rhs.z.as_u32()),
+            vector.w.wrapping_shl(rhs.w.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shl(rhs),
+            vector.y.wrapping_shl(rhs),
+            vector.z.wrapping_shl(rhs),
+            vector.w.wrapping_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+            vector.z.wrapping_shr(rhs.z.as_u32()),
+            vector.w.wrapping_shr(rhs.w.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shr(rhs),
+            vector.y.wrapping_shr(rhs),
+            vector.z.wrapping_shr(rhs),
+            vector.w.wrapping_shr(rhs),
         )
     }
 
