@@ -6,8 +6,13 @@ use core::{
 
 use crate::{
     Aligned, Element, EqTest, NegOne, One, Unaligned, Zero,
-    backend::{FloatVectorBackend, IntegerVectorBackend, SignedVectorBackend},
-    utils::{FloatUtils, PrimitiveFloatUtils, PrimitiveIntegerUtils, PrimitiveSignedUtils},
+    backend::{
+        FloatVectorBackend, IntegerVectorBackend, SignedVectorBackend, UnsignedVectorBackend,
+    },
+    utils::{
+        FloatUtils, PrimitiveFloatUtils, PrimitiveIntegerUtils, PrimitiveSignedUtils,
+        PrimitiveUnsignedUtils,
+    },
 };
 
 /// A trait for all primitive floating-point types.
@@ -187,7 +192,17 @@ pub trait PrimitiveSigned:
 /// their names conflict with floating-point functions. When the type system
 /// allows this, all functions will be available.
 #[expect(private_bounds)]
-pub trait PrimitiveUnsigned: Sealed + PrimitiveInteger {
+pub trait PrimitiveUnsigned:
+    Sealed
+    + PrimitiveInteger
+    + PrimitiveUnsignedUtils
+    + UnsignedVectorBackend<2, Unaligned>
+    + UnsignedVectorBackend<3, Unaligned>
+    + UnsignedVectorBackend<4, Unaligned>
+    + UnsignedVectorBackend<2, Aligned>
+    + UnsignedVectorBackend<3, Aligned>
+    + UnsignedVectorBackend<4, Aligned>
+{
     /// The signed integer type with equal width.
     type Signed: PrimitiveSigned<Unsigned = Self>;
 }
