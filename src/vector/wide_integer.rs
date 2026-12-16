@@ -6,7 +6,7 @@ use wide::{
 use crate::{Alignment, Dim, TwoThreeOrFour, Vector, utils::specialize};
 
 macro_rules! items {
-    ($Wide:ident, $IS_SIGNED:expr) => {
+    ($Wide:ident, $WideUnsigned:ty, $IS_SIGNED:expr) => {
         /// A vector with all elements set to [`MIN`].
         ///
         /// [`MIN`]: i32::MIN
@@ -64,6 +64,46 @@ macro_rules! items {
         #[must_use]
         pub fn min_element(self) -> $Wide {
             specialize!(Vector::<N, $Wide, A>::min_element_backend(self))
+        }
+
+        /// Unbounded shift left. Computes `self << rhs`, without bounding the value
+        /// of `rhs`.
+        ///
+        /// If `rhs` is larger or equal to the number of bits in each element, the
+        /// entire value is shifted out, and `0` is returned.
+        #[inline]
+        #[must_use]
+        pub fn unbounded_shl(self, rhs: Vector<N, $WideUnsigned, A>) -> Self {
+            specialize!(Vector::<N, $Wide, A>::unbounded_shl_backend(self, rhs))
+        }
+
+        // Note about uniform shifts. These are not added yet because it is not
+        // obvious what type for `rhs` they should take:
+        //
+        // - `Simd<T::Unsigned, LANES>` would defeat the purpose of the
+        //   function, which is to take advantage of shifting by a uniform value
+        //   instead of by a SIMD vector.
+        //
+        // - `u32` would be unnecessarily restrictive, because shifting each
+        //   element (each SIMD vector) by a different uniform value is an
+        //   operation that would also take advantage of the optimization.
+        //
+        // - `Vector<N, u32, Unaligned>` would block the optimization for
+        //   theoretical `Aligned` SoA vectors that are internally represented
+        //   by wider vectors than `LANES` (e.g., `Vec2A<f32x2>` can be
+        //   represented as `f32x4`).
+
+        /// Unbounded shift right. Computes `self >> rhs`, without bounding the value
+        /// of `rhs`.
+        ///
+        /// If `rhs` is larger or equal to the number of bits in each element, the
+        /// entire value is shifted out. For unsigned integers, this yields `0`. For
+        /// signed integers, this yields `0` for positive numbers and `-1` for
+        /// negative numbers.
+        #[inline]
+        #[must_use]
+        pub fn unbounded_shr(self, rhs: Vector<N, $WideUnsigned, A>) -> Self {
+            specialize!(Vector::<N, $Wide, A>::unbounded_shr_backend(self, rhs))
         }
 
         /// Computes `self + rhs`, saturating at the numeric bounds instead of
@@ -185,6 +225,28 @@ macro_rules! items {
         pub fn overflowing_rem(self, rhs: Self) -> (Self, Self) {
             specialize!(Vector::<N, $Wide, A>::overflowing_rem_backend(self, rhs))
         }
+
+        /// Returns [`wrapping_shl`](i32::wrapping_shl) and a vector mask
+        /// indicating whether overflow occured in each component index.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_shl(
+            self,
+            rhs: Vector<N, $WideUnsigned, A>,
+        ) -> (Self, Vector<N, $WideUnsigned, A>) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_shl_backend(self, rhs))
+        }
+
+        /// Returns [`wrapping_shr`](Self::wrapping_shr) and a vector mask
+        /// indicating whether overflow occured in each component index.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_shr(
+            self,
+            rhs: Vector<N, $WideUnsigned, A>,
+        ) -> (Self, Vector<N, $WideUnsigned, A>) {
+            specialize!(Vector::<N, $Wide, A>::overflowing_shr_backend(self, rhs))
+        }
     };
 }
 
@@ -199,7 +261,9 @@ macro_rules! items {
 
 #[cfg(doc)]
 #[doc(hidden)]
-pub trait WideInteger: crate::Element {}
+pub trait WideInteger: crate::Element {
+    type Unsigned: crate::Element;
+}
 
 /// Functionality for [SoA] (Structure of Arrays) integer vectors.
 ///
@@ -216,21 +280,37 @@ where
     Dim<N>: TwoThreeOrFour,
     Wide: WideInteger,
 {
-    items!(Wide);
+    items!(
+        Wide,
+        Wide::Unsigned,
+        // `IS_SIGNED` does not influence documentation so its value does not
+        // matter
+        false
+    );
 }
 
 macro_rules! impl_items {
-    ($Wide:ident, $IS_SIGNED:expr) => {
+    ($Wide:ident, $WideUnsigned:ident, $IS_SIGNED:expr) => {
         #[cfg(not(doc))]
         impl<const N: usize, A: Alignment> Vector<N, $Wide, A>
         where
             Dim<N>: TwoThreeOrFour,
         {
-            items!($Wide, $IS_SIGNED);
+            items!($Wide, $WideUnsigned, $IS_SIGNED);
         }
 
         #[cfg(not(doc))]
         impl<A: Alignment> Vector<2, $Wide, A> {
+            #[inline(always)]
+            fn unbounded_shl_backend(self, rhs: Vector<2, $WideUnsigned, A>) -> Self {
+                Self::new(self.x.unbounded_shl(rhs.x), self.y.unbounded_shl(rhs.y))
+            }
+
+            #[inline(always)]
+            fn unbounded_shr_backend(self, rhs: Vector<2, $WideUnsigned, A>) -> Self {
+                Self::new(self.x.unbounded_shr(rhs.x), self.y.unbounded_shr(rhs.y))
+            }
+
             #[inline(always)]
             fn saturating_add_backend(self, rhs: Self) -> Self {
                 Self::new(self.x.saturating_add(rhs.x), self.y.saturating_add(rhs.y))
@@ -322,10 +402,54 @@ macro_rules! impl_items {
                     Self::new(overflow_x, overflow_y),
                 )
             }
+
+            #[inline(always)]
+            fn overflowing_shl_backend(
+                self,
+                rhs: Vector<2, $WideUnsigned, A>,
+            ) -> (Self, Vector<2, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shl(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shl(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Vector::<2, _, _>::new(overflow_x, overflow_y),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_shr_backend(
+                self,
+                rhs: Vector<2, $WideUnsigned, A>,
+            ) -> (Self, Vector<2, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shr(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shr(rhs.y);
+                (
+                    Self::new(result_x, result_y),
+                    Vector::<2, _, _>::new(overflow_x, overflow_y),
+                )
+            }
         }
 
         #[cfg(not(doc))]
         impl<A: Alignment> Vector<3, $Wide, A> {
+            #[inline(always)]
+            fn unbounded_shl_backend(self, rhs: Vector<3, $WideUnsigned, A>) -> Self {
+                Self::new(
+                    self.x.unbounded_shl(rhs.x),
+                    self.y.unbounded_shl(rhs.y),
+                    self.z.unbounded_shl(rhs.z),
+                )
+            }
+
+            #[inline(always)]
+            fn unbounded_shr_backend(self, rhs: Vector<3, $WideUnsigned, A>) -> Self {
+                Self::new(
+                    self.x.unbounded_shr(rhs.x),
+                    self.y.unbounded_shr(rhs.y),
+                    self.z.unbounded_shr(rhs.z),
+                )
+            }
+
             #[inline(always)]
             fn saturating_add_backend(self, rhs: Self) -> Self {
                 Self::new(
@@ -446,10 +570,58 @@ macro_rules! impl_items {
                     Self::new(overflow_x, overflow_y, overflow_z),
                 )
             }
+
+            #[inline(always)]
+            fn overflowing_shl_backend(
+                self,
+                rhs: Vector<3, $WideUnsigned, A>,
+            ) -> (Self, Vector<3, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shl(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shl(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_shl(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Vector::<3, _, _>::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_shr_backend(
+                self,
+                rhs: Vector<3, $WideUnsigned, A>,
+            ) -> (Self, Vector<3, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shr(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shr(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_shr(rhs.z);
+                (
+                    Self::new(result_x, result_y, result_z),
+                    Vector::<3, _, _>::new(overflow_x, overflow_y, overflow_z),
+                )
+            }
         }
 
         #[cfg(not(doc))]
         impl<A: Alignment> Vector<4, $Wide, A> {
+            #[inline(always)]
+            fn unbounded_shl_backend(self, rhs: Vector<4, $WideUnsigned, A>) -> Self {
+                Self::new(
+                    self.x.unbounded_shl(rhs.x),
+                    self.y.unbounded_shl(rhs.y),
+                    self.z.unbounded_shl(rhs.z),
+                    self.w.unbounded_shl(rhs.w),
+                )
+            }
+
+            #[inline(always)]
+            fn unbounded_shr_backend(self, rhs: Vector<4, $WideUnsigned, A>) -> Self {
+                Self::new(
+                    self.x.unbounded_shr(rhs.x),
+                    self.y.unbounded_shr(rhs.y),
+                    self.z.unbounded_shr(rhs.z),
+                    self.w.unbounded_shr(rhs.w),
+                )
+            }
+
             #[inline(always)]
             fn saturating_add_backend(self, rhs: Self) -> Self {
                 Self::new(
@@ -581,39 +753,69 @@ macro_rules! impl_items {
                     Self::new(overflow_x, overflow_y, overflow_z, overflow_w),
                 )
             }
+
+            #[inline(always)]
+            fn overflowing_shl_backend(
+                self,
+                rhs: Vector<4, $WideUnsigned, A>,
+            ) -> (Self, Vector<4, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shl(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shl(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_shl(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_shl(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Vector::<4, _, _>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
+
+            #[inline(always)]
+            fn overflowing_shr_backend(
+                self,
+                rhs: Vector<4, $WideUnsigned, A>,
+            ) -> (Self, Vector<4, $WideUnsigned, A>) {
+                let (result_x, overflow_x) = self.x.overflowing_shr(rhs.x);
+                let (result_y, overflow_y) = self.y.overflowing_shr(rhs.y);
+                let (result_z, overflow_z) = self.z.overflowing_shr(rhs.z);
+                let (result_w, overflow_w) = self.w.overflowing_shr(rhs.w);
+                (
+                    Self::new(result_x, result_y, result_z, result_w),
+                    Vector::<4, _, _>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+                )
+            }
         }
     };
 }
-impl_items!(i8x16, true);
-impl_items!(i8x32, true);
-impl_items!(i8x64, true);
-impl_items!(i16x8, true);
-impl_items!(i16x16, true);
-impl_items!(i16x32, true);
-impl_items!(i32x4, true);
-impl_items!(i32x8, true);
-impl_items!(i32x16, true);
-impl_items!(i64x2, true);
-impl_items!(i64x4, true);
-impl_items!(i64x8, true);
-impl_items!(u8x16, false);
-impl_items!(u8x32, false);
-impl_items!(u8x64, false);
-impl_items!(u16x8, false);
-impl_items!(u16x16, false);
-impl_items!(u16x32, false);
-impl_items!(u32x4, false);
-impl_items!(u32x8, false);
-impl_items!(u32x16, false);
-impl_items!(u64x2, false);
-impl_items!(u64x4, false);
-impl_items!(u64x8, false);
+impl_items!(i8x16, u8x16, true);
+impl_items!(i8x32, u8x32, true);
+impl_items!(i8x64, u8x64, true);
+impl_items!(i16x8, u16x8, true);
+impl_items!(i16x16, u16x16, true);
+impl_items!(i16x32, u16x32, true);
+impl_items!(i32x4, u32x4, true);
+impl_items!(i32x8, u32x8, true);
+impl_items!(i32x16, u32x16, true);
+impl_items!(i64x2, u64x2, true);
+impl_items!(i64x4, u64x4, true);
+impl_items!(i64x8, u64x8, true);
+impl_items!(u8x16, u8x16, false);
+impl_items!(u8x32, u8x32, false);
+impl_items!(u8x64, u8x64, false);
+impl_items!(u16x8, u16x8, false);
+impl_items!(u16x16, u16x16, false);
+impl_items!(u16x32, u16x32, false);
+impl_items!(u32x4, u32x4, false);
+impl_items!(u32x8, u32x8, false);
+impl_items!(u32x16, u32x16, false);
+impl_items!(u64x2, u64x2, false);
+impl_items!(u64x4, u64x4, false);
+impl_items!(u64x8, u64x8, false);
 
 #[cfg(test)]
 mod tests {
     extern crate std;
 
-    use wide::i32x4;
+    use wide::{i32x4, u32x4};
 
     use crate::{
         Unaligned, Vector,
@@ -625,6 +827,34 @@ mod tests {
         for_types!(|N, Wide: WideInteger| {
             assert_eq!(Vector::<N, Wide, Unaligned>::MIN, Vector::splat(Wide::MIN));
             assert_eq!(Vector::<N, Wide, Unaligned>::MAX, Vector::splat(Wide::MAX));
+        });
+    }
+
+    #[test]
+    fn test_unbounded_shl() {
+        for_types!(|N| {
+            for (a, b) in
+                random_iter::<(Vector<N, i32x4, Unaligned>, Vector<N, u32x4, Unaligned>)>()
+            {
+                assert_eq!(
+                    a.unbounded_shl(b),
+                    Vector::from_fn(|i| a[i].unbounded_shl(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_unbounded_shr() {
+        for_types!(|N| {
+            for (a, b) in
+                random_iter::<(Vector<N, i32x4, Unaligned>, Vector<N, u32x4, Unaligned>)>()
+            {
+                assert_eq!(
+                    a.unbounded_shr(b),
+                    Vector::from_fn(|i| a[i].unbounded_shr(b[i]))
+                );
+            }
         });
     }
 
@@ -839,6 +1069,40 @@ mod tests {
                     (
                         Vector::from_fn(|i| a[i].overflowing_rem(b[i]).0),
                         Vector::from_fn(|i| a[i].overflowing_rem(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_shl() {
+        for_types!(|N| {
+            for (a, b) in
+                random_iter::<(Vector<N, i32x4, Unaligned>, Vector<N, u32x4, Unaligned>)>()
+            {
+                assert_eq!(
+                    a.overflowing_shl(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_shl(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_shl(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_shr() {
+        for_types!(|N| {
+            for (a, b) in
+                random_iter::<(Vector<N, i32x4, Unaligned>, Vector<N, u32x4, Unaligned>)>()
+            {
+                assert_eq!(
+                    a.overflowing_shr(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_shr(b[i]).0),
+                        Vector::from_fn(|i| a[i].overflowing_shr(b[i]).1)
                     )
                 );
             }

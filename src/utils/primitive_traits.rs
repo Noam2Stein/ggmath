@@ -94,7 +94,13 @@ pub(crate) trait PrimitiveFloatUtils: Sized {
 /// contexts.
 pub(crate) trait PrimitiveIntegerUtils: Sized {
     const MIN: Self;
+    const BITS: u32;
+    const BITS_AS_SELF: Self;
     const IS_SIGNED: bool;
+
+    fn unbounded_shl(self, rhs: u32) -> Self;
+
+    fn unbounded_shr(self, rhs: u32) -> Self;
 
     fn checked_div(self, rhs: Self) -> Option<Self>;
 
@@ -120,6 +126,10 @@ pub(crate) trait PrimitiveIntegerUtils: Sized {
 
     fn wrapping_rem(self, rhs: Self) -> Self;
 
+    fn wrapping_shl(self, rhs: u32) -> Self;
+
+    fn wrapping_shr(self, rhs: u32) -> Self;
+
     fn overflowing_add(self, rhs: Self) -> (Self, bool);
 
     fn overflowing_sub(self, rhs: Self) -> (Self, bool);
@@ -131,6 +141,9 @@ pub(crate) trait PrimitiveIntegerUtils: Sized {
 
     #[track_caller]
     fn overflowing_rem(self, rhs: Self) -> (Self, bool);
+
+    #[expect(clippy::wrong_self_convention)]
+    fn as_u32(self) -> u32;
 }
 
 /// An internal trait that wraps primitive-signed-integer functions used in
@@ -170,6 +183,8 @@ pub(crate) trait PrimitiveSignedUtils: Sized {
 /// An internal trait that wraps primitive-unsigned-integer functions used in
 /// generic contexts.
 pub(crate) trait PrimitiveUnsignedUtils: Sized {
+    const U32_MAX_AS_SELF: Self;
+
     fn saturating_add_signed(self, rhs: Self::Signed) -> Self
     where
         Self: PrimitiveUnsigned;
@@ -526,7 +541,19 @@ macro_rules! impl_integer {
     ($T:ident, $IS_SIGNED:expr) => {
         impl PrimitiveIntegerUtils for $T {
             const MIN: Self = Self::MIN;
+            const BITS: u32 = Self::BITS;
+            const BITS_AS_SELF: Self = Self::BITS as Self;
             const IS_SIGNED: bool = $IS_SIGNED;
+
+            #[inline(always)]
+            fn unbounded_shl(self, rhs: u32) -> Self {
+                self.unbounded_shl(rhs)
+            }
+
+            #[inline(always)]
+            fn unbounded_shr(self, rhs: u32) -> Self {
+                self.unbounded_shr(rhs)
+            }
 
             #[inline(always)]
             fn checked_div(self, rhs: Self) -> Option<Self> {
@@ -589,6 +616,16 @@ macro_rules! impl_integer {
             }
 
             #[inline(always)]
+            fn wrapping_shl(self, rhs: u32) -> Self {
+                self.wrapping_shl(rhs)
+            }
+
+            #[inline(always)]
+            fn wrapping_shr(self, rhs: u32) -> Self {
+                self.wrapping_shr(rhs)
+            }
+
+            #[inline(always)]
             fn overflowing_add(self, rhs: Self) -> (Self, bool) {
                 self.overflowing_add(rhs)
             }
@@ -611,6 +648,11 @@ macro_rules! impl_integer {
             #[inline(always)]
             fn overflowing_rem(self, rhs: Self) -> (Self, bool) {
                 self.overflowing_rem(rhs)
+            }
+
+            #[inline(always)]
+            fn as_u32(self) -> u32 {
+                self as u32
             }
         }
     };
@@ -693,6 +735,8 @@ impl_signed!(isize, usize);
 macro_rules! impl_unsigned {
     ($T:ident, $SignedT:ident) => {
         impl PrimitiveUnsignedUtils for $T {
+            const U32_MAX_AS_SELF: Self = u32::MAX as Self;
+
             #[inline(always)]
             fn saturating_add_signed(self, rhs: $SignedT) -> Self {
                 self.saturating_add_signed(rhs)

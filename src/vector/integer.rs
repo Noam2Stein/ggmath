@@ -1,6 +1,7 @@
 use crate::{
-    Alignment, Dim, Mask, PrimitiveInteger, TwoThreeOrFour, Vector, backend::IntegerVectorBackend,
-    utils::specialize,
+    Alignment, Dim, Mask, PrimitiveInteger, TwoThreeOrFour, Vector,
+    backend::IntegerVectorBackend,
+    utils::{PrimitiveIntegerUtils, specialize},
 };
 
 /// Contains integer vector items that cannot be part of the generic
@@ -205,6 +206,56 @@ where
         specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem(self, rhs))
     }
 
+    /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is
+    /// larger than or equal to the number of bits in each element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`checked_shl_scalar`](Self::checked_shl_scalar), which can be faster
+    /// than this function.
+    #[inline]
+    #[must_use]
+    pub fn checked_shl(self, rhs: Vector<N, T::Unsigned, A>) -> Option<Self> {
+        let (result, overflow) = self.overflowing_shl(rhs);
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is
+    /// larger than or equal to the number of bits in each element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`checked_shl`](Self::checked_shl).
+    #[inline]
+    #[must_use]
+    pub fn checked_shl_scalar(self, rhs: u32) -> Option<Self> {
+        let (result, overflow) = self.overflowing_shl_scalar(rhs);
+        (!overflow).then_some(result)
+    }
+
+    /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs`
+    /// is larger than or equal to the number of bits in each element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`checked_shr_scalar`](Self::checked_shr_scalar), which can be faster
+    /// than this function.
+    #[inline]
+    #[must_use]
+    pub fn checked_shr(self, rhs: Vector<N, T::Unsigned, A>) -> Option<Self> {
+        let (result, overflow) = self.overflowing_shr(rhs);
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Checked shift right. Computes `self >> rhs`, returning `None` if `rhs`
+    /// is larger than or equal to the number of bits in each element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`checked_shr`](Self::checked_shr).
+    #[inline]
+    #[must_use]
+    pub fn checked_shr_scalar(self, rhs: u32) -> Option<Self> {
+        let (result, overflow) = self.overflowing_shr_scalar(rhs);
+        (!overflow).then_some(result)
+    }
+
     /// Strict integer negation. Computes `-self`, panicking if overflow
     /// occurred.
     ///
@@ -307,6 +358,150 @@ where
         result
     }
 
+    /// Strict shift left. Computes `self << rhs`, panicking if `rhs` is larger
+    /// than or equal to the number of bits in each element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`strict_shl_scalar`](Self::strict_shl_scalar), which can be faster
+    /// than this function.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_shl(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        let (result, overflow) = self.overflowing_shl(rhs);
+        assert!(!overflow.any(), "attempt to shift left with overflow");
+        result
+    }
+
+    /// Strict shift left. Computes `self << rhs`, panicking if `rhs` is larger
+    /// than or equal to the number of bits in each element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`strict_shl`](Self::strict_shl).
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_shl_scalar(self, rhs: u32) -> Self {
+        let (result, overflow) = self.overflowing_shl_scalar(rhs);
+        assert!(!overflow, "attempt to shift left with overflow");
+        result
+    }
+
+    /// Strict shift right. Computes `self >> rhs`, panicking if `rhs` is larger
+    /// than or equal to the number of bits in each element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`strict_shr_scalar`](Self::strict_shr_scalar), which can be faster
+    /// than this function.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_shr(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        let (result, overflow) = self.overflowing_shr(rhs);
+        assert!(!overflow.any(), "attempt to shift right with overflow");
+        result
+    }
+
+    /// Strict shift right. Computes `self >> rhs`, panicking if `rhs` is larger
+    /// than or equal to the number of bits in each element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`strict_shr`](Self::strict_shr).
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_shr_scalar(self, rhs: u32) -> Self {
+        let (result, overflow) = self.overflowing_shr_scalar(rhs);
+        assert!(!overflow, "attempt to shift right with overflow");
+        result
+    }
+
+    /// Unbounded shift left. Computes `self << rhs`, without bounding the value
+    /// of `rhs`.
+    ///
+    /// If `rhs` is larger or equal to the number of bits in each element, the
+    /// entire value is shifted out, and `0` is returned.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`unbounded_shl_scalar`](Self::unbounded_shl_scalar), which can be
+    /// faster than this function.
+    #[inline]
+    #[must_use]
+    pub fn unbounded_shl(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::unbounded_shl(self, rhs))
+    }
+
+    /// Unbounded shift left. Computes `self << rhs`, without bounding the value
+    /// of `rhs`.
+    ///
+    /// If `rhs` is larger or equal to the number of bits in each element, the
+    /// entire value is shifted out, and `0` is returned.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`unbounded_shl`](Self::unbounded_shl).
+    #[inline]
+    #[must_use]
+    pub fn unbounded_shl_scalar(self, rhs: u32) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::unbounded_shl_scalar(
+            self, rhs
+        ))
+    }
+
+    /// Unbounded shift right. Computes `self >> rhs`, without bounding the value
+    /// of `rhs`.
+    ///
+    /// If `rhs` is larger or equal to the number of bits in each element, the
+    /// entire value is shifted out. For unsigned integers, this yields `0`. For
+    /// signed integers, this yields `0` for positive numbers and `-1` for
+    /// negative numbers.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`unbounded_shr_scalar`](Self::unbounded_shr_scalar), which can be
+    /// faster than this function.
+    #[inline]
+    #[must_use]
+    pub fn unbounded_shr(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::unbounded_shr(self, rhs))
+    }
+
+    /// Unbounded shift right. Computes `self >> rhs`, without bounding the value
+    /// of `rhs`.
+    ///
+    /// If `rhs` is larger or equal to the number of bits in each element, the
+    /// entire value is shifted out. For unsigned integers, this yields `0`. For
+    /// signed integers, this yields `0` for positive numbers and `-1` for
+    /// negative numbers.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`unbounded_shr`](Self::unbounded_shr).
+    #[inline]
+    #[must_use]
+    pub fn unbounded_shr_scalar(self, rhs: u32) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::unbounded_shr_scalar(
+            self, rhs
+        ))
+    }
+
     /// Computes `self + rhs`, saturating at the numeric bounds instead of
     /// overflowing.
     #[inline]
@@ -398,6 +593,60 @@ where
     #[track_caller]
     pub fn wrapping_rem(self, rhs: Self) -> Self {
         specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_rem(self, rhs))
+    }
+
+    /// Computes `self << mask(rhs)`, where `mask` removes any high-order bits
+    /// of `rhs` that would cause the shift to exceed the number of bits in each
+    /// element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`wrapping_shl_scalar`](Self::wrapping_shl_scalar), which can be faster
+    /// than this function.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_shl(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_shl(self, rhs))
+    }
+
+    /// Computes `self << mask(rhs)`, where `mask` removes any high-order bits
+    /// of `rhs` that would cause the shift to exceed the number of bits in each
+    /// element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`wrapping_shl`](Self::wrapping_shl).
+    #[inline]
+    #[must_use]
+    pub fn wrapping_shl_scalar(self, rhs: u32) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_shl_scalar(
+            self, rhs
+        ))
+    }
+
+    /// Computes `self >> mask(rhs)`, where `mask` removes any high-order bits
+    /// of `rhs` that would cause the shift to exceed the number of bits in each
+    /// element.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`wrapping_shr_scalar`](Self::wrapping_shr_scalar), which can be faster
+    /// than this function.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_shr(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_shr(self, rhs))
+    }
+
+    /// Computes `self >> mask(rhs)`, where `mask` removes any high-order bits
+    /// of `rhs` that would cause the shift to exceed the number of bits in each
+    /// element.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over [`wrapping_shr`](Self::wrapping_shr).
+    #[inline]
+    #[must_use]
+    pub fn wrapping_shr_scalar(self, rhs: u32) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_shr_scalar(
+            self, rhs
+        ))
     }
 
     /// Returns wrapping (modular) negation, and a vector mask indicating
@@ -492,6 +741,66 @@ where
             self, rhs
         ))
     }
+
+    /// Returns [`wrapping_shl`](Self::wrapping_shl) and a vector mask
+    /// indicating whether overflow occured in each component index.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`overflowing_shl_scalar`](Self::overflowing_shl_scalar), which can be
+    /// faster than this function.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_shl(
+        self,
+        rhs: Vector<N, T::Unsigned, A>,
+    ) -> (Self, Mask<N, T::Unsigned, A>) {
+        (
+            self.wrapping_shl(rhs),
+            rhs.ge_mask(const { Vector::splat(T::Unsigned::BITS_AS_SELF) }),
+        )
+    }
+
+    /// Returns [`wrapping_shl_scalar`](Self::wrapping_shl_scalar) and a vector
+    /// mask indicating whether overflow occured in each component index.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over
+    /// [`overflowing_shl`](Self::overflowing_shl).
+    #[inline]
+    #[must_use]
+    pub fn overflowing_shl_scalar(self, rhs: u32) -> (Self, bool) {
+        (self.wrapping_shl_scalar(rhs), rhs >= T::BITS)
+    }
+
+    /// Returns [`wrapping_shr`](Self::wrapping_shr) and a vector mask
+    /// indicating whether overflow occured in each component index.
+    ///
+    /// If your `rhs` is a uniform value, consider using
+    /// [`overflowing_shr_scalar`](Self::overflowing_shr_scalar), which can be
+    /// faster than this function.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_shr(
+        self,
+        rhs: Vector<N, T::Unsigned, A>,
+    ) -> (Self, Mask<N, T::Unsigned, A>) {
+        (
+            self.wrapping_shr(rhs),
+            rhs.ge_mask(const { Vector::splat(T::Unsigned::BITS_AS_SELF) }),
+        )
+    }
+
+    /// Returns [`wrapping_shr_scalar`](Self::wrapping_shr_scalar) and a vector
+    /// mask indicating whether overflow occured in each component index.
+    ///
+    /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
+    /// Prefer using this function over
+    /// [`overflowing_shr`](Self::overflowing_shr).
+    #[inline]
+    #[must_use]
+    pub fn overflowing_shr_scalar(self, rhs: u32) -> (Self, bool) {
+        (self.wrapping_shr_scalar(rhs), rhs >= T::BITS)
+    }
 }
 
 macro_rules! impl_conflicting_items {
@@ -522,7 +831,7 @@ impl_conflicting_items!(usize);
 #[cfg(test)]
 mod tests {
     use crate::{
-        Mask, Vector,
+        Mask, PrimitiveInteger, Vector,
         test_utils::{assert_panic_test_eq, assert_test_eq, for_types, random_iter},
     };
 
@@ -734,6 +1043,70 @@ mod tests {
         });
     }
 
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_checked_shl() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_test_eq!(
+                    a.checked_shl(b),
+                    Vector::option_from_fn(|i| a[i].checked_shl(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_test_eq!(
+                    a.checked_shl_scalar(b),
+                    Vector::option_from_fn(|i| a[i].checked_shl(b))
+                );
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_checked_shr() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_test_eq!(
+                    a.checked_shr(b),
+                    Vector::option_from_fn(|i| a[i].checked_shr(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_test_eq!(
+                    a.checked_shr_scalar(b),
+                    Vector::option_from_fn(|i| a[i].checked_shr(b))
+                );
+            }
+        });
+    }
+
     #[cfg(not(target_family = "wasm"))]
     #[test]
     fn test_strict_neg() {
@@ -807,6 +1180,138 @@ mod tests {
                 assert_panic_test_eq!(
                     vector_a.strict_rem(vector_b),
                     Vector::from_fn(|i| vector_a[i].strict_rem(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_strict_shl() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_panic_test_eq!(
+                    a.strict_shl(b),
+                    Vector::from_fn(|i| a[i].strict_shl(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_panic_test_eq!(
+                    a.strict_shl_scalar(b),
+                    Vector::from_fn(|i| a[i].strict_shl(b))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_strict_shr() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_panic_test_eq!(
+                    a.strict_shr(b),
+                    Vector::from_fn(|i| a[i].strict_shr(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_panic_test_eq!(
+                    a.strict_shr_scalar(b),
+                    Vector::from_fn(|i| a[i].strict_shr(b))
+                );
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_unbounded_shl() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.unbounded_shl(b),
+                    Vector::from_fn(|i| a[i].unbounded_shl(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_unbounded_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.unbounded_shl_scalar(b),
+                    Vector::from_fn(|i| a[i].unbounded_shl(b))
+                );
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_unbounded_shr() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.unbounded_shr(b),
+                    Vector::from_fn(|i| a[i].unbounded_shr(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_unbounded_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.unbounded_shr_scalar(b),
+                    Vector::from_fn(|i| a[i].unbounded_shr(b))
                 );
             }
         });
@@ -1065,6 +1570,70 @@ mod tests {
     }
 
     #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_wrapping_shl() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.wrapping_shl(b),
+                    Vector::from_fn(|i| a[i].wrapping_shl(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.wrapping_shl_scalar(b),
+                    Vector::from_fn(|i| a[i].wrapping_shl(b))
+                );
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_wrapping_shr() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.wrapping_shr(b),
+                    Vector::from_fn(|i| a[i].wrapping_shr(b[i] as u32))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.wrapping_shr_scalar(b),
+                    Vector::from_fn(|i| a[i].wrapping_shr(b))
+                );
+            }
+        });
+    }
+
+    #[test]
     fn test_overflowing_neg() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for vector in random_iter::<Vector<N, T, A>>() {
@@ -1154,6 +1723,82 @@ mod tests {
                         Mask::from_fn(|i| vector_a[i].overflowing_rem(vector_b[i]).1)
                     )
                 );
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_overflowing_shl() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.overflowing_shl(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_shl(b[i] as u32).0),
+                        Mask::from_fn(|i| a[i].overflowing_shl(b[i] as u32).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.overflowing_shl_scalar(b).0,
+                    Vector::from_fn(|i| a[i].overflowing_shl(b).0),
+                );
+                for i in 0..N {
+                    assert_eq!(a.overflowing_shl_scalar(b).1, a[i].overflowing_shl(b).1);
+                }
+            }
+        });
+    }
+
+    #[test]
+    #[expect(clippy::unnecessary_cast)]
+    fn test_overflowing_shr() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(
+                Vector<N, T, A>,
+                Vector<N, <T as PrimitiveInteger>::Unsigned, A>,
+            )>() {
+                // Wrap `b` such that it can be converted to `u32` without
+                // truncation.
+                let b = b & (u32::MAX as TUnsigned);
+
+                assert_eq!(
+                    a.overflowing_shr(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_shr(b[i] as u32).0),
+                        Mask::from_fn(|i| a[i].overflowing_shr(b[i] as u32).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, u32)>() {
+                assert_eq!(
+                    a.overflowing_shr_scalar(b).0,
+                    Vector::from_fn(|i| a[i].overflowing_shr(b).0),
+                );
+                for i in 0..N {
+                    assert_eq!(a.overflowing_shr_scalar(b).1, a[i].overflowing_shr(b).1);
+                }
             }
         });
     }
