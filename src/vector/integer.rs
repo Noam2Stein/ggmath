@@ -154,6 +154,17 @@ where
     #[cfg(doc)]
     conflicting_items!(T);
 
+    /// Computes `-self`, returning `None` if overflow occured.
+    ///
+    /// For signed integers, overflow occurs on `self == MIN`. For unsigned
+    /// integers, overflow occurs on `self != 0`.
+    #[inline]
+    #[must_use]
+    pub fn checked_neg(self) -> Option<Self> {
+        let (result, overflow) = self.overflowing_neg();
+        (!overflow.any()).then_some(result)
+    }
+
     /// Computes `self + rhs`, returning `None` if overflow occured.
     #[inline]
     #[must_use]
@@ -192,6 +203,25 @@ where
     #[must_use]
     pub fn checked_rem(self, rhs: Self) -> Option<Self> {
         specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem(self, rhs))
+    }
+
+    /// Strict integer negation. Computes `-self`, panicking if overflow
+    /// occurred.
+    ///
+    /// For signed integers, overflow occurs on `self == MIN`. For unsigned
+    /// integers, overflow occurs on `self != 0`.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_neg(self) -> Self {
+        let (result, overflow) = self.overflowing_neg();
+        assert!(!overflow.any(), "attempt to negate with overflow");
+        result
     }
 
     /// Strict integer addition. Computes `self + rhs`, panicking if overflow
@@ -314,6 +344,17 @@ where
         specialize!(<T as IntegerVectorBackend<N, A>>::saturating_div(self, rhs))
     }
 
+    /// Wrapping (modular) negation. Computes `-self`, wrapping around at the
+    /// boundary of the type.
+    ///
+    /// For signed integers, this wraps `-MIN` (`MAX + 1`) to `MIN` again. For
+    /// unsigned integers, this is equivalent to wrapping `0 - self`.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_neg(self) -> Self {
+        specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_neg(self))
+    }
+
     /// Computes `self + rhs`, wrapping around at the boundary of the type.
     #[inline]
     #[must_use]
@@ -357,6 +398,24 @@ where
     #[track_caller]
     pub fn wrapping_rem(self, rhs: Self) -> Self {
         specialize!(<T as IntegerVectorBackend<N, A>>::wrapping_rem(self, rhs))
+    }
+
+    /// Returns wrapping (modular) negation, and a vector mask indicating
+    /// whether overflow occured in each component index.
+    ///
+    /// For signed integers, overflow occurs for `self == MIN`. For unsigned
+    /// integers, overflow occurs for `self != 0`.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_neg(self) -> (Self, Mask<N, T, A>) {
+        (
+            self.wrapping_neg(),
+            if T::IS_SIGNED {
+                self.eq_mask(const { Self::splat(T::MIN) })
+            } else {
+                self.ne_mask(Self::ZERO)
+            },
+        )
     }
 
     /// Calculates `self + rhs`.
@@ -537,6 +596,18 @@ mod tests {
     }
 
     #[test]
+    fn test_checked_neg() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_test_eq!(
+                    vector.checked_neg(),
+                    Vector::option_from_fn(|i| vector[i].checked_neg())
+                );
+            }
+        });
+    }
+
+    #[test]
     fn test_checked_add() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in [[2, 3], [T::MAX - 1, 3], [T::MAX - 1, 1], [T::MAX, 0]]
@@ -658,6 +729,19 @@ mod tests {
                 assert_test_eq!(
                     vector_a.checked_rem(vector_b),
                     Vector::option_from_fn(|i| vector_a[i].checked_rem(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_neg() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_panic_test_eq!(
+                    vector.strict_neg(),
+                    Vector::from_fn(|i| vector[i].strict_neg())
                 );
             }
         });
@@ -836,6 +920,18 @@ mod tests {
     }
 
     #[test]
+    fn test_wrapping_neg() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_panic_test_eq!(
+                    vector.wrapping_neg(),
+                    Vector::from_fn(|i| vector[i].wrapping_neg())
+                );
+            }
+        });
+    }
+
+    #[test]
     fn test_wrapping_add() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in [[2, 3], [T::MAX - 1, 3], [T::MAX - 1, 1], [T::MAX, 0]]
@@ -963,6 +1059,21 @@ mod tests {
                 assert_panic_test_eq!(
                     vector_a.wrapping_rem(vector_b),
                     Vector::from_fn(|i| vector_a[i].wrapping_rem(vector_b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_neg() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.overflowing_neg(),
+                    (
+                        Vector::from_fn(|i| vector[i].overflowing_neg().0),
+                        Mask::from_fn(|i| vector[i].overflowing_neg().1)
+                    )
                 );
             }
         });

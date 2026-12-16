@@ -94,6 +94,14 @@ macro_rules! items {
             self.abs().cast_unsigned()
         }
 
+        /// Saturating negation. Computes `-self`, saturating `-MIN` (`MAX + 1`) to
+        /// `MAX` instead of overflowing.
+        #[inline]
+        #[must_use]
+        pub fn saturating_neg(self) -> Self {
+            specialize!(Vector::<N, $Wide, A>::saturating_neg_backend(self))
+        }
+
         /// Saturating addition with unsigned integers. Computes `self + rhs`,
         /// saturating at the numeric bounds instead of overflowing.
         #[inline]
@@ -226,6 +234,11 @@ macro_rules! impl_items {
             }
 
             #[inline(always)]
+            fn saturating_neg_backend(self) -> Self {
+                Self::new(self.x.saturating_neg(), self.y.saturating_neg())
+            }
+
+            #[inline(always)]
             fn saturating_add_unsigned_backend(self, rhs: Vector<2, $UnsignedWide, A>) -> Self {
                 Self::new(
                     self.x.saturating_add_unsigned(rhs.x),
@@ -310,6 +323,15 @@ macro_rules! impl_items {
             #[inline(always)]
             fn signum_backend(self) -> Self {
                 Self::new(self.x.signum(), self.y.signum(), self.z.signum())
+            }
+
+            #[inline(always)]
+            fn saturating_neg_backend(self) -> Self {
+                Self::new(
+                    self.x.saturating_neg(),
+                    self.y.saturating_neg(),
+                    self.z.saturating_neg(),
+                )
             }
 
             #[inline(always)]
@@ -415,6 +437,16 @@ macro_rules! impl_items {
                     self.y.signum(),
                     self.z.signum(),
                     self.w.signum(),
+                )
+            }
+
+            #[inline(always)]
+            fn saturating_neg_backend(self) -> Self {
+                Self::new(
+                    self.x.saturating_neg(),
+                    self.y.saturating_neg(),
+                    self.z.saturating_neg(),
+                    self.w.saturating_neg(),
                 )
             }
 
@@ -603,6 +635,18 @@ mod tests {
         for_types!(|N| {
             for vector in random_iter::<Vector<N, i32x4, Unaligned>>() {
                 assert_eq!(vector.unsigned_abs(), vector.map(i32x4::unsigned_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_neg() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.saturating_neg(),
+                    Vector::from_fn(|i| vector[i].saturating_neg())
+                );
             }
         });
     }

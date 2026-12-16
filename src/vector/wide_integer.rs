@@ -6,7 +6,7 @@ use wide::{
 use crate::{Alignment, Dim, TwoThreeOrFour, Vector, utils::specialize};
 
 macro_rules! items {
-    ($Wide:ident) => {
+    ($Wide:ident, $IS_SIGNED:expr) => {
         /// A vector with all elements set to [`MIN`].
         ///
         /// [`MIN`]: i32::MIN
@@ -101,6 +101,24 @@ macro_rules! items {
         #[track_caller]
         pub fn saturating_div(self, rhs: Self) -> Self {
             specialize!(Vector::<N, $Wide, A>::saturating_div_backend(self, rhs))
+        }
+
+        /// Returns wrapping (modular) negation, and a vector mask indicating
+        /// whether overflow occured in each component index.
+        ///
+        /// For signed integers, overflow occurs for `self == MIN`. For unsigned
+        /// integers, overflow occurs for `self != 0`.
+        #[inline]
+        #[must_use]
+        pub fn overflowing_neg(self) -> (Self, Self) {
+            (
+                -self,
+                if $IS_SIGNED {
+                    self.simd_eq_mask(const { Self::splat($Wide::MIN) })
+                } else {
+                    self.simd_ne_mask(Self::ZERO)
+                },
+            )
         }
 
         /// Calculates `self + rhs`.
@@ -202,13 +220,13 @@ where
 }
 
 macro_rules! impl_items {
-    ($Wide:ident) => {
+    ($Wide:ident, $IS_SIGNED:expr) => {
         #[cfg(not(doc))]
         impl<const N: usize, A: Alignment> Vector<N, $Wide, A>
         where
             Dim<N>: TwoThreeOrFour,
         {
-            items!($Wide);
+            items!($Wide, $IS_SIGNED);
         }
 
         #[cfg(not(doc))]
@@ -566,30 +584,30 @@ macro_rules! impl_items {
         }
     };
 }
-impl_items!(i8x16);
-impl_items!(i8x32);
-impl_items!(i8x64);
-impl_items!(i16x8);
-impl_items!(i16x16);
-impl_items!(i16x32);
-impl_items!(i32x4);
-impl_items!(i32x8);
-impl_items!(i32x16);
-impl_items!(i64x2);
-impl_items!(i64x4);
-impl_items!(i64x8);
-impl_items!(u8x16);
-impl_items!(u8x32);
-impl_items!(u8x64);
-impl_items!(u16x8);
-impl_items!(u16x16);
-impl_items!(u16x32);
-impl_items!(u32x4);
-impl_items!(u32x8);
-impl_items!(u32x16);
-impl_items!(u64x2);
-impl_items!(u64x4);
-impl_items!(u64x8);
+impl_items!(i8x16, true);
+impl_items!(i8x32, true);
+impl_items!(i8x64, true);
+impl_items!(i16x8, true);
+impl_items!(i16x16, true);
+impl_items!(i16x32, true);
+impl_items!(i32x4, true);
+impl_items!(i32x8, true);
+impl_items!(i32x16, true);
+impl_items!(i64x2, true);
+impl_items!(i64x4, true);
+impl_items!(i64x8, true);
+impl_items!(u8x16, false);
+impl_items!(u8x32, false);
+impl_items!(u8x64, false);
+impl_items!(u16x8, false);
+impl_items!(u16x16, false);
+impl_items!(u16x32, false);
+impl_items!(u32x4, false);
+impl_items!(u32x8, false);
+impl_items!(u32x16, false);
+impl_items!(u64x2, false);
+impl_items!(u64x4, false);
+impl_items!(u64x8, false);
 
 #[cfg(test)]
 mod tests {
@@ -720,6 +738,21 @@ mod tests {
                 assert_eq!(
                     vector.min_element(),
                     i32x4::from_array(std::array::from_fn(|lane| vector.lane(lane).min_element()))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_neg() {
+        for_types!(|N| {
+            for vector in random_iter::<Vector<N, i32x4, Unaligned>>() {
+                assert_eq!(
+                    vector.overflowing_neg(),
+                    (
+                        Vector::from_fn(|i| vector[i].overflowing_neg().0),
+                        Vector::from_fn(|i| vector[i].overflowing_neg().1)
+                    )
                 );
             }
         });

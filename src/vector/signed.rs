@@ -230,6 +230,14 @@ where
         result
     }
 
+    /// Saturating negation. Computes `-self`, saturating `-MIN` (`MAX + 1`) to
+    /// `MAX` instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_neg(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_neg(self))
+    }
+
     /// Saturating addition with unsigned integers. Computes `self + rhs`,
     /// saturating at the numeric bounds instead of overflowing.
     #[inline]
@@ -472,6 +480,18 @@ mod tests {
         for_types!(|N, T: PrimitiveSigned, A| {
             for vector in random_iter::<Vector<N, T, A>>() {
                 assert_panic_test_eq!(vector.strict_abs(), vector.map(T::strict_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_neg() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.saturating_neg(),
+                    Vector::from_fn(|i| vector[i].saturating_neg())
+                );
             }
         });
     }
