@@ -198,7 +198,7 @@ where
     Dim<N>: TwoThreeOrFour,
     Wide: WideSigned,
 {
-    items!(Wide, <Wide as WideSigned>::Unsigned);
+    items!(Wide, Wide::Unsigned);
 }
 
 macro_rules! impl_items {
