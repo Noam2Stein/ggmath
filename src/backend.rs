@@ -2,9 +2,9 @@ use core::ops::{Add, BitAnd, BitOr, BitXor, Div, Mul, Neg, Not, Rem, Shl, Shr, S
 
 use crate::{
     Aligned, Alignment, Dim, Element, Mask, PrimitiveFloat, PrimitiveInteger, PrimitiveSigned,
-    Rotor, TwoThreeOrFour, Unaligned, Vector,
+    PrimitiveUnsigned, Rotor, TwoThreeOrFour, Unaligned, Vector,
     dim::Three,
-    utils::{Repr2, Repr3, Repr4},
+    utils::{PrimitiveIntegerUtils, PrimitiveUnsignedUtils, Repr2, Repr3, Repr4},
 };
 
 cfg_select! {
@@ -360,20 +360,27 @@ where
 
     fn min_element(vector: Vector<N, Self, A>) -> Self;
 
-    fn checked_add(
+    fn unbounded_shl(
         vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> Option<Vector<N, Self, A>>;
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
 
-    fn checked_sub(
-        vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> Option<Vector<N, Self, A>>;
+    fn unbounded_shl_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
 
-    fn checked_mul(
+    fn unbounded_shr(
         vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> Option<Vector<N, Self, A>>;
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn unbounded_shr_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
 
     fn checked_div(
         vector: Vector<N, Self, A>,
@@ -394,6 +401,8 @@ where
     #[track_caller]
     fn saturating_div(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
+    fn wrapping_neg(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
     fn wrapping_add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
     fn wrapping_sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
@@ -405,12 +414,63 @@ where
 
     #[track_caller]
     fn wrapping_rem(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
+    fn wrapping_shl(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shl_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shr(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn wrapping_shr_scalar(vector: Vector<N, Self, A>, rhs: u32) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveInteger;
+
+    fn overflowing_add(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
+
+    fn overflowing_sub(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
+
+    fn overflowing_mul(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
+
+    #[track_caller]
+    fn overflowing_div(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
+
+    #[track_caller]
+    fn overflowing_rem(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
 }
 
 pub(crate) trait SignedVectorBackend<const N: usize, A: Alignment>: Element
 where
     Dim<N>: TwoThreeOrFour,
 {
+    fn saturating_abs(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
     fn wrapping_abs(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
     fn signum(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
@@ -418,6 +478,69 @@ where
     fn positive_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
 
     fn negative_mask(vector: Vector<N, Self, A>) -> Mask<N, Self, A>;
+
+    fn saturating_neg(vector: Vector<N, Self, A>) -> Vector<N, Self, A>;
+
+    fn saturating_add_unsigned(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveSigned;
+
+    fn saturating_sub_unsigned(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveSigned;
+
+    fn overflowing_add_unsigned(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>)
+    where
+        Self: PrimitiveSigned;
+
+    fn overflowing_sub_unsigned(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Unsigned, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>)
+    where
+        Self: PrimitiveSigned;
+}
+
+pub(crate) trait UnsignedVectorBackend<const N: usize, A: Alignment>: Element
+where
+    Dim<N>: TwoThreeOrFour,
+{
+    fn saturating_add_signed(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Signed, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveUnsigned;
+
+    fn saturating_sub_signed(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Signed, A>,
+    ) -> Vector<N, Self, A>
+    where
+        Self: PrimitiveUnsigned;
+
+    fn overflowing_add_signed(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Signed, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>)
+    where
+        Self: PrimitiveUnsigned;
+
+    fn overflowing_sub_signed(
+        vector: Vector<N, Self, A>,
+        rhs: Vector<N, Self::Signed, A>,
+    ) -> (Vector<N, Self, A>, Mask<N, Self, A>)
+    where
+        Self: PrimitiveUnsigned;
 }
 
 impl DefaultBackend<2, Aligned> for f32 {}
@@ -2370,36 +2493,43 @@ where
     }
 
     #[inline]
-    fn checked_add(
+    fn unbounded_shl(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> Option<Vector<2, Self, A>> {
-        Some(Vector::<2, Self, A>::new(
-            vector.x.checked_add(rhs.x)?,
-            vector.y.checked_add(rhs.y)?,
-        ))
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
     }
 
     #[inline]
-    fn checked_sub(
-        vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> Option<Vector<2, Self, A>> {
-        Some(Vector::<2, Self, A>::new(
-            vector.x.checked_sub(rhs.x)?,
-            vector.y.checked_sub(rhs.y)?,
-        ))
+    fn unbounded_shl_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.unbounded_shl(rhs), vector.y.unbounded_shl(rhs))
     }
 
     #[inline]
-    fn checked_mul(
+    fn unbounded_shr(
         vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> Option<Vector<2, Self, A>> {
-        Some(Vector::<2, Self, A>::new(
-            vector.x.checked_mul(rhs.x)?,
-            vector.y.checked_mul(rhs.y)?,
-        ))
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.unbounded_shr(rhs), vector.y.unbounded_shr(rhs))
     }
 
     #[inline]
@@ -2457,6 +2587,11 @@ where
     }
 
     #[inline]
+    fn wrapping_neg(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_neg(), vector.y.wrapping_neg())
+    }
+
+    #[inline]
     fn wrapping_add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_add(rhs.x), vector.y.wrapping_add(rhs.y))
     }
@@ -2479,6 +2614,105 @@ where
     #[inline]
     fn wrapping_rem(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(vector.x.wrapping_rem(rhs.x), vector.y.wrapping_rem(rhs.y))
+    }
+
+    #[inline]
+    fn wrapping_shl(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_shl(rhs), vector.y.wrapping_shl(rhs))
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<2, Self, A>, rhs: u32) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(vector.x.wrapping_shr(rhs), vector.y.wrapping_shr(rhs))
+    }
+
+    #[inline]
+    fn overflowing_add(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add(rhs.y);
+        (
+            Vector::<2, Self, A>::new(result_x, result_y),
+            Mask::<2, Self, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub(rhs.y);
+        (
+            Vector::<2, Self, A>::new(result_x, result_y),
+            Mask::<2, Self, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_mul(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_mul(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_mul(rhs.y);
+        (
+            Vector::<2, Self, A>::new(result_x, result_y),
+            Mask::<2, Self, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    #[track_caller]
+    fn overflowing_div(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
+        (
+            Vector::<2, Self, A>::new(result_x, result_y),
+            Mask::<2, Self, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    #[track_caller]
+    fn overflowing_rem(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, Self, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
+        (
+            Vector::<2, Self, A>::new(result_x, result_y),
+            Mask::<2, Self, A>::new(overflow_x, overflow_y),
+        )
     }
 }
 
@@ -2515,39 +2749,57 @@ where
     }
 
     #[inline]
-    fn checked_add(
+    fn unbounded_shl(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> Option<Vector<3, Self, A>> {
-        Some(Vector::<3, Self, A>::new(
-            vector.x.checked_add(rhs.x)?,
-            vector.y.checked_add(rhs.y)?,
-            vector.z.checked_add(rhs.z)?,
-        ))
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shl(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
     }
 
     #[inline]
-    fn checked_sub(
-        vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> Option<Vector<3, Self, A>> {
-        Some(Vector::<3, Self, A>::new(
-            vector.x.checked_sub(rhs.x)?,
-            vector.y.checked_sub(rhs.y)?,
-            vector.z.checked_sub(rhs.z)?,
-        ))
+    fn unbounded_shl_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.unbounded_shl(rhs),
+            vector.y.unbounded_shl(rhs),
+            vector.z.unbounded_shl(rhs),
+        )
     }
 
     #[inline]
-    fn checked_mul(
+    fn unbounded_shr(
         vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> Option<Vector<3, Self, A>> {
-        Some(Vector::<3, Self, A>::new(
-            vector.x.checked_mul(rhs.x)?,
-            vector.y.checked_mul(rhs.y)?,
-            vector.z.checked_mul(rhs.z)?,
-        ))
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shr(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.unbounded_shr(rhs),
+            vector.y.unbounded_shr(rhs),
+            vector.z.unbounded_shr(rhs),
+        )
     }
 
     #[inline]
@@ -2611,6 +2863,15 @@ where
     }
 
     #[inline]
+    fn wrapping_neg(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_neg(),
+            vector.y.wrapping_neg(),
+            vector.z.wrapping_neg(),
+        )
+    }
+
+    #[inline]
     fn wrapping_add(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, Self, A>::new(
             vector.x.wrapping_add(rhs.x),
@@ -2654,6 +2915,118 @@ where
             vector.z.wrapping_rem(rhs.z),
         )
     }
+
+    #[inline]
+    fn wrapping_shl(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+            vector.z.wrapping_shl(rhs.z.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shl(rhs),
+            vector.y.wrapping_shl(rhs),
+            vector.z.wrapping_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+            vector.z.wrapping_shr(rhs.z.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<3, Self, A>, rhs: u32) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.wrapping_shr(rhs),
+            vector.y.wrapping_shr(rhs),
+            vector.z.wrapping_shr(rhs),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add(rhs.z);
+        (
+            Vector::<3, Self, A>::new(result_x, result_y, result_z),
+            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub(rhs.z);
+        (
+            Vector::<3, Self, A>::new(result_x, result_y, result_z),
+            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_mul(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_mul(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_mul(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_mul(rhs.z);
+        (
+            Vector::<3, Self, A>::new(result_x, result_y, result_z),
+            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_div(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_div(rhs.z);
+        (
+            Vector::<3, Self, A>::new(result_x, result_y, result_z),
+            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_rem(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, Self, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_rem(rhs.z);
+        (
+            Vector::<3, Self, A>::new(result_x, result_y, result_z),
+            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
 }
 
 impl<T, A: Alignment> IntegerVectorBackend<4, A> for T
@@ -2691,42 +3064,65 @@ where
     }
 
     #[inline]
-    fn checked_add(
+    fn unbounded_shl(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> Option<Vector<4, Self, A>> {
-        Some(Vector::<4, Self, A>::new(
-            vector.x.checked_add(rhs.x)?,
-            vector.y.checked_add(rhs.y)?,
-            vector.z.checked_add(rhs.z)?,
-            vector.w.checked_add(rhs.w)?,
-        ))
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector
+                .x
+                .unbounded_shl(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shl(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shl(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .w
+                .unbounded_shl(rhs.w.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
     }
 
     #[inline]
-    fn checked_sub(
-        vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> Option<Vector<4, Self, A>> {
-        Some(Vector::<4, Self, A>::new(
-            vector.x.checked_sub(rhs.x)?,
-            vector.y.checked_sub(rhs.y)?,
-            vector.z.checked_sub(rhs.z)?,
-            vector.w.checked_sub(rhs.w)?,
-        ))
+    fn unbounded_shl_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.unbounded_shl(rhs),
+            vector.y.unbounded_shl(rhs),
+            vector.z.unbounded_shl(rhs),
+            vector.w.unbounded_shl(rhs),
+        )
     }
 
     #[inline]
-    fn checked_mul(
+    fn unbounded_shr(
         vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> Option<Vector<4, Self, A>> {
-        Some(Vector::<4, Self, A>::new(
-            vector.x.checked_mul(rhs.x)?,
-            vector.y.checked_mul(rhs.y)?,
-            vector.z.checked_mul(rhs.z)?,
-            vector.w.checked_mul(rhs.w)?,
-        ))
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector
+                .x
+                .unbounded_shr(rhs.x.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .y
+                .unbounded_shr(rhs.y.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .z
+                .unbounded_shr(rhs.z.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+            vector
+                .w
+                .unbounded_shr(rhs.w.min(PrimitiveUnsignedUtils::U32_MAX_AS_SELF).as_u32()),
+        )
+    }
+
+    #[inline]
+    fn unbounded_shr_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.unbounded_shr(rhs),
+            vector.y.unbounded_shr(rhs),
+            vector.z.unbounded_shr(rhs),
+            vector.w.unbounded_shr(rhs),
+        )
     }
 
     #[inline]
@@ -2796,6 +3192,16 @@ where
     }
 
     #[inline]
+    fn wrapping_neg(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_neg(),
+            vector.y.wrapping_neg(),
+            vector.z.wrapping_neg(),
+            vector.w.wrapping_neg(),
+        )
+    }
+
+    #[inline]
     fn wrapping_add(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, Self, A>::new(
             vector.x.wrapping_add(rhs.x),
@@ -2844,12 +3250,138 @@ where
             vector.w.wrapping_rem(rhs.w),
         )
     }
+
+    #[inline]
+    fn wrapping_shl(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shl(rhs.x.as_u32()),
+            vector.y.wrapping_shl(rhs.y.as_u32()),
+            vector.z.wrapping_shl(rhs.z.as_u32()),
+            vector.w.wrapping_shl(rhs.w.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shl_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shl(rhs),
+            vector.y.wrapping_shl(rhs),
+            vector.z.wrapping_shl(rhs),
+            vector.w.wrapping_shl(rhs),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shr(rhs.x.as_u32()),
+            vector.y.wrapping_shr(rhs.y.as_u32()),
+            vector.z.wrapping_shr(rhs.z.as_u32()),
+            vector.w.wrapping_shr(rhs.w.as_u32()),
+        )
+    }
+
+    #[inline]
+    fn wrapping_shr_scalar(vector: Vector<4, Self, A>, rhs: u32) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.wrapping_shr(rhs),
+            vector.y.wrapping_shr(rhs),
+            vector.z.wrapping_shr(rhs),
+            vector.w.wrapping_shr(rhs),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_add(rhs.w);
+        (
+            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_sub(rhs.w);
+        (
+            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_mul(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_mul(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_mul(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_mul(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_mul(rhs.w);
+        (
+            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_div(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_div(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_div(rhs.w);
+        (
+            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_rem(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, Self, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_rem(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_rem(rhs.w);
+        (
+            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
 }
 
 impl<T, A: Alignment> SignedVectorBackend<2, A> for T
 where
     T: PrimitiveSigned + DefaultBackend<2, A>,
 {
+    #[inline]
+    fn saturating_abs(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+        Vector::<2, T, A>::new(vector.x.saturating_abs(), vector.y.saturating_abs())
+    }
+
     #[inline]
     fn wrapping_abs(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, T, A>::new(vector.x.wrapping_abs(), vector.y.wrapping_abs())
@@ -2869,12 +3401,74 @@ where
     fn negative_mask(vector: Vector<2, Self, A>) -> Mask<2, Self, A> {
         Mask::<2, Self, A>::new(vector.x.is_negative(), vector.y.is_negative())
     }
+
+    #[inline]
+    fn saturating_neg(vector: Vector<2, Self, A>) -> Vector<2, Self, A> {
+        Vector::<2, T, A>::new(vector.x.saturating_neg(), vector.y.saturating_neg())
+    }
+
+    #[inline]
+    fn saturating_add_unsigned(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, T, A>::new(
+            vector.x.saturating_add_unsigned(rhs.x),
+            vector.y.saturating_add_unsigned(rhs.y),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_unsigned(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, T, A>::new(
+            vector.x.saturating_sub_unsigned(rhs.x),
+            vector.y.saturating_sub_unsigned(rhs.y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_unsigned(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
+        (
+            Vector::<2, T, A>::new(result_x, result_y),
+            Mask::<2, T, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_unsigned(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
+        (
+            Vector::<2, T, A>::new(result_x, result_y),
+            Mask::<2, T, A>::new(overflow_x, overflow_y),
+        )
+    }
 }
 
 impl<T, A: Alignment> SignedVectorBackend<3, A> for T
 where
     T: PrimitiveSigned + DefaultBackend<3, A>,
 {
+    #[inline]
+    fn saturating_abs(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+        Vector::<3, T, A>::new(
+            vector.x.saturating_abs(),
+            vector.y.saturating_abs(),
+            vector.z.saturating_abs(),
+        )
+    }
+
     #[inline]
     fn wrapping_abs(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
         Vector::<3, T, A>::new(
@@ -2906,12 +3500,83 @@ where
             vector.z.is_negative(),
         )
     }
+
+    #[inline]
+    fn saturating_neg(vector: Vector<3, Self, A>) -> Vector<3, Self, A> {
+        Vector::<3, T, A>::new(
+            vector.x.saturating_neg(),
+            vector.y.saturating_neg(),
+            vector.z.saturating_neg(),
+        )
+    }
+
+    #[inline]
+    fn saturating_add_unsigned(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, T, A>::new(
+            vector.x.saturating_add_unsigned(rhs.x),
+            vector.y.saturating_add_unsigned(rhs.y),
+            vector.z.saturating_add_unsigned(rhs.z),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_unsigned(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, T, A>::new(
+            vector.x.saturating_sub_unsigned(rhs.x),
+            vector.y.saturating_sub_unsigned(rhs.y),
+            vector.z.saturating_sub_unsigned(rhs.z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_unsigned(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add_unsigned(rhs.z);
+        (
+            Vector::<3, T, A>::new(result_x, result_y, result_z),
+            Mask::<3, T, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_unsigned(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub_unsigned(rhs.z);
+        (
+            Vector::<3, T, A>::new(result_x, result_y, result_z),
+            Mask::<3, T, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
 }
 
 impl<T, A: Alignment> SignedVectorBackend<4, A> for T
 where
     T: PrimitiveSigned + DefaultBackend<4, A>,
 {
+    #[inline]
+    fn saturating_abs(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+        Vector::<4, T, A>::new(
+            vector.x.saturating_abs(),
+            vector.y.saturating_abs(),
+            vector.z.saturating_abs(),
+            vector.w.saturating_abs(),
+        )
+    }
+
     #[inline]
     fn wrapping_abs(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
         Vector::<4, T, A>::new(
@@ -2949,6 +3614,243 @@ where
             vector.y.is_negative(),
             vector.z.is_negative(),
             vector.w.is_negative(),
+        )
+    }
+
+    #[inline]
+    fn saturating_neg(vector: Vector<4, Self, A>) -> Vector<4, Self, A> {
+        Vector::<4, T, A>::new(
+            vector.x.saturating_neg(),
+            vector.y.saturating_neg(),
+            vector.z.saturating_neg(),
+            vector.w.saturating_neg(),
+        )
+    }
+
+    #[inline]
+    fn saturating_add_unsigned(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, T, A>::new(
+            vector.x.saturating_add_unsigned(rhs.x),
+            vector.y.saturating_add_unsigned(rhs.y),
+            vector.z.saturating_add_unsigned(rhs.z),
+            vector.w.saturating_add_unsigned(rhs.w),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_unsigned(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, T, A>::new(
+            vector.x.saturating_sub_unsigned(rhs.x),
+            vector.y.saturating_sub_unsigned(rhs.y),
+            vector.z.saturating_sub_unsigned(rhs.z),
+            vector.w.saturating_sub_unsigned(rhs.w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_unsigned(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_unsigned(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add_unsigned(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_add_unsigned(rhs.w);
+        (
+            Vector::<4, T, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, T, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_unsigned(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Unsigned, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_unsigned(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_unsigned(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub_unsigned(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_sub_unsigned(rhs.w);
+        (
+            Vector::<4, T, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, T, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+}
+
+impl<T, A: Alignment> UnsignedVectorBackend<2, A> for T
+where
+    T: PrimitiveUnsigned + DefaultBackend<2, A>,
+{
+    #[inline]
+    fn saturating_add_signed(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.saturating_add_signed(rhs.x),
+            vector.y.saturating_add_signed(rhs.y),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_signed(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<2, Self, A> {
+        Vector::<2, Self, A>::new(
+            vector.x.saturating_sub_signed(rhs.x),
+            vector.y.saturating_sub_signed(rhs.y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_signed(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
+        (
+            Vector::<2, T, A>::new(result_x, result_y),
+            Mask::<2, T, A>::new(overflow_x, overflow_y),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_signed(
+        vector: Vector<2, Self, A>,
+        rhs: Vector<2, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
+        (
+            Vector::<2, T, A>::new(result_x, result_y),
+            Mask::<2, T, A>::new(overflow_x, overflow_y),
+        )
+    }
+}
+
+impl<T, A: Alignment> UnsignedVectorBackend<3, A> for T
+where
+    T: PrimitiveUnsigned + DefaultBackend<3, A>,
+{
+    #[inline]
+    fn saturating_add_signed(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.saturating_add_signed(rhs.x),
+            vector.y.saturating_add_signed(rhs.y),
+            vector.z.saturating_add_signed(rhs.z),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_signed(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<3, Self, A> {
+        Vector::<3, Self, A>::new(
+            vector.x.saturating_sub_signed(rhs.x),
+            vector.y.saturating_sub_signed(rhs.y),
+            vector.z.saturating_sub_signed(rhs.z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_signed(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add_signed(rhs.z);
+        (
+            Vector::<3, T, A>::new(result_x, result_y, result_z),
+            Mask::<3, T, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_signed(
+        vector: Vector<3, Self, A>,
+        rhs: Vector<3, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub_signed(rhs.z);
+        (
+            Vector::<3, T, A>::new(result_x, result_y, result_z),
+            Mask::<3, T, A>::new(overflow_x, overflow_y, overflow_z),
+        )
+    }
+}
+
+impl<T, A: Alignment> UnsignedVectorBackend<4, A> for T
+where
+    T: PrimitiveUnsigned + DefaultBackend<4, A>,
+{
+    #[inline]
+    fn saturating_add_signed(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.saturating_add_signed(rhs.x),
+            vector.y.saturating_add_signed(rhs.y),
+            vector.z.saturating_add_signed(rhs.z),
+            vector.w.saturating_add_signed(rhs.w),
+        )
+    }
+
+    #[inline]
+    fn saturating_sub_signed(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> Vector<4, Self, A> {
+        Vector::<4, Self, A>::new(
+            vector.x.saturating_sub_signed(rhs.x),
+            vector.y.saturating_sub_signed(rhs.y),
+            vector.z.saturating_sub_signed(rhs.z),
+            vector.w.saturating_sub_signed(rhs.w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_add_signed(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_add_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_add_signed(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_add_signed(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_add_signed(rhs.w);
+        (
+            Vector::<4, T, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, T, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
+        )
+    }
+
+    #[inline]
+    fn overflowing_sub_signed(
+        vector: Vector<4, Self, A>,
+        rhs: Vector<4, <Self as PrimitiveInteger>::Signed, A>,
+    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
+        let (result_x, overflow_x) = vector.x.overflowing_sub_signed(rhs.x);
+        let (result_y, overflow_y) = vector.y.overflowing_sub_signed(rhs.y);
+        let (result_z, overflow_z) = vector.z.overflowing_sub_signed(rhs.z);
+        let (result_w, overflow_w) = vector.w.overflowing_sub_signed(rhs.w);
+        (
+            Vector::<4, T, A>::new(result_x, result_y, result_z, result_w),
+            Mask::<4, T, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
         )
     }
 }

@@ -146,6 +146,185 @@ where
             })
         }
     }
+
+    /// Computes the absolute values of `self`, returning unsigned integers
+    /// (making overflow impossible).
+    #[inline]
+    #[must_use]
+    pub fn unsigned_abs(self) -> Vector<N, T::Unsigned, A> {
+        self.wrapping_abs().cast_unsigned()
+    }
+
+    /// Checked addition with unsigned integers. Computes `self + rhs`,
+    /// returning `None` if overflow occurred.
+    #[inline]
+    #[must_use]
+    pub fn checked_add_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Option<Self> {
+        let (result, overflow) = self.overflowing_add_unsigned(rhs);
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Checked subtraction with unsigned integers. Computes `self + rhs`,
+    /// returning `None` if overflow occurred.
+    #[inline]
+    #[must_use]
+    pub fn checked_sub_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Option<Self> {
+        let (result, overflow) = self.overflowing_sub_unsigned(rhs);
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Computes the absolute values of `self`, returning `None` if overflow
+    /// occured for any component.
+    #[inline]
+    #[must_use]
+    pub fn checked_abs(self) -> Option<Self> {
+        let (result, overflow) = self.overflowing_abs();
+        (!overflow.any()).then_some(result)
+    }
+
+    /// Computes `self + rhs` with an unsigned `rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_add_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        let (result, overflow) = self.overflowing_add_unsigned(rhs);
+        assert!(!overflow.any(), "attempt to add with overflow");
+        result
+    }
+
+    /// Computes `self - rhs` with an unsigned `rhs`, panicking if overflow
+    /// occurred.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_sub_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        let (result, overflow) = self.overflowing_sub_unsigned(rhs);
+        assert!(!overflow.any(), "attempt to subtract with overflow");
+        result
+    }
+
+    /// Computes the absolute values of `self`, panicking if overflow occured
+    /// for any component.
+    ///
+    /// # Panics
+    ///
+    /// Panics on overflow, regardless of whether overflow checks or debug
+    /// assertions are enabled.
+    #[inline]
+    #[must_use]
+    #[track_caller]
+    pub fn strict_abs(self) -> Self {
+        let (result, overflow) = self.overflowing_abs();
+        assert!(!overflow.any(), "attempt to negate with overflow");
+        result
+    }
+
+    /// Saturating negation. Computes `-self`, saturating `-MIN` (`MAX + 1`) to
+    /// `MAX` instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_neg(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_neg(self))
+    }
+
+    /// Saturating addition with unsigned integers. Computes `self + rhs`,
+    /// saturating at the numeric bounds instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_add_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_add_unsigned(
+            self, rhs
+        ))
+    }
+
+    /// Saturating subtraction with unsigned integers. Computes `self - rhs`,
+    /// saturating at the numeric bounds instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_sub_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_sub_unsigned(
+            self, rhs
+        ))
+    }
+
+    /// Saturating absolute value. Computes `self.abs()`, returning `MAX` if
+    /// `self == MIN` instead of overflowing.
+    #[inline]
+    #[must_use]
+    pub fn saturating_abs(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::saturating_abs(self))
+    }
+
+    /// Wrapping (modular) addition with unsigned integers. Computes
+    /// `self + rhs`, wrapping around at the boundary of the type.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_add_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        self.wrapping_add(rhs.cast_signed())
+    }
+
+    /// Wrapping (modular) subtraction with unsigned integers. Computes
+    /// `self - rhs`, wrapping around at the boundary of the type.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_sub_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> Self {
+        self.wrapping_sub(rhs.cast_signed())
+    }
+
+    /// Wrapping (modular) absolute value. Computes `self.abs()`, wrapping the
+    /// result of `MIN.abs()` (`MAX + 1`) to `MIN` again.
+    #[inline]
+    #[must_use]
+    pub fn wrapping_abs(self) -> Self {
+        specialize!(<T as SignedVectorBackend<N, A>>::wrapping_abs(self))
+    }
+
+    /// Calculates `self + rhs` with an unsigned `rhs`.
+    ///
+    /// Returns a tuple of the addition along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_add_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as SignedVectorBackend<N, A>>::overflowing_add_unsigned(
+            self, rhs
+        ))
+    }
+
+    /// Calculates `self - rhs` with an unsigned `rhs`.
+    ///
+    /// Returns a tuple of the subtraction along with a vector mask indicating
+    /// whether an arithmetic overflow occured in each component index. If an
+    /// overflow occurred then the wrapped value is returned.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_sub_unsigned(self, rhs: Vector<N, T::Unsigned, A>) -> (Self, Mask<N, T, A>) {
+        specialize!(<T as SignedVectorBackend<N, A>>::overflowing_sub_unsigned(
+            self, rhs
+        ))
+    }
+
+    /// Computes the absolute value of `self`.
+    ///
+    /// Returns a tuple of `self.wrapping_abs()` along with a vector mask
+    /// indicating whether an overflow occured.
+    #[inline]
+    #[must_use]
+    pub fn overflowing_abs(self) -> (Self, Mask<N, T, A>) {
+        (self.wrapping_abs(), self.eq_mask(Self::splat(T::MIN)))
+    }
 }
 
 macro_rules! impl_conflicting_items {
@@ -220,6 +399,210 @@ mod tests {
         for_types!(|N, T: PrimitiveSigned, A| {
             for vector in random_iter::<Vector<N, T, A>>() {
                 assert_panic_test_eq!(vector.signum(), vector.map(T::signum));
+            }
+        });
+    }
+
+    #[test]
+    fn test_unsigned_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.unsigned_abs(), vector.map(T::unsigned_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_add_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.checked_add_unsigned(b),
+                    Vector::option_from_fn(|i| a[i].checked_add_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_sub_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.checked_sub_unsigned(b),
+                    Vector::option_from_fn(|i| a[i].checked_sub_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_checked_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.checked_abs(),
+                    Vector::option_from_fn(|i| vector[i].checked_abs())
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_add_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_panic_test_eq!(
+                    a.strict_add_unsigned(b),
+                    Vector::from_fn(|i| a[i].strict_add_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_sub_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_panic_test_eq!(
+                    a.strict_sub_unsigned(b),
+                    Vector::from_fn(|i| a[i].strict_sub_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[cfg(not(target_family = "wasm"))]
+    #[test]
+    fn test_strict_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_panic_test_eq!(vector.strict_abs(), vector.map(T::strict_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_neg() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.saturating_neg(),
+                    Vector::from_fn(|i| vector[i].saturating_neg())
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_add_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.saturating_add_unsigned(b),
+                    Vector::from_fn(|i| a[i].saturating_add_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_sub_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.saturating_sub_unsigned(b),
+                    Vector::from_fn(|i| a[i].saturating_sub_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_saturating_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.saturating_abs(), vector.map(T::saturating_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_add_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.wrapping_add_unsigned(b),
+                    Vector::from_fn(|i| a[i].wrapping_add_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_sub_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.wrapping_sub_unsigned(b),
+                    Vector::from_fn(|i| a[i].wrapping_sub_unsigned(b[i]))
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_wrapping_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(vector.wrapping_abs(), vector.map(T::wrapping_abs));
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_add_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.overflowing_add_unsigned(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_add_unsigned(b[i]).0),
+                        Mask::from_fn(|i| a[i].overflowing_add_unsigned(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_sub_unsigned() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, Vector<N, TUnsigned, A>)>() {
+                assert_eq!(
+                    a.overflowing_sub_unsigned(b),
+                    (
+                        Vector::from_fn(|i| a[i].overflowing_sub_unsigned(b[i]).0),
+                        Mask::from_fn(|i| a[i].overflowing_sub_unsigned(b[i]).1)
+                    )
+                );
+            }
+        });
+    }
+
+    #[test]
+    fn test_overflowing_abs() {
+        for_types!(|N, T: PrimitiveSigned, A| {
+            for vector in random_iter::<Vector<N, T, A>>() {
+                assert_eq!(
+                    vector.overflowing_abs(),
+                    (
+                        vector.map(|x| x.overflowing_abs().0),
+                        Mask::from_fn(|i| vector[i].overflowing_abs().1),
+                    )
+                );
             }
         });
     }

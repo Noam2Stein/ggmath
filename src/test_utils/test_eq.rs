@@ -6,7 +6,7 @@ use std::{
 };
 
 use crate::{
-    Affine, Alignment, Dim, Element, Matrix, PrimitiveInteger, Projective, Rotation2, Rotor,
+    Affine, Alignment, Dim, Element, Mask, Matrix, PrimitiveInteger, Projective, Rotation2, Rotor,
     TwoThreeOrFour, Vector,
     dim::{Three, TwoOrThree},
     utils::specialize_23,
@@ -1193,6 +1193,22 @@ where
             infinity_eq_nan,
             rotor_eq_neg_rotor,
         )
+    }
+}
+
+impl<const N: usize, T, A: Alignment> TestEq for Mask<N, T, A>
+where
+    Dim<N>: TwoThreeOrFour,
+    T: Element,
+{
+    fn eq(
+        &self,
+        expected: &Self,
+        _zero_eq_neg_zero: bool,
+        _infinity_eq_nan: bool,
+        _rotor_eq_neg_rotor: bool,
+    ) -> bool {
+        *self == *expected
     }
 }
 
