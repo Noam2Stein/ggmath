@@ -1139,7 +1139,7 @@ where
     Dim<N>: TwoThreeOrFour,
     Wide: WideFloat,
 {
-    items!(Wide, <Wide as WideFloat>::Bits);
+    items!(Wide, Wide::Bits);
 }
 
 /// Functionality for [SoA] (Structure of Arrays) float vector2s.
@@ -1156,7 +1156,7 @@ impl<Wide, A: Alignment> Vector<2, Wide, A>
 where
     Wide: WideFloat,
 {
-    items_2!(Wide, <Wide as WideFloat>::Bits);
+    items_2!(Wide, Wide::Bits);
 }
 
 /// Functionality for [SoA] (Structure of Arrays) float vector3s.
@@ -1173,7 +1173,7 @@ impl<Wide, A: Alignment> Vector<3, Wide, A>
 where
     Wide: WideFloat,
 {
-    items_3!(Wide, <Wide as WideFloat>::Bits);
+    items_3!(Wide, Wide::Bits);
 }
 
 macro_rules! impl_items {
