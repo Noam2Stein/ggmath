@@ -195,7 +195,15 @@ where
     #[inline]
     #[must_use]
     pub fn checked_div(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_div(self, rhs))
+        let fail = if T::IS_SIGNED {
+            rhs.eq_mask(Self::ZERO)
+                | (self.eq_mask(const { Self::splat(T::MIN) })
+                    & rhs.eq_mask(const { Self::splat(T::ALL_BITS_ONE) }))
+        } else {
+            rhs.eq_mask(Self::ZERO)
+        };
+
+        (!fail.any()).then(|| self.wrapping_div(rhs))
     }
 
     /// Computes `self % rhs`, returning `None` if overflow or division
@@ -203,7 +211,15 @@ where
     #[inline]
     #[must_use]
     pub fn checked_rem(self, rhs: Self) -> Option<Self> {
-        specialize!(<T as IntegerVectorBackend<N, A>>::checked_rem(self, rhs))
+        let fail = if T::IS_SIGNED {
+            rhs.eq_mask(Self::ZERO)
+                | (self.eq_mask(const { Self::splat(T::MIN) })
+                    & rhs.eq_mask(const { Self::splat(T::ALL_BITS_ONE) }))
+        } else {
+            rhs.eq_mask(Self::ZERO)
+        };
+
+        (!fail.any()).then(|| self.wrapping_rem(rhs))
     }
 
     /// Checked shift left. Computes `self << rhs`, returning `None` if `rhs` is
@@ -719,9 +735,15 @@ where
     #[must_use]
     #[track_caller]
     pub fn overflowing_div(self, rhs: Self) -> (Self, Mask<N, T, A>) {
-        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_div(
-            self, rhs
-        ))
+        (
+            self.wrapping_div(rhs),
+            if T::IS_SIGNED {
+                self.eq_mask(const { Self::splat(T::MIN) })
+                    & rhs.eq_mask(const { Self::splat(T::ALL_BITS_ONE) })
+            } else {
+                Mask::splat(false)
+            },
+        )
     }
 
     /// Calculates `self % rhs`.
@@ -737,9 +759,15 @@ where
     #[must_use]
     #[track_caller]
     pub fn overflowing_rem(self, rhs: Self) -> (Self, Mask<N, T, A>) {
-        specialize!(<T as IntegerVectorBackend<N, A>>::overflowing_rem(
-            self, rhs
-        ))
+        (
+            self.wrapping_rem(rhs),
+            if T::IS_SIGNED {
+                self.eq_mask(const { Self::splat(T::MIN) })
+                    & rhs.eq_mask(const { Self::splat(T::ALL_BITS_ONE) })
+            } else {
+                Mask::splat(false)
+            },
+        )
     }
 
     /// Returns [`wrapping_shl`](Self::wrapping_shl) and a vector mask

@@ -94,6 +94,7 @@ pub(crate) trait PrimitiveFloatUtils: Sized {
 /// contexts.
 pub(crate) trait PrimitiveIntegerUtils: Sized {
     const MIN: Self;
+    const ALL_BITS_ONE: Self;
     const BITS: u32;
     const BITS_AS_SELF: Self;
     const IS_SIGNED: bool;
@@ -101,10 +102,6 @@ pub(crate) trait PrimitiveIntegerUtils: Sized {
     fn unbounded_shl(self, rhs: u32) -> Self;
 
     fn unbounded_shr(self, rhs: u32) -> Self;
-
-    fn checked_div(self, rhs: Self) -> Option<Self>;
-
-    fn checked_rem(self, rhs: Self) -> Option<Self>;
 
     fn saturating_add(self, rhs: Self) -> Self;
 
@@ -135,12 +132,6 @@ pub(crate) trait PrimitiveIntegerUtils: Sized {
     fn overflowing_sub(self, rhs: Self) -> (Self, bool);
 
     fn overflowing_mul(self, rhs: Self) -> (Self, bool);
-
-    #[track_caller]
-    fn overflowing_div(self, rhs: Self) -> (Self, bool);
-
-    #[track_caller]
-    fn overflowing_rem(self, rhs: Self) -> (Self, bool);
 
     #[expect(clippy::wrong_self_convention)]
     fn as_u32(self) -> u32;
@@ -541,6 +532,7 @@ macro_rules! impl_integer {
     ($T:ident, $IS_SIGNED:expr) => {
         impl PrimitiveIntegerUtils for $T {
             const MIN: Self = Self::MIN;
+            const ALL_BITS_ONE: Self = !0;
             const BITS: u32 = Self::BITS;
             const BITS_AS_SELF: Self = Self::BITS as Self;
             const IS_SIGNED: bool = $IS_SIGNED;
@@ -553,16 +545,6 @@ macro_rules! impl_integer {
             #[inline(always)]
             fn unbounded_shr(self, rhs: u32) -> Self {
                 self.unbounded_shr(rhs)
-            }
-
-            #[inline(always)]
-            fn checked_div(self, rhs: Self) -> Option<Self> {
-                self.checked_div(rhs)
-            }
-
-            #[inline(always)]
-            fn checked_rem(self, rhs: Self) -> Option<Self> {
-                self.checked_rem(rhs)
             }
 
             #[inline(always)]
@@ -638,16 +620,6 @@ macro_rules! impl_integer {
             #[inline(always)]
             fn overflowing_mul(self, rhs: Self) -> (Self, bool) {
                 self.overflowing_mul(rhs)
-            }
-
-            #[inline(always)]
-            fn overflowing_div(self, rhs: Self) -> (Self, bool) {
-                self.overflowing_div(rhs)
-            }
-
-            #[inline(always)]
-            fn overflowing_rem(self, rhs: Self) -> (Self, bool) {
-                self.overflowing_rem(rhs)
             }
 
             #[inline(always)]
