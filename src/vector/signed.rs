@@ -164,7 +164,7 @@ where
         (!overflow.any()).then_some(result)
     }
 
-    /// Checked subtraction with unsigned integers. Computes `self + rhs`,
+    /// Checked subtraction with unsigned integers. Computes `self - rhs`,
     /// returning `None` if overflow occurred.
     #[inline]
     #[must_use]
