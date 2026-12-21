@@ -88,50 +88,98 @@ macro_rules! for_types {
     };};
     (|T: PrimitiveInteger| $expr:expr) => {{
         type T = i32;
+        #[allow(dead_code)]
+        type TUnsigned = u32;
+        #[allow(dead_code)]
+        type TSigned = i32;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("i32"), None, None);
     };
     {
         type T = i64;
+        #[allow(dead_code)]
+        type TUnsigned = u64;
+        #[allow(dead_code)]
+        type TSigned = i64;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("i64"), None, None);
     };
     {
         type T = isize;
+        #[allow(dead_code)]
+        type TUnsigned = usize;
+        #[allow(dead_code)]
+        type TSigned = isize;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("isize"), None, None);
     };
     {
         type T = u32;
+        #[allow(dead_code)]
+        type TUnsigned = u32;
+        #[allow(dead_code)]
+        type TSigned = i32;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("u32"), None, None);
     };
     {
         type T = u64;
+        #[allow(dead_code)]
+        type TUnsigned = u64;
+        #[allow(dead_code)]
+        type TSigned = i64;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("u64"), None, None);
     };
     {
         type T = usize;
+        #[allow(dead_code)]
+        type TUnsigned = usize;
+        #[allow(dead_code)]
+        type TSigned = isize;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("usize"), None, None);
     };};
     (|T: PrimitiveSigned| $expr:expr) => {{
         type T = i32;
+        #[allow(dead_code)]
+        type TUnsigned = u32;
+        #[allow(dead_code)]
+        type TSigned = i32;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("i32"), None, None);
     };
     {
         type T = i64;
+        #[allow(dead_code)]
+        type TUnsigned = u64;
+        #[allow(dead_code)]
+        type TSigned = i64;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("i64"), None, None);
     };
     {
         type T = isize;
+        #[allow(dead_code)]
+        type TUnsigned = usize;
+        #[allow(dead_code)]
+        type TSigned = isize;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("isize"), None, None);
     };};
     (|T: PrimitiveUnsigned| $expr:expr) => {{
         type T = u32;
+        #[allow(dead_code)]
+        type TUnsigned = u32;
+        #[allow(dead_code)]
+        type TSigned = i32;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("u32"), None, None);
     };
     {
         type T = u64;
+        #[allow(dead_code)]
+        type TUnsigned = u64;
+        #[allow(dead_code)]
+        type TSigned = i64;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("u64"), None, None);
     };
     {
         type T = usize;
+        #[allow(dead_code)]
+        type TUnsigned = usize;
+        #[allow(dead_code)]
+        type TSigned = isize;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("usize"), None, None);
     };};
     (|Wide| $expr:expr) => {{
@@ -185,7 +233,15 @@ macro_rules! for_types {
     (|Wide: WideInteger| $expr:expr) => {{
         type Wide = wide::i32x4;
         #[allow(dead_code)]
+        type WideUnsigned = wide::u32x4;
+        #[allow(dead_code)]
+        type WideSigned = wide::i32x4;
+        #[allow(dead_code)]
         type T = i32;
+        #[allow(dead_code)]
+        type TUnsigned = u32;
+        #[allow(dead_code)]
+        type TSigned = i32;
         #[allow(dead_code)]
         const LANES: usize = 4;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("i32"), Some(LANES), None);
@@ -193,7 +249,15 @@ macro_rules! for_types {
     {
         type Wide = wide::u64x8;
         #[allow(dead_code)]
+        type WideUnsigned = wide::u64x8;
+        #[allow(dead_code)]
+        type WideSigned = wide::i64x8;
+        #[allow(dead_code)]
         type T = u64;
+        #[allow(dead_code)]
+        type TUnsigned = u64;
+        #[allow(dead_code)]
+        type TSigned = i64;
         #[allow(dead_code)]
         const LANES: usize = 8;
         crate::test_utils::call_with_panic_message(|| $expr, None, Some("u64"), Some(LANES), None);
@@ -321,6 +385,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -331,6 +399,10 @@ macro_rules! for_types {
             };
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -341,6 +413,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -351,6 +427,10 @@ macro_rules! for_types {
             };
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -361,6 +441,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -371,6 +455,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -392,6 +480,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -402,6 +494,10 @@ macro_rules! for_types {
             };
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -412,6 +508,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -422,6 +522,10 @@ macro_rules! for_types {
             };
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -432,6 +536,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -442,6 +550,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -462,6 +574,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -472,6 +588,10 @@ macro_rules! for_types {
             };
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -482,6 +602,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -503,6 +627,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -513,6 +641,10 @@ macro_rules! for_types {
             };
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -523,6 +655,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -543,6 +679,10 @@ macro_rules! for_types {
         {
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -553,6 +693,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -563,6 +707,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -584,6 +732,10 @@ macro_rules! for_types {
         {
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -594,6 +746,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -604,6 +760,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -835,7 +995,15 @@ macro_rules! for_types {
             {
                 type Wide = wide::i32x4;
                 #[allow(dead_code)]
+                type WideUnsigned = wide::u32x4;
+                #[allow(dead_code)]
+                type WideSigned = wide::i32x4;
+                #[allow(dead_code)]
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 #[allow(dead_code)]
                 const LANES: usize = 4;
                 crate::test_utils::call_with_panic_message(
@@ -849,7 +1017,15 @@ macro_rules! for_types {
             {
                 type Wide = wide::u64x8;
                 #[allow(dead_code)]
+                type WideUnsigned = wide::u64x8;
+                #[allow(dead_code)]
+                type WideSigned = wide::i64x8;
+                #[allow(dead_code)]
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 #[allow(dead_code)]
                 const LANES: usize = 8;
                 crate::test_utils::call_with_panic_message(
@@ -874,7 +1050,15 @@ macro_rules! for_types {
             {
                 type Wide = wide::i32x4;
                 #[allow(dead_code)]
+                type WideUnsigned = wide::u32x4;
+                #[allow(dead_code)]
+                type WideSigned = wide::i32x4;
+                #[allow(dead_code)]
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 #[allow(dead_code)]
                 const LANES: usize = 4;
                 crate::test_utils::call_with_panic_message(
@@ -888,7 +1072,15 @@ macro_rules! for_types {
             {
                 type Wide = wide::u64x8;
                 #[allow(dead_code)]
+                type WideUnsigned = wide::u64x8;
+                #[allow(dead_code)]
+                type WideSigned = wide::i64x8;
+                #[allow(dead_code)]
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 #[allow(dead_code)]
                 const LANES: usize = 8;
                 crate::test_utils::call_with_panic_message(
@@ -1018,6 +1210,10 @@ macro_rules! for_types {
         fn for_a<A: crate::Alignment>() {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     None,
@@ -1028,6 +1224,10 @@ macro_rules! for_types {
             };
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     None,
@@ -1042,6 +1242,10 @@ macro_rules! for_types {
         for_a::<crate::Aligned>();
         {
             type T = i64;
+            #[allow(dead_code)]
+            type TUnsigned = u64;
+            #[allow(dead_code)]
+            type TSigned = i64;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1053,6 +1257,10 @@ macro_rules! for_types {
         };
         {
             type T = isize;
+            #[allow(dead_code)]
+            type TUnsigned = usize;
+            #[allow(dead_code)]
+            type TSigned = isize;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1064,6 +1272,10 @@ macro_rules! for_types {
         };
         {
             type T = u64;
+            #[allow(dead_code)]
+            type TUnsigned = u64;
+            #[allow(dead_code)]
+            type TSigned = i64;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1075,6 +1287,10 @@ macro_rules! for_types {
         };
         {
             type T = usize;
+            #[allow(dead_code)]
+            type TUnsigned = usize;
+            #[allow(dead_code)]
+            type TSigned = isize;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1089,6 +1305,10 @@ macro_rules! for_types {
         fn for_a<A: crate::Alignment>() {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     None,
@@ -1103,6 +1323,10 @@ macro_rules! for_types {
         for_a::<crate::Aligned>();
         {
             type T = i64;
+            #[allow(dead_code)]
+            type TUnsigned = u64;
+            #[allow(dead_code)]
+            type TSigned = i64;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1114,6 +1338,10 @@ macro_rules! for_types {
         };
         {
             type T = isize;
+            #[allow(dead_code)]
+            type TUnsigned = usize;
+            #[allow(dead_code)]
+            type TSigned = isize;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1128,6 +1356,10 @@ macro_rules! for_types {
         fn for_a<A: crate::Alignment>() {
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     None,
@@ -1142,6 +1374,10 @@ macro_rules! for_types {
         for_a::<crate::Unaligned>();
         {
             type T = u64;
+            #[allow(dead_code)]
+            type TUnsigned = u64;
+            #[allow(dead_code)]
+            type TSigned = i64;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1153,6 +1389,10 @@ macro_rules! for_types {
         };
         {
             type T = usize;
+            #[allow(dead_code)]
+            type TUnsigned = usize;
+            #[allow(dead_code)]
+            type TSigned = isize;
             type A = crate::Aligned;
             crate::test_utils::call_with_panic_message(
                 || $expr,
@@ -1325,6 +1565,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1335,6 +1579,10 @@ macro_rules! for_types {
             };
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1353,6 +1601,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1364,6 +1616,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1375,6 +1631,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1386,6 +1646,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1408,6 +1672,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1418,6 +1686,10 @@ macro_rules! for_types {
             };
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1436,6 +1708,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1447,6 +1723,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1458,6 +1738,10 @@ macro_rules! for_types {
             };
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1469,6 +1753,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1490,6 +1778,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1508,6 +1800,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1519,6 +1815,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1541,6 +1841,10 @@ macro_rules! for_types {
         {
             {
                 type T = i32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1559,6 +1863,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = i64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1570,6 +1878,10 @@ macro_rules! for_types {
             };
             {
                 type T = isize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1591,6 +1903,10 @@ macro_rules! for_types {
         {
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1609,6 +1925,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1620,6 +1940,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1642,6 +1966,10 @@ macro_rules! for_types {
         {
             {
                 type T = u32;
+                #[allow(dead_code)]
+                type TUnsigned = u32;
+                #[allow(dead_code)]
+                type TSigned = i32;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
                     Some(N),
@@ -1660,6 +1988,10 @@ macro_rules! for_types {
             for_na::<N, crate::Aligned>();
             {
                 type T = u64;
+                #[allow(dead_code)]
+                type TUnsigned = u64;
+                #[allow(dead_code)]
+                type TSigned = i64;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
@@ -1671,6 +2003,10 @@ macro_rules! for_types {
             };
             {
                 type T = usize;
+                #[allow(dead_code)]
+                type TUnsigned = usize;
+                #[allow(dead_code)]
+                type TSigned = isize;
                 type A = crate::Aligned;
                 crate::test_utils::call_with_panic_message(
                     || $expr,
