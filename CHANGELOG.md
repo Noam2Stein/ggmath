@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- [#122](https://github.com/Noam2Stein/ggmath/pull/122): Add more variants of
+  integer-vector operations: `overflowing` variants, `strict` variants, variants
+  of `abs`, mixed-sign variants of add and subtract, variants of `neg`, and
+  variants of shifts
+
 ### Performance
 
 - [#121](https://github.com/Noam2Stein/ggmath/pull/121): Use SIMD on WASM
@@ -23,6 +30,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#120](https://github.com/Noam2Stein/ggmath/pull/120): Add the `wide` crate as
   a non-optional internal dependency, and refactor internal SIMD code to use it
   where possible
+
+- [#122](https://github.com/Noam2Stein/ggmath/pull/122): Move the `Unsigned` and
+  `Signed` associated types from `PrimitiveSigned` and `PrimitiveUnsigned` to
+  `PrimitiveInteger`
+
+### Documentation
+
+- [#122](https://github.com/Noam2Stein/ggmath/pull/122): Simplify associated
+  types in `wide` documentation
 
 ## [0.18.3] - 2026-12-06
 
