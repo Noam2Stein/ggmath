@@ -760,8 +760,8 @@ where
         )
     }
 
-    /// Returns [`wrapping_shl_scalar`](Self::wrapping_shl_scalar) and a vector
-    /// mask indicating whether overflow occured in each component index.
+    /// Returns [`wrapping_shl_scalar`](Self::wrapping_shl_scalar) and a boolean
+    /// indicating whether overflow occured in each component index.
     ///
     /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
     /// Prefer using this function over
@@ -790,8 +790,8 @@ where
         )
     }
 
-    /// Returns [`wrapping_shr_scalar`](Self::wrapping_shr_scalar) and a vector
-    /// mask indicating whether overflow occured in each component index.
+    /// Returns [`wrapping_shr_scalar`](Self::wrapping_shr_scalar) and a boolean
+    /// indicating whether overflow occured in each component index.
     ///
     /// Shifting by a uniform `rhs` can be faster than shifting by a vector.
     /// Prefer using this function over
