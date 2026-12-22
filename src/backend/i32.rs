@@ -75,18 +75,12 @@ unsafe impl VectorBackend<3, Aligned> for i32 {
 
     #[inline]
     fn div(vector: Vec3A<i32>, rhs: Vec3A<i32>) -> Vec3A<i32> {
-        cfg_select! {
-            debug_assertions => vector.strict_div(rhs),
-            _ => vector.wrapping_div(rhs),
-        }
+        vector.strict_div(rhs)
     }
 
     #[inline]
     fn rem(vector: Vec3A<i32>, rhs: Vec3A<i32>) -> Vec3A<i32> {
-        cfg_select! {
-            debug_assertions => vector.strict_rem(rhs),
-            _ => vector.wrapping_rem(rhs),
-        }
+        vector.strict_rem(rhs)
     }
 
     #[inline]
@@ -230,18 +224,12 @@ unsafe impl VectorBackend<4, Aligned> for i32 {
 
     #[inline]
     fn div(vector: Vec4A<i32>, rhs: Vec4A<i32>) -> Vec4A<i32> {
-        cfg_select! {
-            debug_assertions => vector.strict_div(rhs),
-            _ => vector.wrapping_div(rhs),
-        }
+        vector.strict_div(rhs)
     }
 
     #[inline]
     fn rem(vector: Vec4A<i32>, rhs: Vec4A<i32>) -> Vec4A<i32> {
-        cfg_select! {
-            debug_assertions => vector.strict_rem(rhs),
-            _ => vector.wrapping_rem(rhs),
-        }
+        vector.strict_rem(rhs)
     }
 
     #[inline]
