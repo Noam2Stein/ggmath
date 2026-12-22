@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Performance
 
+- [#123](https://github.com/Noam2Stein/ggmath/pull/123): Use SIMD for `i32` and
+  `u32` types (same types as `f32`)
+
 - [#121](https://github.com/Noam2Stein/ggmath/pull/121): Use SIMD on WASM
   targets
 
