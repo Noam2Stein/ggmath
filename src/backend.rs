@@ -14,11 +14,21 @@ cfg_select! {
         all(target_arch = "wasm32", target_feature = "simd128"),
     ) => {
         mod f32;
+        mod i32;
+        mod u32;
     }
     _ => {
         impl DefaultBackend<3, Aligned> for f32 {}
 
         impl DefaultBackend<4, Aligned> for f32 {}
+
+        impl DefaultBackend<3, Aligned> for i32 {}
+
+        impl DefaultBackend<4, Aligned> for i32 {}
+
+        impl DefaultBackend<3, Aligned> for u32 {}
+
+        impl DefaultBackend<4, Aligned> for u32 {}
     }
 }
 
@@ -106,7 +116,17 @@ where
         Self: Element + Shl<Output = Self>;
 
     #[track_caller]
+    fn shl_scalar(vector: Vector<N, Self, A>, rhs: Self) -> Vector<N, Self, A>
+    where
+        Self: Element + Shl<Output = Self>;
+
+    #[track_caller]
     fn shr(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    where
+        Self: Element + Shr<Output = Self>;
+
+    #[track_caller]
+    fn shr_scalar(vector: Vector<N, Self, A>, rhs: Self) -> Vector<N, Self, A>
     where
         Self: Element + Shr<Output = Self>;
 
@@ -382,16 +402,6 @@ where
     where
         Self: PrimitiveInteger;
 
-    fn checked_div(
-        vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> Option<Vector<N, Self, A>>;
-
-    fn checked_rem(
-        vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> Option<Vector<N, Self, A>>;
-
     fn saturating_add(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
 
     fn saturating_sub(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>;
@@ -448,18 +458,6 @@ where
     ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
 
     fn overflowing_mul(
-        vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
-
-    #[track_caller]
-    fn overflowing_div(
-        vector: Vector<N, Self, A>,
-        rhs: Vector<N, Self, A>,
-    ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
-
-    #[track_caller]
-    fn overflowing_rem(
         vector: Vector<N, Self, A>,
         rhs: Vector<N, Self, A>,
     ) -> (Vector<N, Self, A>, Mask<N, Self, A>);
@@ -553,7 +551,9 @@ impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i8 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i16 {}
 
-impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i32 {}
+impl DefaultBackend<2, Aligned> for i32 {}
+
+impl<const N: usize> DefaultBackend<N, Unaligned> for i32 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for i64 {}
 
@@ -565,7 +565,9 @@ impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u8 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u16 {}
 
-impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u32 {}
+impl DefaultBackend<2, Aligned> for u32 {}
+
+impl<const N: usize> DefaultBackend<N, Unaligned> for u32 {}
 
 impl<const N: usize, A: Alignment> DefaultBackend<N, A> for u64 {}
 
@@ -663,11 +665,27 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<2, Self, A>, rhs: Self) -> Vector<2, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<2, Self, A>::new(vector.x << rhs, vector.y << rhs)
+    }
+
+    #[inline]
     fn shr(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Shr<Output = Self>,
     {
         Vector::<2, Self, A>::new(vector.x >> rhs.x, vector.y >> rhs.y)
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<2, Self, A>, rhs: Self) -> Vector<2, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<2, Self, A>::new(vector.x >> rhs, vector.y >> rhs)
     }
 
     #[inline]
@@ -847,11 +865,27 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<3, Self, A>, rhs: Self) -> Vector<3, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<3, Self, A>::new(vector.x << rhs, vector.y << rhs, vector.z << rhs)
+    }
+
+    #[inline]
     fn shr(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Shr<Output = Self>,
     {
         Vector::<3, Self, A>::new(vector.x >> rhs.x, vector.y >> rhs.y, vector.z >> rhs.z)
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<3, Self, A>, rhs: Self) -> Vector<3, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<3, Self, A>::new(vector.x >> rhs, vector.y >> rhs, vector.z >> rhs)
     }
 
     #[inline]
@@ -1077,6 +1111,19 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<4, Self, A>, rhs: Self) -> Vector<4, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<4, Self, A>::new(
+            vector.x << rhs,
+            vector.y << rhs,
+            vector.z << rhs,
+            vector.w << rhs,
+        )
+    }
+
+    #[inline]
     fn shr(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Shr<Output = Self>,
@@ -1086,6 +1133,19 @@ where
             vector.y >> rhs.y,
             vector.z >> rhs.z,
             vector.w >> rhs.w,
+        )
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<4, Self, A>, rhs: Self) -> Vector<4, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<4, Self, A>::new(
+            vector.x >> rhs,
+            vector.y >> rhs,
+            vector.z >> rhs,
+            vector.w >> rhs,
         )
     }
 
@@ -2533,28 +2593,6 @@ where
     }
 
     #[inline]
-    fn checked_div(
-        vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> Option<Vector<2, Self, A>> {
-        Some(Vector::<2, Self, A>::new(
-            vector.x.checked_div(rhs.x)?,
-            vector.y.checked_div(rhs.y)?,
-        ))
-    }
-
-    #[inline]
-    fn checked_rem(
-        vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> Option<Vector<2, Self, A>> {
-        Some(Vector::<2, Self, A>::new(
-            vector.x.checked_rem(rhs.x)?,
-            vector.y.checked_rem(rhs.y)?,
-        ))
-    }
-
-    #[inline]
     fn saturating_add(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A> {
         Vector::<2, Self, A>::new(
             vector.x.saturating_add(rhs.x),
@@ -2686,34 +2724,6 @@ where
             Mask::<2, Self, A>::new(overflow_x, overflow_y),
         )
     }
-
-    #[inline]
-    #[track_caller]
-    fn overflowing_div(
-        vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
-        (
-            Vector::<2, Self, A>::new(result_x, result_y),
-            Mask::<2, Self, A>::new(overflow_x, overflow_y),
-        )
-    }
-
-    #[inline]
-    #[track_caller]
-    fn overflowing_rem(
-        vector: Vector<2, Self, A>,
-        rhs: Vector<2, Self, A>,
-    ) -> (Vector<2, Self, A>, Mask<2, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
-        (
-            Vector::<2, Self, A>::new(result_x, result_y),
-            Mask::<2, Self, A>::new(overflow_x, overflow_y),
-        )
-    }
 }
 
 impl<T, A: Alignment> IntegerVectorBackend<3, A> for T
@@ -2800,30 +2810,6 @@ where
             vector.y.unbounded_shr(rhs),
             vector.z.unbounded_shr(rhs),
         )
-    }
-
-    #[inline]
-    fn checked_div(
-        vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> Option<Vector<3, Self, A>> {
-        Some(Vector::<3, Self, A>::new(
-            vector.x.checked_div(rhs.x)?,
-            vector.y.checked_div(rhs.y)?,
-            vector.z.checked_div(rhs.z)?,
-        ))
-    }
-
-    #[inline]
-    fn checked_rem(
-        vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> Option<Vector<3, Self, A>> {
-        Some(Vector::<3, Self, A>::new(
-            vector.x.checked_rem(rhs.x)?,
-            vector.y.checked_rem(rhs.y)?,
-            vector.z.checked_rem(rhs.z)?,
-        ))
     }
 
     #[inline]
@@ -2999,34 +2985,6 @@ where
             Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
         )
     }
-
-    #[inline]
-    fn overflowing_div(
-        vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
-        let (result_z, overflow_z) = vector.z.overflowing_div(rhs.z);
-        (
-            Vector::<3, Self, A>::new(result_x, result_y, result_z),
-            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
-        )
-    }
-
-    #[inline]
-    fn overflowing_rem(
-        vector: Vector<3, Self, A>,
-        rhs: Vector<3, Self, A>,
-    ) -> (Vector<3, Self, A>, Mask<3, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
-        let (result_z, overflow_z) = vector.z.overflowing_rem(rhs.z);
-        (
-            Vector::<3, Self, A>::new(result_x, result_y, result_z),
-            Mask::<3, Self, A>::new(overflow_x, overflow_y, overflow_z),
-        )
-    }
 }
 
 impl<T, A: Alignment> IntegerVectorBackend<4, A> for T
@@ -3123,32 +3081,6 @@ where
             vector.z.unbounded_shr(rhs),
             vector.w.unbounded_shr(rhs),
         )
-    }
-
-    #[inline]
-    fn checked_div(
-        vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> Option<Vector<4, Self, A>> {
-        Some(Vector::<4, Self, A>::new(
-            vector.x.checked_div(rhs.x)?,
-            vector.y.checked_div(rhs.y)?,
-            vector.z.checked_div(rhs.z)?,
-            vector.w.checked_div(rhs.w)?,
-        ))
-    }
-
-    #[inline]
-    fn checked_rem(
-        vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> Option<Vector<4, Self, A>> {
-        Some(Vector::<4, Self, A>::new(
-            vector.x.checked_rem(rhs.x)?,
-            vector.y.checked_rem(rhs.y)?,
-            vector.z.checked_rem(rhs.z)?,
-            vector.w.checked_rem(rhs.w)?,
-        ))
     }
 
     #[inline]
@@ -3336,36 +3268,6 @@ where
         let (result_y, overflow_y) = vector.y.overflowing_mul(rhs.y);
         let (result_z, overflow_z) = vector.z.overflowing_mul(rhs.z);
         let (result_w, overflow_w) = vector.w.overflowing_mul(rhs.w);
-        (
-            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
-            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
-        )
-    }
-
-    #[inline]
-    fn overflowing_div(
-        vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_div(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_div(rhs.y);
-        let (result_z, overflow_z) = vector.z.overflowing_div(rhs.z);
-        let (result_w, overflow_w) = vector.w.overflowing_div(rhs.w);
-        (
-            Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
-            Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),
-        )
-    }
-
-    #[inline]
-    fn overflowing_rem(
-        vector: Vector<4, Self, A>,
-        rhs: Vector<4, Self, A>,
-    ) -> (Vector<4, Self, A>, Mask<4, Self, A>) {
-        let (result_x, overflow_x) = vector.x.overflowing_rem(rhs.x);
-        let (result_y, overflow_y) = vector.y.overflowing_rem(rhs.y);
-        let (result_z, overflow_z) = vector.z.overflowing_rem(rhs.z);
-        let (result_w, overflow_w) = vector.w.overflowing_rem(rhs.w);
         (
             Vector::<4, Self, A>::new(result_x, result_y, result_z, result_w),
             Mask::<4, Self, A>::new(overflow_x, overflow_y, overflow_z, overflow_w),

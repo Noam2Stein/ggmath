@@ -156,6 +156,8 @@ pub type Affine3<T> = Affine<3, T, Unaligned>;
 /// | Type                   | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | ---------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Affine2A<f32>`](f32) | [`[wide::f32x4; 2]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 32           | 16                |
+/// | [`Affine2A<i32>`](i32) | [`[wide::i32x4; 2]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 32           | 16                |
+/// | [`Affine2A<u32>`](u32) | [`[wide::u32x4; 2]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 32           | 16                |
 ///
 /// [`Proj2A`]: crate::Proj2A
 /// [`Mat2A`]: crate::Mat2A
@@ -191,6 +193,8 @@ pub type Affine2A<T> = Affine<2, T, Aligned>;
 /// | Type                   | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | ---------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Affine3A<f32>`](f32) | [`[wide::f32x4; 4]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 64           | 16                |
+/// | [`Affine3A<i32>`](i32) | [`[wide::i32x4; 4]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 64           | 16                |
+/// | [`Affine3A<u32>`](u32) | [`[wide::u32x4; 4]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 64           | 16                |
 ///
 /// [`Proj3A`]: crate::Proj3A
 /// [`Mat3A`]: crate::Mat3A

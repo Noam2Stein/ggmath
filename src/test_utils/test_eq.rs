@@ -305,7 +305,6 @@ pub(crate) use assert_test_eq;
 
 #[doc(hidden)]
 #[track_caller]
-#[expect(private_bounds)]
 pub fn assert_test_eq_helper<T>(
     actual: &T,
     expected: &T,
@@ -369,7 +368,7 @@ pub fn assert_test_eq_abs_helper<T, Tol>(
     }
 }
 
-trait TestEq: Sized {
+pub trait TestEq: Sized {
     fn eq(
         &self,
         expected: &Self,

@@ -197,10 +197,14 @@ pub type Mat4<T> = Matrix<4, T, Unaligned>;
 /// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
 /// | ------------------- | --------------- | ------------ | ----------------- |
 /// | [`Mat2A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Mat2A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Mat2A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`Affine2A`]: crate::Affine2A
 /// [`Proj2A`]: crate::Proj2A
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Mat2A<T> = Matrix<2, T, Aligned>;
 
 /// A 3x3 row-major matrix.
@@ -239,6 +243,8 @@ pub type Mat2A<T> = Matrix<2, T, Aligned>;
 /// | Type                | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | ------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Mat3A<f32>`](f32) | [`[wide::f32x4; 3]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 48           | 16                |
+/// | [`Mat3A<i32>`](i32) | [`[wide::i32x4; 3]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 48           | 16                |
+/// | [`Mat3A<u32>`](u32) | [`[wide::u32x4; 3]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 48           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Proj3A`]: crate::Proj3A
@@ -286,6 +292,8 @@ pub type Mat3A<T> = Matrix<3, T, Aligned>;
 /// | Type                | Storage                                                                  | Size (bytes) | Alignment (bytes) |
 /// | ------------------- | ------------------------------------------------------------------------ | ------------ | ----------------- |
 /// | [`Mat4A<f32>`](f32) | [`[wide::f32x4; 4]`](https://docs.rs/wide/latest/wide/struct.f32x4.html) | 64           | 16                |
+/// | [`Mat4A<i32>`](i32) | [`[wide::i32x4; 4]`](https://docs.rs/wide/latest/wide/struct.i32x4.html) | 64           | 16                |
+/// | [`Mat4A<u32>`](u32) | [`[wide::u32x4; 4]`](https://docs.rs/wide/latest/wide/struct.u32x4.html) | 64           | 16                |
 ///
 /// [`Affine3A`]: crate::Affine3A
 /// [`Proj3A`]: crate::Proj3A

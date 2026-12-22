@@ -177,8 +177,12 @@ pub type Vec2A<T> = Vector<2, T, Aligned>;
 /// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
 /// | ------------------- | --------------- | ------------ | ----------------- |
 /// | [`Vec3A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Vec3A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Vec3A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Vec3A<T> = Vector<3, T, Aligned>;
 
 /// A 4D vector.
@@ -205,8 +209,12 @@ pub type Vec3A<T> = Vector<3, T, Aligned>;
 /// | Type                | Storage         | Size (bytes) | Alignment (bytes) |
 /// | ------------------- | --------------- | ------------ | ----------------- |
 /// | [`Vec4A<f32>`](f32) | [`wide::f32x4`] | 16           | 16                |
+/// | [`Vec4A<i32>`](i32) | [`wide::i32x4`] | 16           | 16                |
+/// | [`Vec4A<u32>`](u32) | [`wide::u32x4`] | 16           | 16                |
 ///
 /// [`wide::f32x4`]: https://docs.rs/wide/latest/wide/struct.f32x4.html
+/// [`wide::i32x4`]: https://docs.rs/wide/latest/wide/struct.i32x4.html
+/// [`wide::u32x4`]: https://docs.rs/wide/latest/wide/struct.u32x4.html
 pub type Vec4A<T> = Vector<4, T, Aligned>;
 
 impl<const N: usize, T, A: Alignment> Clone for Vector<N, T, A>
@@ -664,7 +672,13 @@ impl_unary_operator!(
 );
 
 macro_rules! impl_binary_operator {
-    ($Op:ident, $op:ident, $(#[$doc:meta])*, $(#[$doc_scalar:meta])*) => {
+    (
+        $Op:ident,
+        $op:ident,
+        |$self:ident, $rhs:ident| $scalar_impl:expr,
+        $(#[$doc:meta])*,
+        $(#[$doc_scalar:meta])*
+    ) => {
         impl<const N: usize, T, A: Alignment> $Op for Vector<N, T, A>
         where
             Dim<N>: TwoThreeOrFour,
@@ -690,8 +704,8 @@ macro_rules! impl_binary_operator {
             $(#[$doc_scalar])*
             #[inline]
             #[track_caller]
-            fn $op(self, rhs: T) -> Self::Output {
-                self.$op(Self::splat(rhs))
+            fn $op($self, $rhs: T) -> Self::Output {
+                $scalar_impl
             }
         }
 
@@ -721,7 +735,7 @@ macro_rules! impl_binary_operator {
             #[inline]
             #[track_caller]
             fn $op(self, rhs: &T) -> Self::Output {
-                self.$op(Self::splat(*rhs))
+                self.$op(*rhs)
             }
         }
 
@@ -751,7 +765,7 @@ macro_rules! impl_binary_operator {
             #[inline]
             #[track_caller]
             fn $op(self, rhs: T) -> Self::Output {
-                Vector::$op(*self, Vector::splat(rhs))
+                Vector::$op(*self, rhs)
             }
         }
 
@@ -781,7 +795,7 @@ macro_rules! impl_binary_operator {
             #[inline]
             #[track_caller]
             fn $op(self, rhs: &T) -> Self::Output {
-                Vector::$op(*self, Vector::splat(*rhs))
+                Vector::$op(*self, *rhs)
             }
         }
     };
@@ -789,6 +803,7 @@ macro_rules! impl_binary_operator {
 impl_binary_operator!(
     Add,
     add,
+    |self, rhs| self + Self::splat(rhs),
     /// Performs the `+` operation for each vector element.
     ///
     /// # Examples
@@ -828,6 +843,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Sub,
     sub,
+    |self, rhs| self - Self::splat(rhs),
     /// Performs the `-` operation for each vector element.
     ///
     /// # Examples
@@ -867,6 +883,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Mul,
     mul,
+    |self, rhs| self * Self::splat(rhs),
     /// Performs the `*` operation for each vector element.
     ///
     /// # Examples
@@ -906,6 +923,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Div,
     div,
+    |self, rhs| self / Self::splat(rhs),
     /// Performs the `/` operation for each vector element.
     ///
     /// # Examples
@@ -945,6 +963,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Rem,
     rem,
+    |self, rhs| self % Self::splat(rhs),
     /// Performs the `%` operation for each vector element.
     ///
     /// # Examples
@@ -990,6 +1009,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Shl,
     shl,
+    |self, rhs| specialize!(<T as VectorBackend<N, A>>::shl_scalar(self, rhs)),
     /// Performs the `<<` operation for each vector element.
     ///
     /// # Examples
@@ -1030,6 +1050,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     Shr,
     shr,
+    |self, rhs| specialize!(<T as VectorBackend<N, A>>::shr_scalar(self, rhs)),
     /// Performs the `>>` operation for each vector element.
     ///
     /// # Examples
@@ -1070,6 +1091,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitAnd,
     bitand,
+    |self, rhs| self & Self::splat(rhs),
     /// Performs the `&` operation for each vector element.
     ///
     /// # Examples
@@ -1101,6 +1123,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitOr,
     bitor,
+    |self, rhs| self | Self::splat(rhs),
     /// Performs the `|` operation for each vector element.
     ///
     /// # Examples
@@ -1132,6 +1155,7 @@ impl_binary_operator!(
 impl_binary_operator!(
     BitXor,
     bitxor,
+    |self, rhs| self ^ Self::splat(rhs),
     /// Performs the `^` operation for each vector element.
     ///
     /// # Examples
@@ -2658,6 +2682,15 @@ mod tests {
     }
 
     #[test]
+    fn test_add_scalar() {
+        for_types!(|N, T: PrimitiveNumber, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a + b, Vector::from_fn(|i| a[i] + b));
+            }
+        });
+    }
+
+    #[test]
     fn test_sub() {
         for_types!(|N, T: PrimitiveFloat, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
@@ -2688,6 +2721,15 @@ mod tests {
                     vector_a - vector_b,
                     Vector::from_fn(|i| vector_a[i] - vector_b[i])
                 );
+            }
+        });
+    }
+
+    #[test]
+    fn test_sub_scalar() {
+        for_types!(|N, T: PrimitiveNumber, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a - b, Vector::from_fn(|i| a[i] - b));
             }
         });
     }
@@ -2728,6 +2770,15 @@ mod tests {
     }
 
     #[test]
+    fn test_mul_scalar() {
+        for_types!(|N, T: PrimitiveNumber, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a * b, Vector::from_fn(|i| a[i] * b));
+            }
+        });
+    }
+
+    #[test]
     fn test_div() {
         for_types!(|N, T: PrimitiveFloat, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
@@ -2737,7 +2788,7 @@ mod tests {
                 );
             }
         });
-        for_types!(|N, T: PrimitiveUnsigned, A| {
+        for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>()
                 .filter(|[a, b]| !cfg!(target_family = "wasm") || a.checked_div(*b).is_some())
             {
@@ -2751,13 +2802,21 @@ mod tests {
             for [vector_a, vector_b] in [[T::MAX, -1], [T::MIN, -1]]
                 .into_iter()
                 .map(|values| values.map(Vector::<N, T, A>::splat))
-                .chain(random_iter())
                 .filter(|[a, b]| !cfg!(target_family = "wasm") || a.checked_div(*b).is_some())
             {
                 assert_panic_test_eq!(
                     vector_a / vector_b,
                     Vector::from_fn(|i| vector_a[i] / vector_b[i])
                 );
+            }
+        });
+    }
+
+    #[test]
+    fn test_div_scalar() {
+        for_types!(|N, T: PrimitiveFloat, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a / b, Vector::from_fn(|i| a[i] / b));
             }
         });
     }
@@ -2780,7 +2839,7 @@ mod tests {
                 );
             }
         });
-        for_types!(|N, T: PrimitiveUnsigned, A| {
+        for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>()
                 .filter(|[a, b]| !cfg!(target_family = "wasm") || a.checked_rem(*b).is_some())
             {
@@ -2805,6 +2864,15 @@ mod tests {
     }
 
     #[test]
+    fn test_rem_scalar() {
+        for_types!(|N, T: PrimitiveFloat, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a % b, a % Vector::splat(b));
+            }
+        });
+    }
+
+    #[test]
     fn test_shl() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
@@ -2812,6 +2880,15 @@ mod tests {
                     vector_a << vector_b,
                     Vector::from_fn(|i| vector_a[i] << vector_b[i])
                 );
+            }
+        });
+    }
+
+    #[test]
+    fn test_shl_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a << b, Vector::from_fn(|i| a[i] << b));
             }
         });
     }
@@ -2829,6 +2906,15 @@ mod tests {
     }
 
     #[test]
+    fn test_shr_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a >> b, Vector::from_fn(|i| a[i] >> b));
+            }
+        });
+    }
+
+    #[test]
     fn test_bitand() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
@@ -2836,6 +2922,15 @@ mod tests {
                     vector_a & vector_b,
                     Vector::from_fn(|i| vector_a[i] & vector_b[i])
                 );
+            }
+        });
+    }
+
+    #[test]
+    fn test_bitand_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a & b, Vector::from_fn(|i| a[i] & b));
             }
         });
     }
@@ -2853,6 +2948,15 @@ mod tests {
     }
 
     #[test]
+    fn test_bitor_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a | b, Vector::from_fn(|i| a[i] | b));
+            }
+        });
+    }
+
+    #[test]
     fn test_bitxor() {
         for_types!(|N, T: PrimitiveInteger, A| {
             for [vector_a, vector_b] in random_iter::<[Vector<N, T, A>; 2]>() {
@@ -2860,6 +2964,15 @@ mod tests {
                     vector_a ^ vector_b,
                     Vector::from_fn(|i| vector_a[i] ^ vector_b[i])
                 );
+            }
+        });
+    }
+
+    #[test]
+    fn test_bitxor_scalar() {
+        for_types!(|N, T: PrimitiveInteger, A| {
+            for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
+                assert_panic_test_eq!(a ^ b, Vector::from_fn(|i| a[i] ^ b));
             }
         });
     }
