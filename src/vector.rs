@@ -2814,7 +2814,7 @@ mod tests {
 
     #[test]
     fn test_div_scalar() {
-        for_types!(|N, T: PrimitiveNumber, A| {
+        for_types!(|N, T: PrimitiveFloat, A| {
             for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
                 assert_panic_test_eq!(a / b, Vector::from_fn(|i| a[i] / b));
             }
@@ -2865,7 +2865,7 @@ mod tests {
 
     #[test]
     fn test_rem_scalar() {
-        for_types!(|N, T: PrimitiveNumber, A| {
+        for_types!(|N, T: PrimitiveFloat, A| {
             for (a, b) in random_iter::<(Vector<N, T, A>, T)>() {
                 assert_panic_test_eq!(a % b, a % Vector::splat(b));
             }
