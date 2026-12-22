@@ -76,7 +76,17 @@ unsafe impl VectorBackend<3, Aligned> for f32 {
     }
 
     #[inline]
+    fn shl_scalar(vector: Vec3A<f32>, rhs: f32) -> Vec3A<f32> {
+        Vec3A::<f32>::from_bits(vector.to_bits() << rhs.to_bits())
+    }
+
+    #[inline]
     fn shr(vector: Vec3A<f32>, rhs: Vec3A<f32>) -> Vec3A<f32> {
+        Vec3A::<f32>::from_bits(vector.to_bits() >> rhs.to_bits())
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vec3A<f32>, rhs: f32) -> Vec3A<f32> {
         Vec3A::<f32>::from_bits(vector.to_bits() >> rhs.to_bits())
     }
 
@@ -246,8 +256,18 @@ unsafe impl VectorBackend<4, Aligned> for f32 {
     }
 
     #[inline]
+    fn shl_scalar(vector: Vec4A<f32>, rhs: f32) -> Vec4A<f32> {
+        Vec4A::<f32>::from_bits(vector.to_bits() << rhs.to_bits())
+    }
+
+    #[inline]
     fn shr(vector: Vec4A<f32>, rhs: Vec4A<f32>) -> Vec4A<f32> {
         Vector(f32x4::from_bits(vector.0.to_bits() >> rhs.0.to_bits()))
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vec4A<f32>, rhs: f32) -> Vec4A<f32> {
+        Vec4A::<f32>::from_bits(vector.to_bits() >> rhs.to_bits())
     }
 
     #[inline]

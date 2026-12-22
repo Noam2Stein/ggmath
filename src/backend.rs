@@ -116,7 +116,17 @@ where
         Self: Element + Shl<Output = Self>;
 
     #[track_caller]
+    fn shl_scalar(vector: Vector<N, Self, A>, rhs: Self) -> Vector<N, Self, A>
+    where
+        Self: Element + Shl<Output = Self>;
+
+    #[track_caller]
     fn shr(vector: Vector<N, Self, A>, rhs: Vector<N, Self, A>) -> Vector<N, Self, A>
+    where
+        Self: Element + Shr<Output = Self>;
+
+    #[track_caller]
+    fn shr_scalar(vector: Vector<N, Self, A>, rhs: Self) -> Vector<N, Self, A>
     where
         Self: Element + Shr<Output = Self>;
 
@@ -655,11 +665,27 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<2, Self, A>, rhs: Self) -> Vector<2, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<2, Self, A>::new(vector.x << rhs, vector.y << rhs)
+    }
+
+    #[inline]
     fn shr(vector: Vector<2, Self, A>, rhs: Vector<2, Self, A>) -> Vector<2, Self, A>
     where
         Self: Shr<Output = Self>,
     {
         Vector::<2, Self, A>::new(vector.x >> rhs.x, vector.y >> rhs.y)
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<2, Self, A>, rhs: Self) -> Vector<2, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<2, Self, A>::new(vector.x >> rhs, vector.y >> rhs)
     }
 
     #[inline]
@@ -839,11 +865,27 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<3, Self, A>, rhs: Self) -> Vector<3, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<3, Self, A>::new(vector.x << rhs, vector.y << rhs, vector.z << rhs)
+    }
+
+    #[inline]
     fn shr(vector: Vector<3, Self, A>, rhs: Vector<3, Self, A>) -> Vector<3, Self, A>
     where
         Self: Shr<Output = Self>,
     {
         Vector::<3, Self, A>::new(vector.x >> rhs.x, vector.y >> rhs.y, vector.z >> rhs.z)
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<3, Self, A>, rhs: Self) -> Vector<3, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<3, Self, A>::new(vector.x >> rhs, vector.y >> rhs, vector.z >> rhs)
     }
 
     #[inline]
@@ -1069,6 +1111,19 @@ where
     }
 
     #[inline]
+    fn shl_scalar(vector: Vector<4, Self, A>, rhs: Self) -> Vector<4, Self, A>
+    where
+        Self: Shl<Output = Self>,
+    {
+        Vector::<4, Self, A>::new(
+            vector.x << rhs,
+            vector.y << rhs,
+            vector.z << rhs,
+            vector.w << rhs,
+        )
+    }
+
+    #[inline]
     fn shr(vector: Vector<4, Self, A>, rhs: Vector<4, Self, A>) -> Vector<4, Self, A>
     where
         Self: Shr<Output = Self>,
@@ -1078,6 +1133,19 @@ where
             vector.y >> rhs.y,
             vector.z >> rhs.z,
             vector.w >> rhs.w,
+        )
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vector<4, Self, A>, rhs: Self) -> Vector<4, Self, A>
+    where
+        Self: Shr<Output = Self>,
+    {
+        Vector::<4, Self, A>::new(
+            vector.x >> rhs,
+            vector.y >> rhs,
+            vector.z >> rhs,
+            vector.w >> rhs,
         )
     }
 

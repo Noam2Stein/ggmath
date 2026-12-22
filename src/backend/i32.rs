@@ -98,10 +98,26 @@ unsafe impl VectorBackend<3, Aligned> for i32 {
     }
 
     #[inline]
+    fn shl_scalar(vector: Vec3A<i32>, rhs: i32) -> Vec3A<i32> {
+        cfg_select! {
+            debug_assertions => vector.strict_shl_scalar(rhs.cast_unsigned()),
+            _ => vector.wrapping_shl_scalar(rhs.cast_unsigned()),
+        }
+    }
+
+    #[inline]
     fn shr(vector: Vec3A<i32>, rhs: Vec3A<i32>) -> Vec3A<i32> {
         cfg_select! {
             debug_assertions => vector.strict_shr(rhs.cast_unsigned()),
             _ => vector.wrapping_shr(rhs.cast_unsigned()),
+        }
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vec3A<i32>, rhs: i32) -> Vec3A<i32> {
+        cfg_select! {
+            debug_assertions => vector.strict_shr_scalar(rhs.cast_unsigned()),
+            _ => vector.wrapping_shr_scalar(rhs.cast_unsigned()),
         }
     }
 
@@ -237,10 +253,26 @@ unsafe impl VectorBackend<4, Aligned> for i32 {
     }
 
     #[inline]
+    fn shl_scalar(vector: Vec4A<i32>, rhs: i32) -> Vec4A<i32> {
+        cfg_select! {
+            debug_assertions => vector.strict_shl_scalar(rhs.cast_unsigned()),
+            _ => vector.wrapping_shl_scalar(rhs.cast_unsigned()),
+        }
+    }
+
+    #[inline]
     fn shr(vector: Vec4A<i32>, rhs: Vec4A<i32>) -> Vec4A<i32> {
         cfg_select! {
             debug_assertions => vector.strict_shr(rhs.cast_unsigned()),
             _ => vector.wrapping_shr(rhs.cast_unsigned()),
+        }
+    }
+
+    #[inline]
+    fn shr_scalar(vector: Vec4A<i32>, rhs: i32) -> Vec4A<i32> {
+        cfg_select! {
+            debug_assertions => vector.strict_shr_scalar(rhs.cast_unsigned()),
+            _ => vector.wrapping_shr_scalar(rhs.cast_unsigned()),
         }
     }
 
